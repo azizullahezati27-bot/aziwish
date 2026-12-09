@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321"><title>دوستان و آشنایی | AZi Wish</title>
+<link rel="stylesheet" href="./sections.css">
+<style>
+:root{--friend-ink:#10243a;--friend-line:rgba(16,36,58,.16);--friend-soft:#f5f8fb}
+.friends-shell{max-width:980px;margin:auto;padding:18px}
+.friend-panel{background:#fff;border:1px solid var(--friend-line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 8px 28px rgba(10,30,50,.045)}
+.friend-panel h2{font-size:19px;margin:0 0 12px;color:var(--friend-ink)}
+.friend-note{color:#647487;font-size:13px;line-height:1.8}
+.friend-search{display:flex;gap:8px;flex-wrap:wrap}
+.friend-search input{flex:1;min-width:190px}
+.friend-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--friend-line)}
+.friend-row:last-child{border-bottom:0}
+.friend-person{min-width:0;display:flex;flex-direction:column;gap:4px}.friend-avatar{width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#eef2f6;border:1px solid var(--friend-line);font-size:20px}.friend-avatar img{width:100%;height:100%;object-fit:cover}
+.friend-person strong{color:var(--friend-ink)}
+.friend-person small{color:#718094;direction:ltr;text-align:right}
+.friend-actions{display:flex;gap:6px;flex-wrap:wrap}
+.friend-actions button,.friend-row button{font-size:12px;padding:8px 11px}
+.friend-secondary{background:#fff!important;color:var(--friend-ink)!important;border:1px solid var(--friend-line)!important}
+.friend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.friend-field{display:flex;flex-direction:column;gap:6px}
+.friend-field label{font-size:13px;color:#34495e}
+.friend-field input,.friend-field textarea,.friend-field select{width:100%;box-sizing:border-box}
+.friend-field textarea{min-height:68px}
+.friend-privacy{display:grid;grid-template-columns:1fr 128px;gap:8px;align-items:center}
+.friend-empty{color:#778596;font-size:13px;padding:10px 0}
+.friend-status{font-size:13px;color:#41556b;min-height:22px;margin:8px 0}
+.friend-detail{background:var(--friend-soft);border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.9}
+@media(max-width:620px){.friend-grid{grid-template-columns:1fr}.friend-row{align-items:flex-start;flex-direction:column}.friend-actions{width:100%}.friend-actions button{flex:1}}
+</style>
+<style id="azi-auth-gate">html{visibility:hidden}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script><script src="./auth-guard.js"></script>
+  <link rel="stylesheet" href="./interactions.css?v=20261206-5">
+<script src="./avatar-client.js?v=20261206-1"></script>
+</head>
+<body><main class="friends-shell">
+<header class="top"><div class="brand">AZi<small>W I S H</small></div><a class="back" href="./index.html">خانه</a></header>
+<nav class="section-nav" aria-label="ناوبری اصلی"><a href="./friends.html">دوستان</a><a href="./contacts.html">مخاطبین</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./index.html">خانه</a></nav>
+<section class="hero"><div class="kicker">FRIENDS & PRIVACY</div><h1>دوستان و آشنایی</h1><p class="muted">کاربران را پیدا کنید، درخواست دوستی بفرستید و نمایش اطلاعات شخصی خود را مدیریت کنید.</p></section>
+<section class="friend-panel">
+<h2>جستجوی کاربران</h2><p class="friend-note">نام، نام کاربری یا ایمیل دقیق را وارد کنید. ایمیل شما و دیگران در نتایج نمایش داده نمی‌شود.</p>
+<div class="friend-search"><input id="personSearch" maxlength="120" autocomplete="off" placeholder="نام، نام کاربری یا ایمیل"><button id="searchBtn" type="button">جستجو</button></div>
+<p class="friend-status" id="searchStatus" aria-live="polite"></p><div id="searchResults"></div>
+</section>
+<section class="friend-panel"><h2>درخواست‌های دریافتی</h2><p class="friend-note">درخواست‌ها را قبول یا رد کنید.</p><div id="incomingList" class="friend-empty">در حال دریافت…</div></section>
+<section class="friend-panel"><h2>درخواست‌های فرستاده‌شده</h2><div id="sentList" class="friend-empty">در حال دریافت…</div></section>
+<section class="friend-panel"><h2>دوستان من</h2><div id="friendList" class="friend-empty">در حال دریافت…</div></section><section class="friend-panel"><h2>کاربران مسدودشده</h2><div id="blockedList" class="friend-empty">در حال دریافت…</div></section>
+<section class="friend-panel">
+<h2>اطلاعات شخصی و حریم خصوصی</h2>
+<p class="friend-note">همه موارد اختیاری‌اند. حالت پیش‌فرض هر مورد «فقط خودم» است. برای هر اطلاعات جداگانه انتخاب کنید چه کسانی آن را ببینند.</p>
+<div class="friend-grid" id="privacyFields">
+<div class="friend-field"><label for="education">تحصیلات</label><input id="education" maxlength="500" placeholder="مکتب، دانشگاه، رشته…"><div class="friend-privacy"><span class="friend-note">نمایش برای</span><select id="privacy_education"><option value="private">فقط خودم</option><option value="friends">دوستان</option><option value="public">همه کاربران</option></select></div></div>
+<div class="friend-field"><label for="occupation">کار و حرفه</label><input id="occupation" maxlength="500" placeholder="شغل یا تخصص…"><div class="friend-privacy"><span class="friend-note">نمایش برای</span><select id="privacy_occupation"><option value="private">فقط خودم</option><option value="friends">دوستان</option><option value="public">همه کاربران</option></select></div></div>
+<div class="friend-field"><label for="location">محل زندگی</label><input id="location" maxlength="300" placeholder="شهر یا منطقه؛ آدرس دقیق ننویسید"><div class="friend-privacy"><span class="friend-note">نمایش برای</span><select id="privacy_location"><option value="private">فقط خودم</option><option value="friends">دوستان</option><option value="public">همه کاربران</option></select></div></div>
+<div class="friend-field"><label for="family_info">اطلاعات خانواده</label><input id="family_info" maxlength="500" placeholder="اطلاعاتی که مایل به اشتراک آن هستید"><div class="friend-privacy"><span class="friend-note">نمایش برای</span><select id="privacy_family_info"><option value="private">فقط خودم</option><option value="friends">دوستان</option><option value="public">همه کاربران</option></select></div></div>
+<div class="friend-field"><label for="marital_status">وضعیت تأهل</label><select id="marital_status"><option value="">انتخاب نشده</option><option>مجرد</option><option>متأهل</option><option>نامزد</option><option>ترجیح می‌دهم نگویم</option></select><div class="friend-privacy"><span class="friend-note">نمایش برای</span><select id="privacy_marital_status"><option value="private">فقط خودم</option><option value="friends">دوستان</option><option value="public">همه کاربران</option></select></div></div>
+<div class="friend-field"><label for="about">درباره من</label><textarea id="about" maxlength="1000" placeholder="معرفی کوتاه اختیاری"></textarea><div class="friend-privacy"><span class="friend-note">نمایش برای</span><select id="privacy_about"><option value="private">فقط خودم</option><option value="friends">دوستان</option><option value="public">همه کاربران</option></select></div></div>
+</div>
+<p class="friend-status" id="privacyStatus" aria-live="polite"></p><button id="savePrivacy" type="button">ذخیره اطلاعات و تنظیمات</button>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),cfg=window.AZI_SUPABASE_CONFIG;
+let db=null,session=null;
+const keys=['education','occupation','location','family_info','marital_status','about'];
+const labels={education:'تحصیلات',occupation:'کار و حرفه',location:'محل زندگی',family_info:'اطلاعات خانواده',marital_status:'وضعیت تأهل',about:'درباره من'};
+const say=(id,msg)=>$(id).textContent=msg;
+function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function profileMap(rows){const map={};(rows||[]).forEach(p=>map[p.id]=p);return map}
+async function getProfiles(ids){if(!ids.length)return{};const {data,error}=await db.from('profiles').select('id,username,display_name,avatar_url').in('id',[...new Set(ids)]);if(error)throw error;const avatars=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,ids):{};(data||[]).forEach(p=>p.avatar_url=avatars[p.id]||null);return profileMap(data)}
+function personRow(person,actions){const row=node('article','friend-row');row.dataset.userId=person.id;const info=node('div','friend-person'),avatar=node('span','friend-avatar'),name=node('strong','',(person.display_name||person.username||'کاربر AZi Wish')),username=node('small','','@'+(person.username||''));if(person.avatar_url){const img=node('img');img.src=person.avatar_url;img.alt='عکس پروفایل';avatar.append(img)}else avatar.textContent='👤';info.append(avatar,name,username);row.append(info,actions);return row}
+function button(label,fn,secondary=false){const b=node('button',secondary?'friend-secondary':'',label);b.type='button';b.addEventListener('click',fn);return b}
+async function searchPeople(){
+ const term=$('personSearch').value.trim();$('searchResults').replaceChildren();if(term.length<3){say('searchStatus','حداقل سه نویسه وارد کنید.');return}
+ $('searchBtn').disabled=true;say('searchStatus','در حال جستجو…');
+ const {data,error}=await db.rpc('search_azi_users',{search_term:term});$('searchBtn').disabled=false;
+ if(error){say('searchStatus','جستجو انجام نشد: '+error.message);return}
+ if(!data?.length){say('searchStatus','کاربری پیدا نشد.');return}
+ say('searchStatus',data.length+' نتیجه پیدا شد.');
+ const avatarUrls=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,data.map(p=>p.id)):{};data.forEach(p=>p.avatar_url=avatarUrls[p.id]||null);
+ for(const p of data){
+  const actions=node('div','friend-actions');
+  if(p.relation==='none')actions.append(button('درخواست دوستی',()=>sendRequest(p.id)));
+  else if(p.relation==='sent')actions.append(node('span','friend-note','درخواست فرستاده شده'));
+  else if(p.relation==='received')actions.append(button('قبول درخواست',()=>respondFromSearch(p.id,true)),button('رد',()=>respondFromSearch(p.id,false),true));
+  else actions.append(node('span','friend-note','دوست شما'));
+  actions.append(button('اطلاعات مجاز',()=>viewDetails(p.id),true));
+  if(p.relation==='friend')actions.append(button('پیام',()=>openChat(p.id),true));
+  actions.append(button('مسدود',()=>blockUser(p.id),true));
+  $('searchResults').append(personRow(p,actions));
+ }
+}
+async function sendRequest(id){const {data,error}=await db.rpc('send_azi_friend_request',{target_user:id});if(error){say('searchStatus','ارسال درخواست ناموفق بود: '+error.message);return}say('searchStatus',data==='accepted'?'درخواست دوطرفه بود؛ اکنون دوست هستید.':data==='already_friends'?'این کاربر از قبل در فهرست دوستان شماست.':data==='pending'?'درخواست قبلاً فرستاده شده است.':'درخواست دوستی ارسال شد.');await refreshLists();await searchPeople()}
+async function respondFromSearch(id,accept){const {data,error}=await db.from('azi_friend_requests').select('id').eq('sender_id',id).eq('recipient_id',session.user.id).eq('status','pending').maybeSingle();if(error||!data){say('searchStatus','درخواست پیدا نشد.');return}const result=await db.rpc('respond_azi_friend_request',{request_id:data.id,accept_request:accept});if(result.error){say('searchStatus','عملیات ناموفق بود: '+result.error.message);return}await refreshLists();await searchPeople()}
+async function respond(id,accept){const {error}=await db.rpc('respond_azi_friend_request',{request_id:id,accept_request:accept});if(error){say('searchStatus','پاسخ به درخواست ناموفق بود: '+error.message);return}await refreshLists()}
+async function blockUser(id){if(!confirm('این کاربر مسدود شود؟ درخواست‌ها و نمایش اطلاعات بین شما بسته می‌شود.'))return;const {error}=await db.rpc('set_azi_user_block',{target_user:id,block_user:true});if(error){say('searchStatus','مسدودسازی انجام نشد: '+error.message);return}say('searchStatus','کاربر مسدود شد.');await refreshLists();await searchPeople()}
+async function openChat(id){const {data,error}=await db.rpc('open_direct_conversation',{target_user:id});if(error){say('searchStatus','گفتگو باز نشد: '+error.message);return}location.href='./messages.html?conversation='+encodeURIComponent(data)}
+async function viewDetails(id){
+ const {data,error}=await db.rpc('get_azi_profile_details',{target_user:id});if(error){say('searchStatus','دریافت اطلاعات ممکن نشد.');return}
+ const values=data?.[0];const panel=node('div','friend-detail');
+ if(!values||!Object.values(values).some(v=>v)){panel.textContent='این کاربر هنوز اطلاعاتی برای نمایش ثبت نکرده یا اجازه نمایش نداده است.'}
+ else{keys.forEach(k=>{if(values[k]){const line=node('div','',labels[k]+' : '+values[k]);panel.append(line)}})}
+ const existing=$('searchResults').querySelector('[data-detail="'+id+'"]');if(existing)existing.remove();panel.dataset.detail=id;
+ const resultRow=$('searchResults').querySelector('[data-user-id="'+id+'"]');if(resultRow)resultRow.after(panel);
+}
+async function refreshLists(){
+ const {data:requests,error}=await db.from('azi_friend_requests').select('id,sender_id,recipient_id,status,created_at').or('sender_id.eq.'+session.user.id+',recipient_id.eq.'+session.user.id).order('created_at',{ascending:false}).limit(100);
+ if(error){say('searchStatus','دریافت فهرست دوستان ناموفق بود: '+error.message);return}
+ const rows=requests||[];const {data:blockedRows, error:blockError}=await db.from('azi_user_blocks').select('blocked_user_id').eq('user_id',session.user.id);if(blockError){say('searchStatus','فهرست مسدودشده‌ها دریافت نشد.');return}const blockedIds=new Set((blockedRows||[]).map(b=>b.blocked_user_id));const ids=[...rows.flatMap(r=>[r.sender_id,r.recipient_id]),...blockedIds];let people={};try{people=await getProfiles(ids)}catch(e){say('searchStatus','اطلاعات کاربران دریافت نشد.');return}
+ const incoming=rows.filter(r=>r.status==='pending'&&r.recipient_id===session.user.id),sent=rows.filter(r=>r.status==='pending'&&r.sender_id===session.user.id),friends=rows.filter(r=>r.status==='accepted'&&!blockedIds.has(r.sender_id===session.user.id?r.recipient_id:r.sender_id));
+ for(const [id,items,empty] of [['incomingList',incoming,'درخواست دریافتی ندارید.'],['sentList',sent,'درخواست فرستاده‌شده ندارید.'],['friendList',friends,'هنوز دوستی ثبت نشده است.']]){
+  const box=$(id);box.replaceChildren();if(!items.length){box.className='friend-empty';box.textContent=empty;continue}box.className='';
+  items.forEach(r=>{const other=people[r.sender_id===session.user.id?r.recipient_id:r.sender_id];if(!other)return;const actions=node('div','friend-actions');
+   if(id==='incomingList'){actions.append(button('قبول',()=>respond(r.id,true)),button('رد',()=>respond(r.id,false),true))}
+   if(id==='friendList'){actions.append(button('پیام',()=>openChat(other.id),true),button('مسدود',()=>blockUser(other.id),true))}
+   box.append(personRow(other,actions));
+  });
+ }
+ const blockedBox=$('blockedList');blockedBox.replaceChildren();if(!blockedIds.size){blockedBox.className='friend-empty';blockedBox.textContent='کاربری را مسدود نکرده‌اید.';}else{blockedBox.className='';for(const id of blockedIds){const person=people[id];if(!person)continue;const actions=node('div','friend-actions');actions.append(button('رفع مسدودیت',async()=>{const {error}=await db.rpc('set_azi_user_block',{target_user:id,block_user:false});if(error){say('searchStatus','رفع مسدودیت انجام نشد: '+error.message);return}await refreshLists();}));blockedBox.append(personRow(person,actions));}}
+}
+async function loadOwnDetails(){
+ const {data,error}=await db.from('azi_profile_details').select('*').eq('user_id',session.user.id).maybeSingle();
+ if(error){say('privacyStatus','دریافت اطلاعات شخصی ممکن نشد: '+error.message);return}
+ if(!data)return;
+ keys.forEach(k=>{$(k).value=data[k]||'';$('privacy_'+k).value=data.visibility?.[k]||'private'});
+}
+async function saveDetails(){
+ const values={user_id:session.user.id,visibility:{}};
+ keys.forEach(k=>{values[k]=$(k).value.trim();values.visibility[k]=$('privacy_'+k).value});
+ const {error}=await db.from('azi_profile_details').upsert(values,{onConflict:'user_id'});
+ say('privacyStatus',error?'ذخیره ناموفق بود: '+error.message:'اطلاعات و سطح دسترسی با موفقیت ذخیره شد.');
+}
+async function init(){
+ if(!window.supabase||!cfg?.url||!cfg?.anonKey){say('searchStatus','تنظیمات اتصال پیدا نشد.');return}
+ db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const {data,error}=await db.auth.getSession();if(error){say('searchStatus','بررسی حساب ناموفق بود.');return}session=data.session;
+ if(!session){say('searchStatus','برای استفاده از این بخش وارد حساب شوید.');return}
+ await Promise.all([refreshLists(),loadOwnDetails()]);
+}
+$('searchBtn').addEventListener('click',searchPeople);
+$('personSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchPeople()});
+$('savePrivacy').addEventListener('click',saveDetails);
+init();
+</script><script src="./language.js?v=20261205-6"></script>  <script src="./interactions.js?v=20261206-7"></script>
+</body></html>

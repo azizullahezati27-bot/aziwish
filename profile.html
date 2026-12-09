@@ -1,0 +1,48 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پروفایل | AZi Wish</title><link rel="stylesheet" href="./sections.css"><style id="azi-auth-gate">html{visibility:hidden}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./auth-guard.js"></script><link rel="stylesheet" href="./interactions.css?v=20261206-5"><style>
+.avatar-settings{margin:18px 0;padding:18px;border:1px solid rgba(205,224,242,.28);border-radius:16px;background:rgba(8,24,41,.5)}
+.avatar-settings h2{margin-top:0}.avatar-settings .muted{font-size:13px;line-height:1.9}
+.avatar-preview{width:112px;height:112px;border-radius:50%;overflow:hidden;border:2px solid rgba(205,224,242,.5);display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:42px;margin:12px 0}
+.avatar-preview img{width:100%;height:100%;object-fit:cover}
+.azi-avatar-friends{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.azi-avatar-friend{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid rgba(205,224,242,.2);border-radius:9px;font-size:13px}
+.azi-avatar-friend input{width:auto;margin:0;accent-color:#d9b875}
+.avatar-settings select,.avatar-settings input[type=file]{max-width:100%;margin:8px 0}
+.avatar-settings [hidden]{display:none!important}
+
+.user-videos-panel{margin:18px 0;padding:18px;border:1px solid rgba(205,224,242,.28);border-radius:16px;background:rgba(8,24,41,.5)}
+.user-videos-panel h2{margin-top:0}
+.user-videos-panel label{display:block;margin:10px 0 5px;font-size:13px}
+.user-videos-panel input,.user-videos-panel textarea,.user-videos-panel select{display:block;width:100%;max-width:100%;padding:11px;border:1px solid rgba(205,224,242,.35);border-radius:10px;background:#081829;color:#edf2f8;font:inherit}
+.user-videos-panel textarea{min-height:78px;resize:vertical}
+.user-videos-panel button{font:inherit;margin-top:10px;padding:9px 14px;border:1px solid rgba(214,181,110,.55);border-radius:10px;background:#10283e;color:#edf2f8;cursor:pointer}
+.user-videos-help,.user-videos-muted,.user-video-meta{font-size:12px;line-height:1.8;color:#b9c9d8}
+.user-videos-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.user-video-card{min-width:0;padding:12px;border:1px solid rgba(205,224,242,.25);border-radius:13px;background:rgba(4,17,29,.6)}
+.user-video-card h3{margin:0 0 5px;font-size:15px}
+.user-video-description{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.user-video-player{display:block;width:100%;max-height:340px;background:#000;border-radius:10px}
+.user-video-actions{display:flex;gap:8px;flex-wrap:wrap}
+.user-video-actions button{margin-top:8px}
+.user-video-meta{font-size:12px;color:#aebdcc}.user-video-actions button:disabled{opacity:.6;cursor:wait}
+.user-videos-panel [hidden]{display:none!important}
+</style>
+</head><body><main class="shell"><header class="top"><div class="brand">AZi<small>W I S H</small></div><a class="back" href="./index.html">خانه</a></header><nav class="section-nav" aria-label="ناوبری اصلی"><a href="./contacts.html">مخاطبین</a><a href="./friends.html">دوستان و آشنایی</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./students.html">دانشجویان</a></nav><section class="hero"><div class="kicker">YOUR ACCOUNT</div><h1>صفحه شخصی و حساب کاربری</h1><p class="muted">عکس پروفایل خود را بارگذاری کنید و تعیین کنید چه کسانی آن را ببینند.</p></section>
+<section class="panel personal-details"><h2>مشخصات اصلی کاربر</h2><p class="muted">نام، نام پدر و تخلص خود را وارد کنید. نام پدر فقط برای خود شما قابل مشاهده است.</p><div class="personal-details-view" id="personalDetailsView" hidden><p><strong>نام:</strong> <span id="savedFirstName"></span></p><p><strong>نام پدر:</strong> <span id="savedFatherName"></span></p><p><strong>تخلص:</strong> <span id="savedLastName"></span></p></div><label for="profileFirstName">نام</label><input id="profileFirstName" maxlength="40" autocomplete="given-name" placeholder="نام"><label for="profileFatherName">نام پدر</label><input id="profileFatherName" maxlength="40" placeholder="نام پدر"><label for="profileLastName">تخلص</label><input id="profileLastName" maxlength="40" autocomplete="family-name" placeholder="تخلص"><button id="savePersonalDetails" type="button">ذخیره مشخصات اصلی</button><p id="personalDetailsStatus" class="muted" aria-live="polite"></p></section><section class="panel avatar-settings"><h2>عکس پروفایل</h2><div id="avatarPreview" class="avatar-preview">👤</div><p class="muted">عکس JPG، PNG یا WebP با حجم حداکثر ۲ مگابایت. هر زمان بخواهید می‌توانید عکس را تغییر دهید یا حذف کنید.</p><label for="avatarFile">انتخاب یا تغییر عکس</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><label for="avatarVisibility">چه کسانی عکس شما را ببینند؟</label><select id="avatarVisibility"><option value="friends">فقط دوستان من</option><option value="selected">فقط افراد انتخاب‌شده</option><option value="public">همه کاربران واردشده</option><option value="private">فقط خودم</option></select><div id="avatarFriendPicker" hidden><p class="muted">دوستانی را که اجازه دیدن عکس دارند انتخاب کنید.</p><div id="avatarFriendChoices" class="azi-avatar-friends"></div></div><button id="saveAvatar" type="button">ذخیره عکس و حریم خصوصی</button> <button id="removeAvatar" class="outline" type="button" hidden>حذف عکس</button><p id="avatarStatus" class="muted" aria-live="polite"></p></section>
+<section class="panel user-videos-panel" id="myVideos">
+<h2>ویدئوهای من</h2>
+<p class="user-videos-help">ویدئو را از تلفن انتخاب کنید تا در حساب شما ذخیره شود. می‌توانید آن را خصوصی نگه دارید یا برای اعضای واردشده AZi Wish نشر کنید. حداکثر حجم هر ویدئو ۵۰ مگابایت است؛ قالب‌های MP4، WebM و MOV پذیرفته می‌شوند.</p>
+<label for="userVideoFile">انتخاب ویدئو</label>
+<input id="userVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
+<label for="userVideoTitle">عنوان ویدئو</label>
+<input id="userVideoTitle" type="text" maxlength="120" placeholder="عنوان ویدئو">
+<label for="userVideoDescription">توضیح (اختیاری)</label>
+<textarea id="userVideoDescription" maxlength="1000" placeholder="درباره این ویدئو بنویسید…"></textarea>
+<label for="userVideoVisibility">حریم خصوصی ویدئو</label>
+<select id="userVideoVisibility"><option value="private">خصوصی — فقط خودم</option><option value="public">نشر برای اعضای واردشده</option></select>
+<button id="publishUserVideo" type="button">بارگذاری و نشر ویدئو</button>
+<p id="userVideosStatus" class="user-videos-help" role="status" aria-live="polite">ویدئوهای ذخیره‌شده شما در این بخش نمایش داده می‌شوند.</p>
+<div id="userVideosList" class="user-videos-list" aria-live="polite"></div>
+</section>
+<section class="panel"><h2>دوستان و آشنایی</h2><p class="muted">کاربران را پیدا کنید و دوستان خود را مدیریت کنید.</p><a class="action" href="./friends.html">مدیریت دوستان</a></section><section class="panel"><h2>اطلاعات شخصی</h2><p class="muted">تحصیلات، کار، محل زندگی، خانواده و وضعیت تأهل را فقط در صورت تمایل ثبت کنید. نمایش هر مورد در اختیار خود شماست.</p><a class="action" href="./friends.html">تنظیم حریم خصوصی</a></section></main>
+<script src="./language.js?v=20261205-6"></script><script src="./avatar-client.js?v=20261206-1"></script><script src="./profile-avatar.js?v=20261206-1"></script><script src="./profile-details.js?v=20261206-1"></script><script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script><script src="./profile-videos.js?v=20261206-2"></script><script src="./interactions.js?v=20261206-7"></script></body></html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffafc"><meta name="description" content="AZi Wish؛ دنیایی برای خیال، فرهنگ، خانواده و دانش">
+<link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icon.svg?v=3"><title>AZi Wish | دنیای شما</title>
+<style>
+:root{--ink:#171717;--muted:#68636a;--glass:rgba(255,255,255,.82);--line:rgba(25,20,25,.13);--pink:#e62955;--violet:#c7a6b8;--cyan:#eadde5;--rose:#f8edf1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:15px/1.85 Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,#f5dfe8 0,transparent 34%),radial-gradient(ellipse at 88% 22%,#eee5ed 0,transparent 32%),linear-gradient(145deg,#fff,#fbf7f9 58%,#f4edf1);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 12% 18%,#d9b8c8 45%,transparent 55%),radial-gradient(1px 1px at 73% 24%,#fff 45%,transparent 55%),radial-gradient(2px 2px at 38% 77%,#d7c2ce 45%,transparent 55%),radial-gradient(1px 1px at 88% 82%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 55% 48%,#d9b8c8 45%,transparent 55%);background-size:320px 260px}
+header{text-align:center;padding:34px 16px 22px;position:relative}.brand{font-size:clamp(42px,9vw,68px);font-weight:800;letter-spacing:3px;line-height:1.2;background:linear-gradient(110deg,#171717,#8e596e 42%,#e62955 72%,#c9a5b8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 24px #d9b8c855}.brand small{display:block;font-size:13px;letter-spacing:5px;color:#8d6979;margin-top:8px}header p{color:var(--muted);font-size:13px;margin:12px 0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;position:sticky;top:0;z-index:5;background:#ffffffd9;backdrop-filter:blur(18px);border-block:1px solid var(--line);box-shadow:0 8px 24px #49303d0b}nav a{white-space:nowrap;text-decoration:none;color:#292329;border:1px solid var(--line);border-radius:30px;padding:7px 13px;font-size:12px;background:#fff}
+main{max-width:1100px;margin:auto;padding:18px 18px 50px}.glass,.section,.tile{background:linear-gradient(135deg,#ffffffed,#fff9fc);border:1px solid #ffffff;box-shadow:0 14px 38px #8b62731a,inset 0 1px #fff,0 0 0 1px #eadde5;;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:22px}
+.welcome{text-align:center;padding:27px 18px;margin-bottom:17px}.welcome h1{font-size:clamp(21px,5vw,30px);margin:0 0 7px;color:#191619}.welcome p,.muted{color:var(--muted)}
+.section{padding:20px;margin:0 0 17px;scroll-margin-top:72px}.section h2{font-size:19px;margin:0 0 14px;color:#211b20}.section h2:before{content:"✧ ";color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{padding:15px 12px;text-align:center;min-height:94px;color:#171417;font-weight:bold}.tile small{display:block;color:var(--muted);font-weight:normal;font-size:11px;margin-top:4px}.tile a{color:inherit;text-decoration:none;display:block}
+button,.action{border:1px solid #ffffff42;border-radius:13px;padding:11px 16px;background:linear-gradient(110deg,#171717,#393039);color:#fff;font:inherit;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}button:hover,.action:hover{filter:brightness(1.12);transform:translateY(-1px)}button.outline,.action.outline{background:#fff;color:#262126}button.love{background:linear-gradient(110deg,#f04468,#c91542);color:#fff;box-shadow:0 7px 18px #e629552b}
+input,textarea,select{width:100%;padding:12px;margin:0 0 11px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#211b20;font:inherit}input::placeholder,textarea::placeholder{color:#a89ba3}input:focus,textarea:focus,select:focus{outline:2px solid #c18dff66;border-color:#c18dff}textarea{min-height:90px;resize:vertical}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.profile-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.avatar{width:58px;height:58px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,#fff,#f5e8ef)}.post{border-top:1px solid var(--line);padding:15px 0;overflow-wrap:anywhere}.post:first-child{border-top:0}.post p{white-space:pre-wrap}.post small{color:var(--muted)}.post-actions{display:flex;gap:8px;flex-wrap:wrap}.post-actions button{padding:6px 12px;font-size:12px}.notice{background:#ffffff10;border:1px solid var(--line);padding:10px 12px;border-radius:12px;color:#655b63;font-size:12px}.hidden{display:none!important}.share-row{display:flex;gap:8px;flex-wrap:wrap}.share-row button{flex:1;min-width:115px}footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:12px}footer a{color:#c91542}
+@media(max-width:480px){main{padding:12px 10px 35px}.section{padding:15px}.grid{gap:8px}.tile{padding:12px 8px;min-height:88px}.form-row{grid-template-columns:1fr}.welcome{padding:23px 14px}}
+
+/* AZI Wish — crystal romantic brand system */
+:root{--ink:#171318;--muted:#756b72;--glass:rgba(255,255,255,.72);--line:rgba(35,25,31,.13);--pink:#e94367;--violet:#d88ca6;--cyan:#f4dce5}
+html{background:#fff}
+body{color:#171318;background:radial-gradient(ellipse at 12% 8%,rgba(255,220,231,.82),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(239,226,232,.85),transparent 34%),linear-gradient(145deg,#fff 0%,#fff9fb 52%,#f7f2f4 100%)}
+body:before{opacity:.22;background-image:radial-gradient(2px 2px at 12% 18%,#d94d70 45%,transparent 55%),radial-gradient(1px 1px at 73% 24%,#9f7183 45%,transparent 55%),radial-gradient(2px 2px at 38% 77%,#d94d70 45%,transparent 55%),radial-gradient(1px 1px at 88% 82%,#9f7183 45%,transparent 55%),radial-gradient(1px 1px at 55% 48%,#d94d70 45%,transparent 55%)}
+header{padding-top:30px}
+.brand{background:linear-gradient(120deg,#171318 8%,#8e5267 42%,#e94367 70%,#171318 95%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 22px #d98ba633}
+.brand:before{content:none!important;display:none!important}.brand small{display:none!important}
+.brand small{color:#75636b}
+header p{color:#756b72}
+nav{background:rgba(255,255,255,.82);border-block:1px solid rgba(35,25,31,.12);box-shadow:0 8px 28px #26151b0a}
+nav a{color:#171318;border-color:#21171d24;background:rgba(255,255,255,.78)}
+.glass,.section,.tile{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,247,250,.72));border:1px solid rgba(70,42,53,.13);box-shadow:0 12px 34px rgba(62,35,45,.07),inset 0 1px 0 rgba(255,255,255,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#171318}
+.welcome h1,.section h2,.tile{color:#171318}
+.welcome p,.muted,.tile small{color:#756b72}
+.section h2:before{color:#e94367}
+.tile{border-color:rgba(70,42,53,.12)}
+button,.action{background:linear-gradient(145deg,#171318,#30252c);border:1px solid #171318;color:#fff;box-shadow:0 5px 14px rgba(30,20,25,.12)}
+button:hover,.action:hover{filter:brightness(1.16)}
+button.love,.love{background:linear-gradient(120deg,#f15b78,#d92e57);border-color:#d92e57;color:#fff}
+button.outline,.action.outline{background:rgba(255,255,255,.8);border-color:#241a202b;color:#171318}
+input,textarea,select{background:rgba(255,255,255,.94);border-color:#30232a25;color:#171318}
+input::placeholder,textarea::placeholder{color:#8b7d84}
+input:focus,textarea:focus,select:focus{outline:2px solid #e9436733;border-color:#e94367}
+.notice{background:rgba(255,255,255,.8);border-color:#3c29321c;color:#62545b}
+.post{border-color:#30232a18}
+.post small{color:#81747a}
+.avatar{background:linear-gradient(145deg,#fff,#f9e9ef);border-color:#d9b7c3}
+footer{border-color:#30232a18;color:#756b72}
+footer a{color:#d9365d}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:#e94367}
+::selection{background:#f7c5d2;color:#171318}
+
+
+/* AZI Wish — unified design tokens and component standards */
+:root{
+ --azi-ink:#171318;--azi-muted:#756b72;--azi-rose:#e94367;
+ --azi-rose-deep:#d92e57;--azi-border:rgba(48,35,42,.14);
+ --azi-surface:rgba(255,255,255,.88);--azi-radius:18px;
+ --azi-shadow:0 12px 34px rgba(62,35,45,.08);
+}
+button,.action,.link{font-family:inherit;font-weight:700;border-radius:13px;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+button:focus-visible,.action:focus-visible,.link:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba(233,67,103,.32);outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+input,textarea,select{border-radius:12px;min-height:44px}
+.glass,.section,.tile,main{border-radius:var(--azi-radius);box-shadow:var(--azi-shadow)}
+.notice{border-radius:12px;line-height:1.8}
+a{ -webkit-tap-highlight-color:transparent}
+::selection{background:#f7c5d2;color:var(--azi-ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* AZi Wish — celestial architecture theme inspired by the supplied reference */
+:root{--ink:#edf2f8;--muted:#aab8c8;--line:rgba(222,190,123,.24);--pink:#e8bd70;--violet:#6f91b5;--cyan:#8cc9e8;--rose:#d9b77b}
+html{background:#071321;color-scheme:dark}
+body{color:#edf2f8;background:radial-gradient(ellipse at 50% 24%,rgba(42,105,148,.42),transparent 38%),radial-gradient(ellipse at 8% 10%,rgba(26,59,92,.75),transparent 38%),linear-gradient(180deg,#06101e 0%,#0b1c30 48%,#071321 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.9;background:
+ radial-gradient(ellipse 72% 13% at 50% 23%,transparent 56%,rgba(226,190,121,.78) 57%,rgba(255,226,164,.18) 58%,transparent 60%),
+ radial-gradient(ellipse 92% 16% at 50% 49%,transparent 58%,rgba(220,185,117,.62) 59%,rgba(255,225,164,.12) 60%,transparent 62%),
+ radial-gradient(ellipse 120% 20% at 50% 88%,transparent 62%,rgba(205,177,123,.45) 63%,transparent 64%),
+ linear-gradient(90deg,transparent 42%,rgba(95,181,226,.08) 48%,rgba(153,218,249,.25) 50%,rgba(95,181,226,.08) 52%,transparent 58%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(1,7,15,.12)),radial-gradient(ellipse at 50% 100%,rgba(129,183,214,.16),transparent 38%)}
+header{background:linear-gradient(180deg,rgba(5,15,27,.55),transparent)}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:clamp(58px,12vw,92px);font-weight:700;letter-spacing:0;background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:none}
+.brand:before{content:none!important;display:none!important}
+.brand small{color:#d4c29e}
+header p{color:#aebdce}
+nav{background:rgba(5,16,29,.84);border-color:rgba(224,190,126,.2);box-shadow:0 8px 26px #0006}
+nav a{background:rgba(14,34,53,.82);border-color:rgba(224,190,126,.26);color:#e9e1d2}
+.glass,.section,.tile{background:linear-gradient(135deg,rgba(19,43,65,.91),rgba(8,24,41,.86));border:1px solid rgba(221,188,124,.24);box-shadow:0 18px 42px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08);color:#edf2f8}
+.welcome h1,.section h2,.tile{color:#f2eee6}
+.welcome p,.muted,.tile small,.post small{color:#aab8c8}
+.section h2:before{color:#e2bd78}
+button,.action{background:linear-gradient(145deg,#d9b875,#9d7941);border:1px solid #f1dba7;color:#101b27;box-shadow:0 6px 20px rgba(204,165,93,.18)}
+button.love,.love{background:linear-gradient(120deg,#e0bd7a,#b68a4c);border-color:#f0d69e;color:#101b27}
+button.outline,.action.outline{background:rgba(10,28,46,.8);border-color:rgba(224,190,126,.38);color:#f1e7d3}
+input,textarea,select{background:rgba(5,19,33,.9);border-color:rgba(224,190,126,.25);color:#f3f5f7}
+input::placeholder,textarea::placeholder{color:#8194a8}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(135,198,232,.42);border-color:#8cc9e8}
+.notice{background:rgba(8,25,42,.82);border-color:rgba(224,190,126,.2);color:#c1cbd5}
+.post{border-color:rgba(224,190,126,.16)}
+.avatar{background:linear-gradient(145deg,#17334d,#0a1a2b);border-color:rgba(224,190,126,.32)}
+footer{border-color:rgba(224,190,126,.2);color:#9eacbc}
+footer a{color:#e2bd78}
+/* Restore the AZi Wish wordmark while keeping the launcher icon as A. */
+.brand small{display:block!important;color:#d4c29e;font-size:13px;letter-spacing:5px;margin-top:8px}
+::selection{background:#d9b875;color:#071321}
+
+
+:root{--line:rgba(205,224,242,.34)}
+.section,.tile{border-color:rgba(205,224,242,.32)}
+.section h2{font-size:clamp(20px,2.5vw,23px)}
+nav a{border-color:rgba(205,224,242,.34)}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.account-toolbar{max-width:1100px;margin:12px auto 8px;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;background:rgba(8,24,41,.82);border:1px solid rgba(205,224,242,.32);border-radius:16px;box-shadow:0 10px 26px #0002}.account-toolbar a{display:inline-block;padding:7px 13px;border:1px solid rgba(205,224,242,.28);border-radius:11px;color:#edf2f8;text-decoration:none;font-size:13px}.account-toolbar button{padding:7px 13px;font-size:13px}@media(max-width:480px){.account-toolbar{margin:10px;padding:9px;gap:6px}.account-toolbar a,.account-toolbar button{padding:7px 9px;font-size:12px}}\n.notification-mini{margin-top:16px;padding:11px;border:1px solid rgba(205,224,242,.27);border-radius:13px;background:rgba(5,18,32,.45);max-width:100%}.notification-mini-head{display:flex;align-items:center;gap:8px}.notification-mini-head strong{font-size:14px}.notification-mini-head button{margin-inline-start:auto;font-size:11px;padding:5px 9px}.notification-mini .notification-list{gap:6px}.notification-mini .notification-item{padding:8px 10px;border-radius:9px}.notification-mini .notification-item strong{font-size:12px}.notification-mini .notification-item p{font-size:11px;margin:3px 0}.notification-mini .notification-item small,.notification-mini .notification-item a{font-size:10px}.notification-mini .notice{font-size:11px;margin:6px 0}.notification-mini .notification-count{min-width:19px;height:19px;font-size:10px}
+.top-profile-card{max-width:1100px;margin:10px auto 14px;padding:13px 16px;display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,rgba(19,43,65,.94),rgba(8,24,41,.9));border:1px solid rgba(205,224,242,.34);border-radius:18px;box-shadow:0 12px 30px #0002;color:#edf2f8}.top-profile-avatar{width:66px;height:66px;flex:0 0 66px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#17334d;border:1px solid rgba(205,224,242,.4);font-size:28px}.top-profile-copy{display:grid;gap:2px;min-width:0;flex:1}.top-profile-copy strong{font-size:16px}.top-profile-copy span,.top-profile-copy small{font-size:12px;color:#b9c7d5;overflow-wrap:anywhere}.top-profile-card>a{color:#e6c98e;text-decoration:none;border:1px solid rgba(205,224,242,.3);border-radius:10px;padding:7px 10px;font-size:12px;white-space:nowrap}@media(max-width:480px){.top-profile-card{margin:9px 10px;padding:10px;gap:9px}.top-profile-avatar{width:54px;height:54px;flex-basis:54px}.top-profile-card>a{font-size:11px;padding:6px 8px}}\n</style><style id="azi-notifications-style">.notification-count{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;margin-inline-start:6px;border-radius:20px;background:#d9b875;color:#071321;font-size:12px;vertical-align:middle}.notification-tools{display:flex;justify-content:flex-end;margin:8px 0}.notification-tools button{font-size:12px;padding:7px 12px}.notification-list{display:grid;gap:9px}.notification-item{padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#ffffff08}.notification-item.unread{border-color:#d9b87588;background:#d9b87512}.notification-item strong{display:block;color:var(--ink);font-size:14px}.notification-item p{margin:4px 0;color:var(--muted);font-size:13px}.notification-item small{color:var(--muted);font-size:11px}.notification-item a{display:inline-block;margin-top:7px;color:#d9b875;font-size:12px;text-decoration:none}</style><style id="azi-splash-style">
+#azi-splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#071321;color:#eaf2fa;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}#azi-splash .letter{font:800 clamp(88px,22vw,132px)/1 Arial,sans-serif;color:#eaf2fa;letter-spacing:0;text-shadow:0 8px 30px rgba(183,211,237,.16)}#azi-splash .loader{width:34px;height:34px;border:3px solid rgba(220,235,248,.18);border-top-color:#b9d4ec;border-radius:50%;animation:azi-spin .8s linear infinite}#azi-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@keyframes azi-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#azi-splash .loader{animation:none;border-color:#b9d4ec}}
+</style><style id="azi-auth-gate">html{visibility:hidden}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./auth-guard.js"></script>
+<link rel="stylesheet" href="./interactions.css?v=20261206-5">
+<script src="./avatar-client.js?v=20261206-1"></script>
+<style id="azi-welcome-style">
+.azi-welcome-overlay{position:fixed;inset:0;z-index:100000;background:rgba(9,15,25,.72);backdrop-filter:blur(9px);display:grid;place-items:center;padding:14px}
+.azi-welcome-panel{width:min(720px,100%);max-height:min(88vh,900px);overflow:auto;background:#fffdfd;color:#211820;border:1px solid #e5d8df;border-radius:18px;padding:19px 21px;box-shadow:0 22px 70px #0005;direction:rtl;text-align:right}
+.azi-welcome-top{display:flex;justify-content:space-between;align-items:center;color:#8b6374;font-size:12px;border-bottom:1px solid #eadde5;padding-bottom:9px}
+.azi-welcome-top span:last-child{font-variant-numeric:tabular-nums;border:1px solid #eadde5;border-radius:20px;padding:2px 10px}
+.azi-welcome-panel h2{font-size:22px;margin:13px 0 5px;color:#211820}
+.azi-welcome-intro{color:#655b63;font-size:13px;margin:0 0 12px}
+.azi-welcome-copy{line-height:1.85}
+.azi-welcome-copy h3{font-size:14px;color:#392b33;margin:13px 0 2px}
+.azi-welcome-copy p{font-size:12px;color:#5f555d;margin:0}
+.azi-welcome-final{font-weight:bold;color:#8a435e!important;margin-top:14px!important}
+.azi-welcome-note{font-size:11px;color:#766b72;border-top:1px solid #eadde5;padding-top:9px;margin:13px 0}
+#aziWelcomeClose{width:100%;background:#211820;color:#fff;border:0;border-radius:10px;padding:10px;font:inherit;cursor:pointer}
+@media(max-width:480px){.azi-welcome-panel{padding:15px;border-radius:14px}.azi-welcome-panel h2{font-size:19px}}
+
+/* Critical consistency fix: AZi Wish light rose/ivory brand palette (no green, blue or diamond styling). */
+:root{color-scheme:light;--ink:#211820;--muted:#756b72;--line:rgba(48,35,42,.14);--pink:#e94367;--violet:#d88ca6;--cyan:#f4dce5;--rose:#f8edf1;--azi-ink:#211820;--azi-muted:#756b72;--azi-rose:#e94367;--azi-rose-deep:#d92e57;--azi-border:rgba(48,35,42,.14);--azi-surface:rgba(255,255,255,.88)}
+html{background:#fff;color-scheme:light}
+body{color:#211820;background:radial-gradient(ellipse at 12% 8%,rgba(255,220,231,.82),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(239,226,232,.85),transparent 34%),linear-gradient(145deg,#fff 0%,#fff9fb 52%,#f7f2f4 100%)}
+body:before{opacity:.18;background-image:radial-gradient(2px 2px at 12% 18%,#d94d70 45%,transparent 55%),radial-gradient(1px 1px at 73% 24%,#9f7183 45%,transparent 55%),radial-gradient(2px 2px at 38% 77%,#d94d70 45%,transparent 55%),radial-gradient(1px 1px at 88% 82%,#9f7183 45%,transparent 55%)}
+body:after{content:none!important}
+.glass,.section,.tile{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,247,250,.82));border:1px solid rgba(70,42,53,.13);box-shadow:0 12px 34px rgba(62,35,45,.07),inset 0 1px 0 #fff;color:#211820}
+.welcome h1,.section h2,.tile{color:#211820}.welcome p,.muted,.tile small,.post small{color:#756b72}
+nav{background:rgba(255,255,255,.88);border-color:rgba(35,25,31,.12);box-shadow:0 8px 28px #26151b0a}
+nav a{background:rgba(255,255,255,.9);border-color:#21171d24;color:#211820}
+button,.action{background:linear-gradient(145deg,#211820,#45313c);border:1px solid #211820;color:#fff;box-shadow:0 5px 14px rgba(30,20,25,.12)}
+button.love,.love{background:linear-gradient(120deg,#f15b78,#d92e57);border-color:#d92e57;color:#fff}
+button.outline,.action.outline{background:rgba(255,255,255,.9);border-color:#241a202b;color:#211820}
+input,textarea,select{background:rgba(255,255,255,.96);border-color:#30232a25;color:#211820}
+input::placeholder,textarea::placeholder{color:#8b7d84}
+.notice{background:rgba(255,255,255,.88);border-color:#3c29321c;color:#62545b}
+.avatar{background:linear-gradient(145deg,#fff,#f9e9ef);border-color:#d9b7c3}
+footer{border-color:#30232a18;color:#756b72}footer a{color:#d9365d}
+#azi-splash{background:linear-gradient(145deg,#fff,#fff4f7 60%,#f4edf1)!important;color:#211820!important}
+#azi-splash .letter{color:#211820!important;text-shadow:none!important}
+#azi-splash .loader{border-color:#eadde5!important;border-top-color:#e94367!important}
+.notification-count{background:#e94367!important;color:#fff!important}
+.notification-item.unread{border-color:#e9436788!important;background:#e9436712!important}
+.notification-item a{color:#d9365d!important}
+@media(prefers-reduced-motion:reduce){#azi-splash .loader{animation:none!important}}
+
+</style></head>
+<body>
+<div id="azi-splash" role="status" aria-label="در حال آماده‌سازی برنامه"><span class="letter">A</span><span class="loader" aria-hidden="true"></span></div>
+<header><div class="brand" aria-label="Azi Wish">Azi<small>W I S H</small></div><p>یک جهان، هزاران امکان</p></header>
+<section class="account-toolbar" aria-label="پنل اختصاصی کاربر"><a href="#notifications">اعلان‌ها</a><a href="./friends.html#incomingList">درخواست‌ها</a><a href="#profile">پروفایل من</a><a href="./profile.html">عکس و حریم خصوصی</a><a class="action outline" href="./auth.html?switch=1&amp;next=./index.html">ورود با حساب دیگر</a><button id="topLogout" type="button" class="outline">خروج از حساب</button></section>
+<section id="topProfileCard" class="top-profile-card hidden" aria-label="پروفایل کاربر"><div id="topProfileAvatar" class="top-profile-avatar">👤</div><div class="top-profile-copy"><strong id="topProfileName">پروفایل من</strong><span id="topProfileFather"></span><small id="topProfileBio"></small></div><a href="./profile.html">ویرایش پروفایل و عکس</a></section>
+<nav class="section-nav" aria-label="ناوبری اصلی"><a href="./contacts.html">مخاطبین</a><a href="./friends.html">دوستان و آشنایی</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./location.html">موقعیت و نقشه</a><a href="./voice-rooms.html">گفتنی‌ها</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./students.html">دانشجویان</a></nav>
+<main>
+<section class="section" id="world"><h2>دنیای AZi</h2><div class="grid">
+<div class="tile"><a href="./culture.html#wonder">🌌 عالم خیال</a></div>
+<div class="tile"><a href="./culture.html#poetry">📜 مولانا و حافظ</a></div>
+<div class="tile"><a href="./culture.html#joy">😊 آن‌هایی که می‌خندند تا بخندانند</a></div>
+<div class="tile"><a href="./culture.html#cinema">🎬 سینما و Netflix</a></div>
+<div class="tile"><a href="./culture.html#bollywood">🎞️ Bollywood</a></div>
+<div class="tile"><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">▶️ YouTube</a></div>
+<div class="tile"><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">♪ TikTok</a></div>
+<div class="tile"><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">f Facebook</a></div>
+<div class="tile"><a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer">☏ WhatsApp</a></div>
+<div class="tile"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">◎ Instagram</a></div>
+<div class="tile"><a href="./messages.html">💬 گروپ چت و پیام‌ها</a></div>
+
+<div class="tile"><a href="./students.html">🎓 دنیای دانشجویان</a></div>
+<div class="tile"><a href="./index.html#share">↗️ اشتراک‌گذاری AZi</a></div>
+
+</div></section>
+<section class="section" id="profile"><h2>صفحه شخصی من</h2><p id="authHint" class="notice">برای استفاده از امکانات اجتماعی وارد شوید.</p><p id="connectionStatus" class="notice">در حال اتصال…</p><p id="profileStatus" class="notice"></p><div id="profileView" class="hidden"><div class="profile-head"><div class="avatar" id="profileAvatar">😊</div><div><strong id="profileName"></strong><div class="muted" id="profileFatherName"></div><div class="muted" id="profileBio"></div></div></div><button class="outline" id="editProfileBtn" type="button">ویرایش پروفایل</button> <a class="action outline" href="./profile.html">تنظیم عکس پروفایل</a> <a class="action outline" href="./auth.html?switch=1&amp;next=./index.html">ورود با حساب دیگر</a> <button id="logoutOnline" type="button">خروج از حساب</button></div>
+<div id="profileEditor"><p class="muted">برای تکمیل پروفایل، نام، نام پدر و تخلص خود را وارد کنید. نام پدر فقط برای خود شما قابل مشاهده است.</p><label for="firstName">نام</label><input id="firstName" maxlength="40" autocomplete="given-name" placeholder="نام"><label for="fatherName">نام پدر</label><input id="fatherName" maxlength="40" placeholder="نام پدر"><label for="lastName">تخلص</label><input id="lastName" maxlength="40" autocomplete="family-name" placeholder="تخلص"><label for="avatar">تصویر نمایشی</label><select id="avatar"><option>😊</option><option>🌹</option><option>⭐</option><option>🦋</option><option>🌙</option></select><textarea id="bio" maxlength="180" placeholder="معرفی کوتاه (اختیاری)"></textarea><button id="saveProfileBtn" type="button">ذخیره مشخصات پروفایل</button></div><div class="notification-mini" id="notifications"><div class="notification-mini-head"><strong>اعلان‌ها</strong><span id="notificationCount" class="notification-count" aria-live="polite">0</span><button id="markAllNotificationsRead" class="outline" type="button">خواندن همه</button></div><p id="notificationStatus" class="notice" aria-live="polite">اعلان‌های حساب شما در اینجا نمایش داده می‌شوند.</p><div id="notificationList" class="notification-list"></div></div></section>
+<section class="section" id="share"><h2>اشتراک‌گذاری AZi</h2><p>لینک رسمی برنامه را برای دوستان خود بفرستید.</p><div class="share-row"><button type="button" data-share="WhatsApp">WhatsApp</button><button type="button" data-share="Telegram">Telegram</button><button type="button" data-share="Facebook">Facebook</button><button type="button" data-share="Instagram">Instagram</button><button type="button" data-share="X">X / Twitter</button></div><p id="shareStatus" class="notice">در صورت پشتیبانی دستگاه، منوی اشتراک‌گذاری باز می‌شود؛ در غیر آن لینک کپی می‌شود.</p></section>
+<div id="aziWelcomeOverlay" class="azi-welcome-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="aziWelcomeTitle">
+ <section class="azi-welcome-panel">
+  <div class="azi-welcome-top"><span>AZi Wish</span><span id="aziWelcomeCountdown">02:00</span></div>
+  <h2 id="aziWelcomeTitle">به خانوادهٔ AZi Wish خوش آمدید</h2>
+  <p class="azi-welcome-intro">عضویت شما تکمیل شد. این راهنما را با دقت بخوانید تا با بخش‌ها و امکانات برنامه آشنا شوید.</p>
+  <div class="azi-welcome-copy">
+   <h3>۱. حساب و پروفایل شخصی</h3><p>در پروفایل، نام و عکس خود را ثبت و ویرایش کنید، توضیحات کوتاه بنویسید و تنظیمات حریم خصوصی را مدیریت نمایید. کارت پروفایل شما در بالای صفحه نمایش داده می‌شود.</p>
+   <h3>۲. مخاطبین، دوستان و پیام‌رسان</h3><p>از بخش مخاطبین و دوستان برای پیدا کردن و ارتباط با کاربران استفاده کنید. در پیام‌رسان می‌توانید گفت‌وگو کنید و رسانه بفرستید؛ پیش از ارسال، مخاطب و محتوای پیام را بررسی کنید.</p>
+   <h3>۳. صفحهٔ مجازی و جامعه</h3><p>نوشته‌ها و دیدگاه‌ها را در صفحهٔ مجازی دنبال کنید. هنگام انتشار، به احترام دیگران و قواعد جامعه توجه داشته باشید. ترجمهٔ نوشته‌ها در صورت نیاز قابل استفاده است.</p>
+   <h3>۴. فرهنگ، ادبیات و سرگرمی</h3><p>در بخش فرهنگ با آثار شاعران و نویسندگان، از جمله حافظ شیرازی و مولانا جلال‌الدین محمد بلخی و دیگر شاعران، آشنا شوید؛ همچنین بخش‌های عالم خیال، ادبیات ازبکی، سینما و Bollywood را ببینید.</p>
+   
+   <h3>۶. بخش دانشجویان و امکانات ارتباطی</h3><p>از بخش دانشجویان برای محتوای آموزشی و ارتباطات مرتبط استفاده کنید. اشتراک‌گذاری موقعیت اختیاری است و تنها با اجازهٔ خودتان انجام می‌شود.</p>
+   <h3>۷. امنیت و حریم خصوصی</h3><p>رمز عبور و کد تأیید خود را در اختیار هیچ‌کس نگذارید. اطلاعات شخصی و رسانه‌ها را با دقت به اشتراک بگذارید و تنظیمات حریم خصوصی را مرور کنید. خروج از حساب به معنی حذف حساب یا اطلاعات شما نیست.</p>
+   <h3>۸. زبان برنامه</h3><p>زبان دلخواه خود را از تنظیمات زبان انتخاب کنید. زبان‌های برنامه شامل انگلیسی، پشتو، دری و ازبکی است؛ در صفحات مختلف باید زبان انتخاب‌شده حفظ شود.</p>
+   <p class="azi-welcome-final">از حضور شما در AZi Wish سپاس‌گزاریم. امیدواریم این فضا برای دوستی، فرهنگ، دانش و همکاری مفید باشد.</p>
+  </div>
+  <p class="azi-welcome-note">این پیام فقط برای دو دقیقه پس از نخستین ورود نمایش داده می‌شود و سپس برای همیشه از حساب شما کنار می‌رود. پروفایل و اطلاعات حساب محفوظ می‌ماند.</p>
+  <button id="aziWelcomeClose" type="button">بستن راهنما</button>
+ </section>
+</div></main><footer>AZi Wish © 2026<br><a href="./privacy.html">حریم خصوصی</a> | <a href="./terms.html">شرایط استفاده</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cfg=window.AZI_SUPABASE_CONFIG;
+let db=null,session=null,profile=null,postsChannel=null,notificationsChannel=null;
+window.AZI_GET_MESSENGER_CONTEXT=()=>({db,session});
+const status=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
+function setAuthUI(){
+ const signed=!!session;
+ $('profileEditor').classList.toggle('hidden',!signed);
+ $('profileView').classList.toggle('hidden',!signed||!profile);
+ $('authHint').textContent=signed?'حساب آنلاین شما متصل است.':'برای ساخت پروفایل و انتشار نوشته، ابتدا وارد حساب آنلاین شوید.';
+ const authLink=$('authLink');if(authLink){authLink.textContent=signed?'حساب شما فعال است':'ورود و ثبت‌نام امن آنلاین';authLink.href=signed?'#profile':'./auth.html';}
+ $('logoutOnline').classList.toggle('hidden',!signed);
+ if($('postText'))$('postText').disabled=!signed;
+ if($('publishBtn'))$('publishBtn').disabled=!signed;
+ if(!signed){$('profileView').classList.add('hidden');$('profileEditor').classList.add('hidden')}
+}
+function escapeText(value){return String(value??'')}
+async function loadProfile(){
+ if(!session){profile=null;window.profilePrivate=null;$('topProfileCard').classList.add('hidden');setAuthUI();return}
+ const {data,error}=await db.from('profiles').select('id,username,first_name,last_name,display_name,bio,avatar_url').eq('id',session.user.id).maybeSingle();
+ if(error){status('profileStatus','خطا در دریافت پروفایل: '+error.message);return}
+ profile=data;
+ const privateResult=await db.from('profile_private_details').select('father_name').eq('user_id',session.user.id).maybeSingle();
+ if(privateResult.error){status('profileStatus','دریافت نام پدر ممکن نشد: '+privateResult.error.message);return}
+ window.profilePrivate=privateResult.data||{father_name:''};
+ if(profile){
+  const fullName=[profile.first_name,profile.last_name].filter(Boolean).join(' ');
+  $('profileName').textContent=fullName||profile.username||'پروفایل AZi Wish';
+  $('profileFatherName').textContent=window.profilePrivate.father_name?'نام پدر: '+window.profilePrivate.father_name:'';
+  $('profileBio').textContent=profile.bio||'';
+  $('topProfileCard').classList.remove('hidden');
+  $('topProfileName').textContent=fullName||profile.username||'پروفایل من';
+  $('topProfileFather').textContent=window.profilePrivate.father_name?'نام پدر: '+window.profilePrivate.father_name:'';
+  $('topProfileBio').textContent=profile.bio||'';
+  const avatarUrls=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,[session.user.id]):{};
+  if(window.aziSetAvatarElement){window.aziSetAvatarElement($('profileAvatar'),avatarUrls[session.user.id],profile.avatar_url||'😊');window.aziSetAvatarElement($('topProfileAvatar'),avatarUrls[session.user.id],profile.avatar_url||'👤')}
+  else {$('profileAvatar').textContent=profile.avatar_url||'😊';$('topProfileAvatar').textContent=profile.avatar_url||'👤'}
+  $('firstName').value=profile.first_name||'';
+  $('fatherName').value=window.profilePrivate.father_name||'';
+  $('lastName').value=profile.last_name||'';
+  $('bio').value=profile.bio||'';
+  $('avatar').value=profile.avatar_url||'😊';
+  const complete=!!(profile.first_name&&window.profilePrivate.father_name&&profile.last_name);
+  $('profileView').classList.toggle('hidden',!complete);
+  $('profileEditor').classList.toggle('hidden',complete);
+  if(!complete)status('profileStatus','برای تکمیل حساب، نام، نام پدر و تخلص را ثبت کنید.');
+ }else{
+  $('profileView').classList.add('hidden');
+  $('profileEditor').classList.remove('hidden');
+  status('profileStatus','مشخصات اصلی خود را ثبت کنید.');
+ }
+ setAuthUI();
+}
+async function loadNotifications(){
+ const list=$('notificationList');if(!list)return;list.replaceChildren();
+ if(!session){$('notificationCount').textContent='0';status('notificationStatus','برای دیدن اعلان‌ها وارد حساب شوید.');return}
+ const {data,error}=await db.from('azi_notifications').select('id,notification_type,entity_id,title,body,created_at,read_at,profiles!azi_notifications_actor_id_fkey(display_name,username)').eq('user_id',session.user.id).order('created_at',{ascending:false}).limit(40);
+ if(error){status('notificationStatus','دریافت اعلان‌ها ممکن نشد: '+error.message);return}
+ const rows=data||[],unread=rows.filter(n=>!n.read_at).length;
+ $('notificationCount').textContent=String(unread>99?'99+':unread);
+ status('notificationStatus',rows.length?'آخرین اعلان‌های حساب شما':'هنوز اعلانی ندارید.');
+ rows.forEach(n=>{
+  const item=document.createElement('article');item.className='notification-item'+(n.read_at?'':' unread');
+  const heading=document.createElement('strong');heading.textContent=n.title||'اعلان جدید';
+  const actor=n.profiles?.display_name||n.profiles?.username;
+  const body=document.createElement('p');body.textContent=(actor?actor+' — ':'')+(n.body||'');
+  const date=document.createElement('small');date.textContent=new Date(n.created_at).toLocaleString(window.AZI_LOCALE||'fa-AF');
+  const link=document.createElement('a');if(n.notification_type==='direct_message'){link.href='./messages.html';link.textContent='بازکردن پیام‌رسان'}else{link.href='./friends.html'+(n.notification_type==='friend_request'?'#incomingList':'#friendList');link.textContent=n.notification_type==='friend_request'?'دیدن درخواست دوستی':'دیدن فهرست دوستان'}
+  if(!n.read_at){item.addEventListener('click',async(event)=>{const target=event.target;const destination=target.closest&&target.closest('a')?target.closest('a').href:null;const {error:updateError}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('id',n.id).eq('user_id',session.user.id);if(!updateError){item.classList.remove('unread');await loadNotifications();if(destination)location.href=destination}})}
+  item.append(heading,body,date,link);list.append(item);
+ });
+}
+async function markAllNotificationsRead(){
+ if(!session)return;
+ const {error}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('user_id',session.user.id).is('read_at',null);
+ if(error){status('notificationStatus','به‌روزرسانی اعلان‌ها ناموفق بود: '+error.message);return}
+ await loadNotifications();
+}
+function subscribeNotifications(){
+ if(notificationsChannel){db.removeChannel(notificationsChannel);notificationsChannel=null}
+ if(!session)return;
+ notificationsChannel=db.channel('azi-notifications-'+session.user.id)
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'azi_notifications',filter:'user_id=eq.'+session.user.id},()=>loadNotifications())
+  .subscribe();
+}
+async function showEditor(){
+ if(!session){location.href='./auth.html';return}
+ $('firstName').value=profile?.first_name||'';
+ $('fatherName').value=window.profilePrivate?.father_name||'';
+ $('lastName').value=profile?.last_name||'';
+ $('bio').value=profile?.bio||'';
+ $('avatar').value=profile?.avatar_url||'😊';
+ $('profileEditor').classList.remove('hidden');
+}
+async function saveProfile(){
+ if(!session){alert('ابتدا وارد حساب آنلاین شوید.');location.href='./auth.html';return}
+ const first_name=$('firstName').value.trim(),father_name=$('fatherName').value.trim(),last_name=$('lastName').value.trim();
+ const bio=$('bio').value.trim(),avatar_url=$('avatar').value;
+ if(!first_name||!father_name||!last_name){alert('لطفاً نام، نام پدر و تخلص را هر سه وارد کنید.');return}
+ const display_name=[first_name,last_name].join(' ');
+ const privateResult=await db.from('profile_private_details').upsert({user_id:session.user.id,father_name,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(privateResult.error){status('profileStatus','ذخیره نام پدر ناموفق بود: '+privateResult.error.message);return}
+ const {error}=await db.from('profiles').update({first_name,last_name,display_name,bio,avatar_url}).eq('id',session.user.id);
+ if(error){status('profileStatus','ذخیره نام و تخلص ناموفق بود: '+error.message);return}
+ status('profileStatus','نام، نام پدر و تخلص با موفقیت ذخیره شد.');
+ await loadProfile();
+}
+async function logout(){
+ if(!session)return;
+ if(!window.confirm('آیا می‌خواهید از این حساب در این دستگاه خارج شوید؟ حساب و اطلاعات شما حذف نمی‌شود.'))return;
+ const {error}=await db.auth.signOut({scope:'local'});
+ if(error){status('profileStatus','خروج ناموفق بود: '+error.message);return}
+ session=null;profile=null;
+ location.replace('./auth.html?switch=1');
+}
+async function publishPost(){
+ if(!session){alert('برای انتشار نوشته ابتدا وارد شوید.');location.href='./auth.html';return}
+ const field=$('postText'),body=field.value.trim();
+ if(!body){alert('لطفاً نوشته‌ای وارد کنید.');return}
+ $('publishBtn').disabled=true;
+ const {error}=await db.from('posts').insert({author_id:session.user.id,body});
+ $('publishBtn').disabled=false;
+ if(error){status('feedStatus','انتشار نوشته ناموفق بود: '+error.message);return}
+ field.value='';status('feedStatus','نوشته با موفقیت در فضای آنلاین منتشر شد.');await showPosts();
+}
+async function likePost(postId,alreadyLiked,button){
+ if(!session){status('feedStatus','برای پسندیدن، ابتدا وارد حساب شوید.');return}
+ if(!button||button.disabled)return;
+ const count=Number(button.dataset.count||0),nextLiked=!alreadyLiked;
+ button.disabled=true;button.dataset.liked=String(nextLiked);button.dataset.count=String(Math.max(0,count+(nextLiked?1:-1)));
+ button.textContent=(nextLiked?'♥ پسندیده‌اید':'♥ پسند')+' '+button.dataset.count;
+ button.setAttribute('aria-pressed',String(nextLiked));
+ const result=nextLiked
+  ?await db.from('post_likes').insert({post_id:postId,user_id:session.user.id})
+  :await db.from('post_likes').delete().eq('post_id',postId).eq('user_id',session.user.id);
+ if(result.error){
+  button.dataset.liked=String(alreadyLiked);button.dataset.count=String(count);
+  button.textContent=(alreadyLiked?'♥ پسندیده‌اید':'♥ پسند')+' '+count;button.setAttribute('aria-pressed',String(alreadyLiked));
+  status('feedStatus','ثبت پسند انجام نشد؛ دوباره تلاش کنید.');
+ }else{button.dataset.liked=String(nextLiked)}
+ button.disabled=false;
+}
+function openCommentComposer(host,postId,commentId=null){
+ if(!session){status('feedStatus','برای نوشتن دیدگاه یا پاسخ، ابتدا وارد حساب شوید.');return}
+ if(!host)return;
+ const existing=host.querySelector('.azi-comment-composer');
+ if(existing){existing.querySelector('textarea')?.focus();return}
+ const form=document.createElement('form');form.className='azi-comment-composer';form.style.cssText='display:grid;gap:8px;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035)';
+ const field=document.createElement('textarea');field.rows=3;field.maxLength=2000;field.required=true;field.placeholder=commentId?'پاسخ خود را بنویسید…':'دیدگاه خود را بنویسید…';field.style.cssText='width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.12);color:inherit;font:inherit;resize:vertical';
+ const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+ const submit=document.createElement('button');submit.type='submit';submit.textContent=commentId?'ثبت پاسخ':'ثبت دیدگاه';
+ const cancel=document.createElement('button');cancel.type='button';cancel.className='outline';cancel.textContent='لغو';cancel.addEventListener('click',()=>form.remove());
+ actions.append(submit,cancel);form.append(field,actions);host.append(form);field.focus();
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();const body=field.value.trim();if(!body)return;
+  submit.disabled=true;cancel.disabled=true;status('feedStatus',commentId?'در حال ثبت پاسخ…':'در حال ثبت دیدگاه…');
+  const row={post_id:postId,author_id:session.user.id,body};
+  if(commentId)row.parent_comment_id=commentId;
+  const {error}=await db.from('comments').insert(row);
+  if(error){status('feedStatus',(commentId?'ثبت پاسخ':'ثبت دیدگاه')+' ناموفق بود: '+error.message);submit.disabled=false;cancel.disabled=false;return}
+  status('feedStatus',commentId?'پاسخ ثبت شد.':'دیدگاه ثبت شد.');await showPosts();
+ });
+}
+async function commentPost(postId){
+ const article=document.querySelector('[data-post-id="'+postId+'"]');
+ openCommentComposer(article,postId);
+}
+async function replyToComment(postId,commentId){
+ const thread=document.querySelector('[data-comment-id="'+commentId+'"]');
+ openCommentComposer(thread,postId,commentId);
+}
+async function showPosts(){
+ const container=$('posts');if(!container)return;container.replaceChildren();
+ if(!db){status('feedStatus','اتصال Supabase تنظیم نشده است.');return}
+ const {data,error}=await db.from('posts')
+  .select('id,body,created_at,author_id,profiles!posts_author_id_fkey(display_name,username,avatar_url),post_likes(user_id),comments(id,body,created_at,parent_comment_id,author_id,profiles!comments_author_id_fkey(display_name,username))')
+  .order('created_at',{ascending:false}).limit(60);
+ if(error){status('feedStatus','دریافت نوشته‌ها ممکن نشود. بررسی کنید SQL schema در Supabase اجرا شده باشد. '+error.message);return}
+ status('feedStatus',data.length?'نمایش نوشته‌های عمومی آنلاین':'هنوز نوشته‌ای منتشر نشده است.');
+ data.forEach(post=>{
+  const article=document.createElement('article');article.className='post';article.dataset.postId=post.id;
+  const author=post.profiles||{},heading=document.createElement('strong');
+  heading.textContent=(author.avatar_url||'😊')+' '+(author.display_name||author.username||'کاربر AZi Wish');
+  const paragraph=document.createElement('p');paragraph.textContent=post.body;
+  const date=document.createElement('small');date.dataset.aziTimestamp=post.created_at;date.textContent=new Date(post.created_at).toLocaleString(window.AZI_LOCALE||'fa-AF');
+  const actions=document.createElement('div');actions.className='post-actions';
+  const liked=(post.post_likes||[]).some(x=>x.user_id===session?.user?.id);
+  const like=document.createElement('button');like.className='love';like.dataset.liked=String(liked);like.dataset.count=String((post.post_likes||[]).length);like.setAttribute('aria-pressed',String(liked));like.textContent=(liked?'♥ پسندیده‌اید':'♥ پسند')+' '+like.dataset.count;like.onclick=()=>likePost(post.id,like.dataset.liked==='true',like);
+  const comment=document.createElement('button');comment.className='outline';comment.textContent='نوشتن دیدگاه';comment.onclick=()=>commentPost(post.id);
+  actions.append(like,comment);article.append(heading,paragraph,date,actions);
+  const comments=post.comments||[];
+  comments.filter(c=>!c.parent_comment_id).forEach(c=>{
+   const thread=document.createElement('div');thread.dataset.commentId=c.id;thread.style.cssText='margin-top:9px;padding:8px 10px;border-inline-start:2px solid var(--line)';
+   const line=document.createElement('p');line.className='muted';line.textContent='💬 '+(c.profiles?.display_name||c.profiles?.username||'عضو')+' : '+c.body;thread.append(line);
+   if(session?.user?.id===post.author_id){
+    const reply=document.createElement('button');reply.type='button';reply.className='outline';reply.textContent='پاسخ صاحب پست';reply.style.cssText='padding:4px 9px;font-size:11px';reply.addEventListener('click',()=>replyToComment(post.id,c.id));thread.append(reply);
+   }
+   comments.filter(r=>r.parent_comment_id===c.id).forEach(r=>{
+    const answer=document.createElement('p');answer.className='muted';answer.style.cssText='margin:7px 12px 2px';answer.textContent='↳ '+(r.profiles?.display_name||r.profiles?.username||'صاحب پست')+' : '+r.body;thread.append(answer);
+   });
+   article.append(thread);
+  });
+  container.append(article);
+ });
+}
+
+async function showOneTimeWelcome(){
+ if(!session?.user?.user_metadata?.azi_welcome_pending)return;
+ const userId=session.user.id;
+ let {data:state,error}=await db.from('user_welcome_state').select('user_id,shown_at,expires_at,removed_at').eq('user_id',userId).maybeSingle();
+ if(error){console.warn('Welcome state could not be read:',error.message);return}
+ if(!state){
+  const created=await db.from('user_welcome_state').insert({user_id:userId}).select('user_id,shown_at,expires_at,removed_at').single();
+  if(created.error){
+   if(created.error.code!=='23505'){console.warn('Welcome state could not be created:',created.error.message);return}
+   const retry=await db.from('user_welcome_state').select('user_id,shown_at,expires_at,removed_at').eq('user_id',userId).maybeSingle();
+   if(retry.error||!retry.data)return;state=retry.data;
+  }else state=created.data;
+ }
+ if(state.removed_at||!state.expires_at||new Date(state.expires_at).getTime()<=Date.now()){
+  if(!state.removed_at)await db.from('user_welcome_state').update({removed_at:new Date().toISOString()}).eq('user_id',userId);
+  await db.auth.updateUser({data:{azi_welcome_pending:false}});
+  return;
+ }
+ const overlay=$('aziWelcomeOverlay'),timer=$('aziWelcomeCountdown');
+ if(!overlay||!timer)return;
+ const expiresAt=new Date(state.expires_at).getTime();
+ let interval=null;
+ const hide=async()=>{
+  if(interval)clearInterval(interval);
+  overlay.classList.add('hidden');
+  await db.from('user_welcome_state').update({removed_at:new Date().toISOString()}).eq('user_id',userId);
+  await db.auth.updateUser({data:{azi_welcome_pending:false}});
+ };
+ const tick=()=>{
+  const remaining=Math.max(0,expiresAt-Date.now());
+  timer.textContent=String(Math.floor(remaining/60000)).padStart(2,'0')+':'+String(Math.floor((remaining%60000)/1000)).padStart(2,'0');
+  if(remaining<=0){clearInterval(interval);hide()}
+ };
+ $('aziWelcomeClose')?.addEventListener('click',hide,{once:true});
+ overlay.classList.remove('hidden');
+ interval=setInterval(tick,1000);tick();
+}
+
+async function init(){
+ if(!window.supabase||!cfg?.url||!cfg?.anonKey){status('connectionStatus','تنظیمات Supabase پیدا نشد.');setAuthUI();return}
+ db=window.AZI_SUPABASE_CLIENT||window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});window.AZI_SUPABASE_CLIENT=db;
+ const {data,error}=await db.auth.getSession();
+ if(error){status('connectionStatus','خطای اتصال حساب: '+error.message);return}
+ session=data.session;
+ status('connectionStatus',session?'اتصال آنلاین برقرار است.':'برای استفاده از امکانات اجتماعی وارد شوید.');
+ setAuthUI();await showOneTimeWelcome();await loadProfile();await showPosts();await loadNotifications();subscribeNotifications();window.dispatchEvent(new Event('azi-auth-ready'));
+ db.auth.onAuthStateChange((_event,nextSession)=>{
+  session=nextSession;
+  setTimeout(async()=>{setAuthUI();await showOneTimeWelcome();await loadProfile();await showPosts();await loadNotifications();subscribeNotifications();window.dispatchEvent(new Event('azi-auth-ready'))},0);
+ });
+}
+$('markAllNotificationsRead')?.addEventListener('click',markAllNotificationsRead);
+$('logoutOnline')?.addEventListener('click',logout);
+$('topLogout')?.addEventListener('click',logout);
+$('publishBtn')?.addEventListener('click',publishPost);
+$('saveProfileBtn').addEventListener('click',saveProfile);
+$('editProfileBtn').addEventListener('click',showEditor);
+$('refreshPosts')?.addEventListener('click',showPosts);
+init();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+<script>
+document.querySelectorAll('[data-share]').forEach(button=>button.addEventListener('click',async()=>{
+ const url=location.origin+location.pathname;
+ const message='به AZi Wish بپیوندید: '+url;
+ try{
+  if(navigator.share){await navigator.share({title:'AZi Wish',text:message,url});}
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(message);document.getElementById('shareStatus').textContent='لینک AZi کپی شد؛ آن را در '+button.dataset.share+' شریک کنید.';}
+  else{window.prompt('لینک AZi Wish را کپی کنید:',url);}
+ }catch(e){if(e.name!=='AbortError')document.getElementById('shareStatus').textContent='اشتراک‌گذاری انجام نشد؛ لینک برنامه: '+url;}
+}));
+document.getElementById('shareLocationBtn')?.addEventListener('click',()=>{
+ const out=document.getElementById('locationStatus');
+ if(!navigator.geolocation){out.textContent='مرورگر شما مکان‌یابی را پشتیبانی نمی‌کند.';return}
+ out.textContent='در انتظار اجازه شما برای دریافت مکان…';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const url='https://maps.google.com/?q='+pos.coords.latitude+','+pos.coords.longitude;
+  if(navigator.share)navigator.share({title:'مکان من',text:'مکان فعلی من در AZi Wish',url}).catch(()=>{out.textContent='مکان دریافت شد؛ اشتراک‌گذاری لغو شد.'});
+  else{navigator.clipboard?.writeText(url);out.textContent='پیوند مکان کپی شد؛ می‌توانید آن را برای مخاطب بفرستید.';}
+ },()=>{out.textContent='اجازه مکان داده نشد یا دریافت مکان ممکن نشد.';},{enableHighAccuracy:true,timeout:10000});
+});
+</script>
+<script src="./language.js?v=20261205-6"></script><script>(function(){const s=document.getElementById("azi-splash");if(!s)return;function hide(){setTimeout(()=>{s.classList.add("is-hidden");setTimeout(()=>s.remove(),400)},350)}if(document.documentElement.getAttribute("data-auth-check")==="pending")document.addEventListener("azi:auth-ready",hide,{once:true});else hide()})();</script><script src="./interactions.js?v=20261206-7"></script>
+</body></html>

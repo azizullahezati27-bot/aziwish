@@ -1,0 +1,21 @@
+{
+  "name": "AZi Wish",
+  "short_name": "AZi Wish",
+  "description": "جامعه‌ای برای عشق، دوستی، همدلی و فرهنگ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff9fb",
+  "theme_color": "#fff9fb",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon.svg?v=3",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
