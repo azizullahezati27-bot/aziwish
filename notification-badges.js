@@ -1,0 +1,10 @@
+(()=>{'use strict';
+function addBadge(link,count){if(!link)return;let badge=link.querySelector('.azi-count-badge');if(!badge){badge=document.createElement('span');badge.className='azi-count-badge';link.append(badge)}badge.textContent=new Intl.NumberFormat('fa-IR').format(count);badge.hidden=!count;link.setAttribute('aria-label',(link.getAttribute('aria-label')||'اعلان‌ها')+(count?'، '+count+' مورد خوانده‌نشده':''))}
+async function init(){const cfg=window.AZI_SUPABASE_CONFIG;if(!window.supabase||!cfg?.url||!cfg?.anonKey)return;const db=window.AZI_SUPABASE_CLIENT||window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data}=await db.auth.getUser();if(!data?.user)return;const uid=data.user.id;
+const bell=()=>document.querySelector('#aziGlobalNav .azi-quick-link[href*="notifications.html"]');
+const friends=()=>document.querySelector('#aziGlobalNav .azi-quick-link[href*="friends.html#incomingList"]');
+async function refresh(){const [{count:unread,error:e1},{count:requests,error:e2}]=await Promise.all([db.from('azi_notifications').select('id',{count:'exact',head:true}).eq('recipient_id',uid).is('read_at',null),db.from('azi_friend_requests').select('id',{count:'exact',head:true}).eq('recipient_id',uid).eq('status','pending')]);if(!e1)addBadge(bell(),unread||0);if(!e2)addBadge(friends(),requests||0)}
+await refresh();db.channel('azi-global-badges-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'azi_notifications',filter:'recipient_id=eq.'+uid},refresh).on('postgres_changes',{event:'*',schema:'public',table:'azi_friend_requests',filter:'recipient_id=eq.'+uid},refresh).subscribe();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0),{once:true});else setTimeout(init,0);
+})();

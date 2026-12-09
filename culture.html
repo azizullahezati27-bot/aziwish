@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321"><title>فرهنگ و سرگرمی | AZi Wish</title>
+<link rel="stylesheet" href="./sections.css">
+<style>
+.poetry-tools{display:grid;grid-template-columns:1fr 170px;gap:10px;margin:16px 0}
+.poetry-tools input,.poetry-tools select{width:100%;min-width:0;padding:12px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff;color:#222;font:inherit}
+#poetryCollection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.poetry-card{margin:0;padding:18px;border:1px solid var(--line,#e7dfe4);border-radius:16px;background:rgba(255,255,255,.88)}
+.poetry-card h3{margin:0 0 4px;font-size:17px}
+.poetry-author{display:inline-block;color:#a34b68;margin-bottom:10px}
+.poetry-verse{white-space:pre-line;line-height:2.2;margin:0;color:#302830}
+.poetry-count{font-size:12px;color:#777}
+@media(max-width:520px){.poetry-tools{grid-template-columns:1fr}}
+
+/* AZi Wish: keep every culture section aligned with the navy page theme. */
+.poetry-tools input,.poetry-tools select,
+.family-workspace input,.family-workspace select,.family-workspace textarea,
+.joy-form input,.joy-form select,.joy-form textarea,
+.wonder-workspace textarea,.wonder-workspace select,
+.wonder-experience-story textarea{
+  background:rgba(5,20,34,.88)!important;
+  color:var(--azi-user-text,#edf2f8)!important;
+  border:1px solid rgba(204,224,244,.42)!important;
+}
+.poetry-tools input::placeholder,.family-workspace input::placeholder,
+.family-workspace textarea::placeholder,.joy-form input::placeholder,
+.joy-form textarea::placeholder,.wonder-workspace textarea::placeholder,
+.wonder-experience-story textarea::placeholder{color:#b9c9d8!important;opacity:1}
+.poetry-tools select option,.family-workspace select option,.joy-form select option,
+.wonder-workspace select option{background:#10263b;color:#edf2f8}
+#poetryCollection .poetry-card,
+.family-person,.family-workspace,.family-entry,
+.joy-card,.joy-form,.joy-user-post,
+.wonder-world,.wonder-experience,.wonder-workspace,
+.wonder-entry,.wonder-experience-gallery figure,
+.wonder-experience-story,.wonder-video{
+  background:linear-gradient(135deg,rgba(23,50,73,.94),rgba(8,25,42,.96))!important;
+  border:1px solid rgba(204,224,244,.34)!important;
+  color:var(--azi-user-text,#edf2f8)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.16);
+}
+.poetry-verse,.family-person p,.family-entry p,.joy-card p,
+.wonder-world p,.wonder-world-content p,.wonder-experience-story p,
+.family-privacy,.joy-small,.poetry-count{color:#c1cedb!important}
+.poetry-author,.joy-tag{color:#b9d4ec!important}
+.family-person button,.family-actions button,.joy-tabs button,
+.joy-actions button,.joy-card button,.wonder-world button,
+.wonder-actions button,.wonder-detail-toggle,.joy-detail-toggle{
+  background:#10283e!important;color:var(--azi-user-text,#edf2f8)!important;
+  border:1px solid rgba(204,224,244,.48)!important;
+}
+.wonder-experience-gallery figcaption{color:#dce8f3!important;background:#10263b}
+
+/* Dark detail panels and controls: remove the pale/white blocks in this page. */
+.wonder-detail,.joy-detail,.wonder-detail.is-visible,.joy-detail.is-visible{
+  display:block;
+  background:rgba(5,20,34,.96)!important;
+  color:var(--azi-user-text,#edf2f8)!important;
+  border:1px solid rgba(204,224,244,.35)!important;
+  border-right:3px solid #d6b56e!important;
+}
+.wonder-world .wonder-detail-toggle,.joy-detail-toggle,
+#wonderExperienceHead button,#wonderBackToWorlds,#wonderBackToWorldsBottom{
+  background:linear-gradient(135deg,rgba(23,50,73,.98),rgba(8,25,42,.98))!important;
+  color:var(--azi-user-text,#edf2f8)!important;
+  border:1px solid rgba(214,181,110,.55)!important;
+}
+.wonder-breath{
+  background:linear-gradient(135deg,rgba(23,50,73,.98),rgba(8,25,42,.98))!important;
+  border-color:rgba(214,181,110,.4)!important;
+}
+.wonder-breath span{color:#d6b56e!important}
+.brand,.brand small,.kicker,.hero h1,#wonder>h2,#poetry>h2,#family>h2,#joy>h2{
+  color:#d6b56e!important;
+}
+
+</style>
+<style id="azi-auth-gate">html{visibility:hidden}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./auth-guard.js"></script>
+<link rel="stylesheet" href="./interactions.css?v=20261207-10">
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand">AZi<small>W I S H</small></div><a class="back" href="./index.html">خانه</a></header>
+<nav class="section-nav" aria-label="ناوبری اصلی">
+<a href="./contacts.html">مخاطبین</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./students.html">دانشجویان</a>
+<a href="./profile.html#myPhotos">عکس‌های من</a><a href="./live.html">پخش زنده</a></nav>
+<section class="hero"><div class="kicker">CULTURE & INSPIRATION</div><h1>فرهنگ، هنر و سرگرمی</h1><p class="muted">جایی برای شعر، اندیشه، خانواده و هنر.</p></section>
+<section class="grid">
+<a class="tile" href="#wonder"><strong>عالم خیال</strong></a>
+<a class="tile" href="#poetry"><strong>حضرت مولانا و حافظ</strong></a>
+<a class="tile" href="#family"><strong>مهر خانواده</strong></a>
+<a class="tile" href="#joy"><strong>طنز و لبخند</strong></a>
+<a class="tile" href="#cinema"><strong>سینما و Netflix</strong></a>
+<a class="tile" href="#bollywood"><strong>Bollywood</strong></a>
+</section>
+<style id="azi-wonder-style">
+.wonder-detail,.joy-detail{display:none;margin:10px 0 0;padding:10px 12px;border-right:3px solid #9a7888;border-radius:8px;background:#fbf7fa;color:#51444c;line-height:2;font-size:13px}
+.wonder-detail.is-visible,.joy-detail.is-visible{display:block}
+.wonder-world .wonder-detail-toggle,.joy-detail-toggle{display:inline-block;margin-top:9px;font:inherit;border:1px solid #30252c;border-radius:10px;padding:8px 12px;background:#fff;color:#211a20;cursor:pointer}
+.wonder-detail-toggle:focus-visible,.joy-detail-toggle:focus-visible{outline:3px solid #9a7888;outline-offset:2px}
+
+#wonder .wonder-intro{max-width:760px;line-height:2}
+#wonder .wonder-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:18px 0 22px}
+#wonder .wonder-gallery figure{margin:0;overflow:hidden;border:1px solid var(--line,rgba(205,224,242,.3));border-radius:16px;background:rgba(8,24,41,.8);box-shadow:0 10px 26px #0002}
+#wonder .wonder-gallery img{display:block;width:100%;height:190px;object-fit:cover;transition:transform .35s ease}
+#wonder .wonder-gallery figure:hover img{transform:scale(1.035)}
+#wonder .wonder-gallery figcaption{padding:9px 12px;color:var(--ink,#edf2f8);font-size:13px;text-align:center}
+@media(max-width:520px){#wonder .wonder-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#wonder .wonder-gallery img{height:135px}}
+
+.wonder-worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.wonder-world{padding:16px;border:1px solid var(--line,#ddd);border-radius:16px;background:rgba(255,255,255,.78)}
+.wonder-experience[hidden]{display:none}.wonder-experience{margin:18px 0;padding:18px;border:1px solid var(--line,#ddd);border-radius:18px;background:#fbf7fa}.wonder-experience-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.wonder-experience-head h3{margin:4px 0}.wonder-experience-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}.wonder-experience-gallery figure{margin:0;border:1px solid #e5dce3;border-radius:12px;overflow:hidden;background:white}.wonder-experience-gallery img{display:block;width:100%;height:175px;object-fit:cover}.wonder-experience-gallery figcaption{padding:8px;font-size:12px}.wonder-experience-story,.wonder-video{padding:14px;margin-top:12px;border:1px solid #e8dfe6;border-radius:14px;background:white;line-height:2}.wonder-experience-story textarea{display:block;width:100%;min-height:100px;margin:8px 0;padding:10px;font:inherit;border:1px solid #ddd;border-radius:10px}.wonder-video-frame{position:relative;aspect-ratio:16/9;background:#17131a;border-radius:12px;overflow:hidden}.wonder-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.wonder-world-content[hidden]{display:none}
+.wonder-world-content{margin-top:12px}
+.wonder-world-content img{display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;margin:0 0 10px}
+.wonder-world-content p{margin:8px 0 12px;font-size:13px;line-height:1.9;color:#51444c}
+.wonder-world-content .wonder-detail{padding:10px;border-right:3px solid #9a7888;background:#fbf7fa;border-radius:8px}
+
+.wonder-world h3{margin:0 0 6px;font-size:16px}.wonder-world p{margin:0 0 12px;font-size:13px;line-height:1.9;color:#71666d}
+.wonder-world button,.wonder-actions button{font:inherit;border:1px solid #30252c;border-radius:10px;padding:8px 12px;background:#211a20;color:#fff;cursor:pointer}
+.wonder-workspace{border:1px solid var(--line,#ddd);border-radius:16px;padding:16px;margin-top:14px;background:rgba(255,255,255,.75)}
+.wonder-workspace textarea,.wonder-workspace select{width:100%;padding:11px;border:1px solid var(--line,#ddd);border-radius:10px;font:inherit;background:#fff;color:#211a20}
+.wonder-workspace textarea{min-height:110px;resize:vertical}.wonder-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#wonderStatus{min-height:1.7em;font-size:12px;color:#756b72}
+#wonderEntries{display:grid;gap:9px;margin-top:12px}.wonder-entry{padding:12px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff}.wonder-entry p{white-space:pre-wrap;margin:7px 0}
+.wonder-breath{display:flex;align-items:center;justify-content:center;min-height:150px;margin:12px auto;max-width:260px;border:1px solid var(--line,#ddd);border-radius:18px;background:radial-gradient(circle,#f8e8ee,#fff 72%);text-align:center;padding:18px}
+.wonder-breath span{font-weight:bold;color:#6d4d5b}.wonder-note{font-size:12px;color:#756b72}
+@media(prefers-reduced-motion:no-preference){.wonder-breath.is-breathing span{animation:wonderBreath 8s ease-in-out infinite}@keyframes wonderBreath{0%,100%{transform:scale(.88);opacity:.7}50%{transform:scale(1.13);opacity:1}}}
+</style>
+<section class="panel" id="wonder">
+<h2>عالم خیال</h2>
+<p class="muted wonder-intro">هشت جهان برای سفر ذهنی، دیدن تصویرها، ساختن داستان و ثبت ماجراجویی آماده است. برای ورود، تصویر و دکمهٔ هر جهان همین‌جا در دسترس است؛ جزئیات دیگر نیز باز هستند.</p>
+
+<div class="wonder-worlds" aria-label="جهان‌های خیالی">
+<article class="wonder-world" data-world-card>
+<h3>کهکشان آرزوها</h3>
+<button type="button" class="wonder-detail-toggle" data-world-toggle aria-expanded="false">نمایش تصاویر و جزئیات</button>
+<div class="wonder-world-content">
+<img src="https://data.ipic.ai/images/NwLZGc6sPhQzWIv_1716941731.png" alt="کهکشان رنگارنگ و کوهستان خیالی" loading="lazy">
+<p>سفری خیالی میان ستاره‌ها؛ برای تصور آینده‌ای روشن و هدف‌هایی که دوست دارید به آن‌ها برسید.</p>
+<p class="wonder-detail">در این سفر، یک آرزوی مهم را به شکل ستاره‌ای تصور کنید. نام، رنگ و نور آن را بنویسید؛ سپس یک قدم کوچک و واقعی برای نزدیک‌شدن به آن مشخص کنید.</p>
+<button type="button" data-wonder-enter="galaxy">ورود به این جهان</button>
+</div></article>
+<article class="wonder-world" data-world-card>
+<h3>باغ آرامش</h3>
+<button type="button" class="wonder-detail-toggle" data-world-toggle aria-expanded="false">نمایش تصاویر و جزئیات</button>
+<div class="wonder-world-content">
+<img src="https://img-v3.deepdreamgenerator.com/6780260/md_vt5i7m_f3223c2664e65bb7da1526667de8523af6e90fb1.jpg" alt="باغ جادویی با رود کوچک و نور لطیف" loading="lazy">
+<p>باغی خیالی با صدای آب و نسیم؛ چند لحظه مکث و توجه به نفس‌ها.</p>
+<p class="wonder-detail">باغ را با پنج حس خود بسازید: رنگ گل‌ها، صدای آب، بوی خاک، نسیم و حس آرامش. می‌توانید یک صحنه کوتاه از این باغ بنویسید.</p>
+<button type="button" data-wonder-enter="garden">ورود به این جهان</button>
+</div></article>
+<article class="wonder-world" data-world-card>
+<h3>شهر قصه‌ها</h3>
+<button type="button" class="wonder-detail-toggle" data-world-toggle aria-expanded="false">نمایش تصاویر و جزئیات</button>
+<div class="wonder-world-content">
+<img src="https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/8f057a7d-250b-4ad7-9621-7ac463a19898/uploads/images/29c33a6ee60d1f2ab2b209df91be38a2.png" alt="شهر افسانه‌ای نورانی زیر آسمان شب" loading="lazy">
+<p>شهری که شما نویسنده‌اش هستید؛ شخصیت‌ها، ماجراها و پایان را خودتان می‌سازید.</p>
+<p class="wonder-detail">برای شهر قصه‌ها نامی انتخاب کنید، سه مکان ویژه بسازید و یک شخصیت اصلی با آرزو و چالش مشخص معرفی کنید. سپس آغاز داستان را بنویسید.</p>
+<button type="button" data-wonder-enter="city">ورود به این جهان</button>
+</div></article>
+<article class="wonder-world" data-world-card>
+<h3>ساحل فردا</h3>
+<button type="button" class="wonder-detail-toggle" data-world-toggle aria-expanded="false">نمایش تصاویر و جزئیات</button>
+<div class="wonder-world-content">
+<img src="https://media.easy-peasy.ai/70dd827b-bd99-4406-80d7-8908285874e5/34f1d99d-9fea-4ec2-a892-9db228721058.png" alt="ساحل خیالی هنگام غروب آفتاب" loading="lazy">
+<p>تصویر روزی بهتر؛ قدم‌های کوچک و واقعی که می‌توانند شما را به آن نزدیک کنند.</p>
+<p class="wonder-detail">فردای دلخواه را در سه بخش توصیف کنید: چه چیزی می‌خواهید تغییر کند، چه چیزی باید حفظ شود و امروز چه کار کوچکی از دست‌تان برمی‌آید؟</p>
+<button type="button" data-wonder-enter="shore">ورود به این جهان</button>
+</div></article>
+<article class="wonder-world" data-world-card>
+<h3>جزایر شناور</h3>
+<div class="wonder-world-content">
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000" alt="جزیره‌های سبز و کوهستانی در میان آب" loading="lazy">
+<p>جزیره‌هایی میان ابرها؛ پل‌های نورانی و مسیرهایی که هر بار به منظره‌ای تازه می‌رسند.</p>
+<p class="wonder-detail">برای هر جزیره نامی بساز و راز پنهان آن را کشف کن.</p>
+<button type="button" data-wonder-enter="islands">ورود به این جهان</button>
+</div></article>
+<article class="wonder-world" data-world-card>
+<h3>قصر زیر آب</h3>
+<div class="wonder-world-content">
+<img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1000" alt="آب‌های آبی و موج‌های دریا" loading="lazy">
+<p>شهری آرام در ژرفای دریا، با باغ‌های مرجانی و کتابخانه‌ای از صدف‌ها.</p>
+<p class="wonder-detail">یک موجود دریایی خیالی و یک راز باستانی برای این شهر خلق کن.</p>
+<button type="button" data-wonder-enter="underwater">ورود به این جهان</button>
+</div></article>
+<article class="wonder-world" data-world-card>
+<h3>قلعه برفی</h3>
+<div class="wonder-world-content">
+<img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=1000" alt="کوهستان پوشیده از برف" loading="lazy">
+<p>قلعه‌ای روشن در میان کوه‌های برفی؛ جایی برای ماجراجویی و قصه‌های زمستانی.</p>
+<p class="wonder-detail">دروازه قلعه را باز کن و بنویس چه کسی در انتظار توست.</p>
+<button type="button" data-wonder-enter="snow">ورود به این جهان</button>
+</div></article>
+<article class="wonder-world" data-world-card>
+<h3>بیابان آینه‌ها</h3>
+<div class="wonder-world-content">
+<img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1000" alt="تپه‌های شنی در بیابان" loading="lazy">
+<p>دریایی از شن‌های طلایی و آینه‌هایی که هرکدام تصویری از یک امکان تازه نشان می‌دهند.</p>
+<p class="wonder-detail">در آینه آینده چه می‌بینی و برای رسیدن به آن چه قدمی برمی‌داری؟</p>
+<button type="button" data-wonder-enter="desert">ورود به این جهان</button>
+</div></article>
+</div>
+<section class="wonder-experience" id="wonderExperience" hidden>
+<div class="wonder-experience-head"><div><small>سفر در عالم خیال</small><h3 id="wonderExperienceTitle"></h3></div><button type="button" id="wonderBackToWorlds">بازگشت به جهان‌ها</button></div>
+<p id="wonderExperienceIntro"></p><div id="wonderExperienceGallery" class="wonder-experience-gallery"></div>
+<div class="wonder-experience-story"><h4>داستان این جهان</h4><p id="wonderExperienceStory"></p><h4>ماجراجویی تو</h4><p id="wonderExperienceQuest"></p><label for="wonderAdventureText">ماجرای خودت را بنویس</label><textarea id="wonderAdventureText" placeholder="از همین‌جا داستانت را آغاز کن…"></textarea><div class="wonder-actions"><button type="button" id="wonderSaveAdventure">ثبت در دفتر خیال</button><button type="button" id="wonderBackToWorldsBottom">پایان سفر و بازگشت</button></div><p id="wonderAdventureStatus" role="status"></p></div>
+<div class="wonder-video"><h4>ویدئوی فضای خیال</h4><p>ویدئو با انتخاب شما پخش می‌شود.</p><div class="wonder-video-frame"><iframe id="wonderVideoFrame" title="ویدئوی فضای خیالی" src="" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><a href="https://pixabay.com/videos/search/fantasy-landscape/" target="_blank" rel="noopener noreferrer">ویدئوهای خیالی بیشتر در Pixabay</a></div>
+</section>
+<div class="wonder-workspace">
+<h3>دفتر خیال من</h3>
+<label for="wonderMood">حال امروز من</label>
+<select id="wonderMood"><option value="آرام">آرام</option><option value="امیدوار">امیدوار</option><option value="خسته">خسته</option><option value="اندوهگین">اندوهگین</option><option value="پر از ایده">پر از ایده</option><option value="نامشخص">نمی‌دانم</option></select>
+<label for="wonderText">داستان، آرزو یا تصویری که در ذهن دارم</label>
+<textarea id="wonderText" placeholder="از هرجا که دوست دارید آغاز کنید…"></textarea>
+<div class="wonder-actions"><button type="button" id="wonderSave">ذخیره نوشته</button><button type="button" id="wonderClear" class="outline">پاک‌کردن نوشته</button><button type="button" id="wonderNewPrompt" class="outline">ایده تازه</button></div>
+<p id="wonderStatus" role="status"></p>
+<p class="wonder-note">یادداشت‌های این دفتر فقط در همین مرورگر و دستگاه ذخیره می‌شوند و به حساب کاربری یا دستگاه دیگر منتقل نمی‌شوند.</p>
+</div>
+<div class="wonder-workspace">
+<h3>یک مکث کوتاه</h3><p class="muted">اگر مایل هستید، چند دور آرام نفس بکشید: چهار شماره دم، چهار شماره بازدم. هر زمان خواستید می‌توانید متوقف شوید.</p>
+<div class="wonder-breath" id="wonderBreath"><span id="wonderBreathText">آماده‌اید؟</span></div>
+<div class="wonder-actions"><button type="button" id="wonderBreathStart">شروع تمرین</button><button type="button" id="wonderBreathStop" class="outline">توقف</button></div>
+</div>
+<div class="wonder-workspace"><h3>یادداشت‌های ذخیره‌شده</h3><div id="wonderEntries"><p class="wonder-note">هنوز یادداشتی ذخیره نشده است.</p></div></div>
+</section>
+<script id="azi-wonder-script">
+(()=> {
+const $=id=>document.getElementById(id), key='aziwish-wonder-notes-v1';
+const prompts=['اگر می‌توانستم یک کتابخانه میان ستاره‌ها بسازم، در آن چه می‌گذاشتم؟','یک روز ایده‌آل را با پنج جمله توصیف کنید.','برای خودِ آینده‌ام چه پیام مهربانی دارم؟','اگر یک شهر تازه می‌ساختم، قانون نخست آن چه بود؟'];
+function read(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
+function render(){const host=$('wonderEntries'),items=read();host.replaceChildren();if(!items.length){const p=document.createElement('p');p.className='wonder-note';p.textContent='هنوز یادداشتی ذخیره نشده است.';host.append(p);return}items.slice().reverse().forEach(item=>{const card=document.createElement('article');card.className='wonder-entry';const meta=document.createElement('small');meta.textContent=item.mood+' · '+new Date(item.time).toLocaleString();const body=document.createElement('p');body.textContent=item.text;const del=document.createElement('button');del.type='button';del.className='outline';del.textContent='حذف';del.addEventListener('click',()=>{try{localStorage.setItem(key,JSON.stringify(read().filter(x=>x.id!==item.id)));render()}catch{$('wonderStatus').textContent='ذخیره‌سازی در این مرورگر ممکن نیست.'}});card.append(meta,body,del);host.append(card)})}
+const worlds={
+galaxy:{title:'کهکشان آرزوها',intro:'سفری میان سحابی‌های رنگارنگ، ستاره‌های دور و سیاره‌های ناشناخته.',story:'در افق، ایستگاهی میان حلقه‌های نورانی شناور است. هر ستاره نشانی از یک آرزوست و هر سیاره داستانی تازه دارد. تو کاوشگر این سفر هستی.',quest:'یک سیاره تازه کشف کن: نامش چیست؟ چه رنگی دارد و چه شگفتی‌هایی در آن پنهان است؟',images:[['https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000','سحابی‌های دوردست'],['https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000','زمین از فراز فضا'],['https://images.unsplash.com/photo-1464802686167-b939a6910659?w=1000','آسمان پرستاره']]},
+garden:{title:'باغ آرامش',intro:'از دروازه‌ای پوشیده از گل عبور کن؛ باغی با آبشارهای آرام، درختان نورانی و مسیرهای پنهان.',story:'رودخانه از میان گل‌های درخشان می‌گذرد و پرندگان آواز می‌خوانند. می‌توانی کنار آب بنشینی یا مسیر تازه‌ای کشف کنی.',quest:'یک گوشه باغ را انتخاب کن: کنار آبشار، زیر درخت کهنسال یا میان گل‌ها. چه می‌بینی و چه صدایی می‌شنوی؟',images:[['https://images.unsplash.com/photo-1511497584788-876760111969?w=1000','راه جنگلی'],['https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1000','نور طلایی صبح'],['https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1000','جنگل اسرارآمیز']]},
+city:{title:'شهر قصه‌ها',intro:'به شهری قدم بگذار که برج‌های افسانه‌ای، پل‌های معلق و کوچه‌های پررمزوراز دارد.',story:'دروازه شهر با نام تو روشن می‌شود. نقشه‌ای جادویی در میدان مرکزی، کتابخانه و بازار شبانه منتظر ماجراجویی تو هستند.',quest:'برای شهر خود سه مکان بساز و یک شخصیت اصلی انتخاب کن. نخستین راز شهر چیست؟',images:[['https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1000','شهر زیر آسمان شب'],['https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1000','چراغ‌های شهر'],['https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1000','معماری خیال‌انگیز']]},
+shore:{title:'ساحل فردا',intro:'به ساحلی دوردست برس؛ جایی که آسمان رنگ تازه می‌گیرد و موج‌ها پیام‌هایی از آینده می‌آورند.',story:'خورشید آرام پایین می‌رود و رد نورش روی آب کشیده می‌شود. قایقی کوچک تو را به جزیره‌ای می‌برد که آینده دلخواهت را در آن تصور می‌کنی.',quest:'جزیره آینده را توصیف کن: چه چیزی تغییر کرده، چه کسانی همراهت هستند و نخستین قدمت چیست؟',images:[['https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000','چشم‌انداز دوردست'],['https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000','کوهستان و آب'],['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000','ساحل و موج‌ها']]},
+islands:{title:'جزایر شناور',intro:'از پلی باریک به جزیره‌هایی برو که در میان ابرها شناورند.',story:'بادبان‌های سپید در آسمان حرکت می‌کنند و هر جزیره باغ و راز خودش را دارد.',quest:'یک جزیره را انتخاب کن؛ چه کسی آنجا زندگی می‌کند و چه چیزی را پنهان کرده است؟',images:[['https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000','کوه و آب'],['https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000','قله‌های بلند'],['https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000','افق دور']]},
+underwater:{title:'قصر زیر آب',intro:'به شهری آرام در ژرفای اقیانوس سفر کن؛ میان مرجان‌ها و نور آبی آب.',story:'درهای قصر صدفی باز می‌شوند و نقشه‌ای از باغ‌های مرجانی پیش روی تو قرار می‌گیرد.',quest:'یک راز دریایی بساز و توضیح بده چگونه آن را کشف می‌کنی.',images:[['https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1000','موج‌های دریا'],['https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=1000','دنیای زیر آب'],['https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1000','آب‌های آبی']]},
+snow:{title:'قلعه برفی',intro:'از میان جنگل سپید عبور کن و به قلعه‌ای روشن بر فراز کوه برس.',story:'چراغ‌های گرم قلعه در برف می‌درخشند و کتابی قدیمی نام ماجراجوی تازه را نشان می‌دهد.',quest:'چه کسی در قلعه منتظر توست و چه پیامی برایت دارد؟',images:[['https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=1000','کوهستان برفی'],['https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1000','قله‌های زمستانی'],['https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=1000','جنگل پوشیده از برف']]},
+desert:{title:'بیابان آینه‌ها',intro:'در میان تپه‌های طلایی، آینه‌هایی پیدا می‌کنی که تصویر آینده‌های ممکن را نشان می‌دهند.',story:'هر آینه دریچه‌ای به یک انتخاب است؛ تو می‌توانی نگاه کنی، بیندیشی و مسیر داستانت را بسازی.',quest:'یکی از آینده‌ها را انتخاب کن و یک قدم کوچک واقعی برای نزدیک‌شدن به آن بنویس.',images:[['https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1000','شن‌های طلایی'],['https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?w=1000','افق بیابان'],['https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1000','تپه‌های شنی']]}
+};
+function enterWorld(id){const w=worlds[id];if(!w)return;$('wonderExperienceTitle').textContent=w.title;$('wonderExperienceIntro').textContent=w.intro;$('wonderExperienceStory').textContent=w.story;$('wonderExperienceQuest').textContent=w.quest;$('wonderAdventureText').value='';$('wonderAdventureStatus').textContent='';const g=$('wonderExperienceGallery');g.replaceChildren();w.images.forEach(([src,label])=>{const fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');img.src=src;img.alt=label;img.loading='lazy';cap.textContent=label;fig.append(img,cap);g.append(fig)});$('wonderVideoFrame').src='https://www.youtube-nocookie.com/embed/nMAg2fOT7K0?rel=0';document.querySelector('.wonder-worlds').hidden=true;$('wonderExperience').hidden=false;$('wonderExperience').scrollIntoView({behavior:'smooth',block:'start'});}
+function leaveWorld(){$('wonderVideoFrame').src='';$('wonderExperience').hidden=true;document.querySelector('.wonder-worlds').hidden=false;document.querySelector('.wonder-worlds').scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('click',event=>{const button=event.target.closest('[data-wonder-enter]');if(button){event.preventDefault();enterWorld(button.dataset.wonderEnter)}});
+$('wonderBackToWorlds').addEventListener('click',leaveWorld);$('wonderBackToWorldsBottom').addEventListener('click',leaveWorld);
+$('wonderSaveAdventure').addEventListener('click',()=>{const t=$('wonderAdventureText').value.trim();if(!t){$('wonderAdventureStatus').textContent='ابتدا بخشی از ماجرای خود را بنویسید.';return}try{const items=read();items.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),mood:$('wonderMood').value,text:'【'+$('wonderExperienceTitle').textContent+'】\n'+t,time:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(items));$('wonderAdventureText').value='';$('wonderAdventureStatus').textContent='ماجرای شما در دفتر خیال همین دستگاه ذخیره شد.';render()}catch{$('wonderAdventureStatus').textContent='ذخیره‌سازی در این مرورگر در دسترس نیست.'}});
+document.querySelectorAll('[data-world-toggle]').forEach(button=>button.addEventListener('click',()=>{const content=button.parentElement.querySelector('.wonder-world-content');const opening=content.hidden;content.hidden=!opening;button.textContent=opening?'بستن جزئیات':'نمایش تصاویر و جزئیات';button.setAttribute('aria-expanded',String(opening))}));
+$('wonderSave').addEventListener('click',()=>{const text=$('wonderText').value.trim();if(!text){$('wonderStatus').textContent='ابتدا چیزی بنویسید.';return}try{const items=read();items.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),mood:$('wonderMood').value,text,time:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(items));$('wonderText').value='';$('wonderStatus').textContent='یادداشت در همین دستگاه ذخیره شد.';render()}catch{$('wonderStatus').textContent='فضای ذخیره‌سازی مرورگر در دسترس نیست.'}});
+$('wonderClear').addEventListener('click',()=>{$('wonderText').value='';$('wonderStatus').textContent='متن پاک شد؛ یادداشت‌های ذخیره‌شده دست‌نخورده ماندند.'});
+$('wonderNewPrompt').addEventListener('click',()=>{$('wonderText').value=prompts[Math.floor(Math.random()*prompts.length)];$('wonderText').focus()});
+let breathTimer=null,phase=0;
+function stopBreath(){if(breathTimer)clearInterval(breathTimer);breathTimer=null;phase=0;$('wonderBreath').classList.remove('is-breathing');$('wonderBreathText').textContent='هر وقت خواستید دوباره آغاز کنید.'}
+$('wonderBreathStart').addEventListener('click',()=>{stopBreath();const labels=['دم آرام — چهار شماره','بازدم آرام — چهار شماره'];const update=()=>{$('wonderBreathText').textContent=labels[phase%2];phase++};$('wonderBreath').classList.add('is-breathing');update();breathTimer=setInterval(update,4000)});
+$('wonderBreathStop').addEventListener('click',stopBreath);render();
+})();
+</script>
+<section class="panel" id="bani-adam">
+<h2>پیام همدلی بنی‌آدم</h2>
+<div class="poetry-card">
+<p class="poetry-verse">بنی‌آدم اعضای یکدیگرند<br>که در آفرینش ز یک گوهرند</p>
+<p><strong>معنی واژه‌ها</strong></p>
+<p><strong>گوهر:</strong> اصل، سرشت و بنیاد مشترک انسان‌ها؛ در این پیام نماد یگانگی انسان‌هاست.</p>
+<p><strong>روح:</strong> جان و حقیقت درونی انسان؛ بُعد معنوی و زندهٔ وجود آدمی.</p>
+<p class="muted">پیام: انسان‌ها با وجود تفاوت‌ها، از یک اصل انسانی‌اند و رنج و شادی یکدیگر را باید درک کنند.</p>
+</div>
+<blockquote>صاحب عقل و عالم، با صاحب علم و عمل یکی است؛ دانایی هنگامی ارزشمند می‌شود که در کردار نیک آشکار گردد.</blockquote>
+</section>
+<section class="panel" id="poetry">
+<h2>گنجینه شعر فارسی</h2>
+<p class="muted">گزیده‌هایی از آثار کلاسیک مولانا و حافظ. این مجموعه در نسخه‌های بعدی قابل گسترش است.</p>
+<div class="poetry-tools">
+<input id="poetrySearch" type="search" placeholder="جست‌وجوی شعر، عنوان یا واژه…" aria-label="جست‌وجوی شعر">
+<select id="poetFilter" aria-label="انتخاب شاعر"><option value="همه">همه شاعران</option><option value="مولانا">حضرت عارفان مولانا جلال‌الدین محمد بلخی</option><option value="حافظ">حضرت عاشقان حافظ شیرازی</option></select>
+</div>
+<p id="poetryCount" class="poetry-count" aria-live="polite"></p>
+<div id="poetryCollection" aria-live="polite"></div>
+</section>
+<style id="azi-family-style">
+#family .family-intro{line-height:2;max-width:760px}
+.family-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:16px 0}
+.family-person{padding:14px;border:1px solid var(--line,#ddd);border-radius:14px;background:rgba(255,255,255,.82)}
+.family-person h3{font-size:16px;margin:0 0 6px}.family-person p{font-size:12px;line-height:1.8;color:#71666d;min-height:42px;margin:0 0 10px}
+.family-person button,.family-actions button{font:inherit;border:1px solid #30252c;border-radius:10px;padding:8px 11px;background:#211a20;color:#fff;cursor:pointer}
+.family-workspace{padding:16px;border:1px solid var(--line,#ddd);border-radius:15px;margin-top:12px;background:rgba(255,255,255,.78)}
+.family-workspace input,.family-workspace select,.family-workspace textarea{display:block;width:100%;margin:7px 0 12px;padding:11px;border:1px solid var(--line,#ddd);border-radius:10px;background:#fff;color:#211a20;font:inherit}
+.family-workspace textarea{min-height:105px;resize:vertical}.family-actions{display:flex;gap:8px;flex-wrap:wrap}
+.family-entry{padding:12px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff;margin-top:9px}.family-entry p{white-space:pre-wrap;line-height:1.9}
+#familyStatus{font-size:12px;min-height:1.6em;color:#756b72}.family-privacy{font-size:12px;line-height:1.8;color:#756b72}
+</style>
+<section class="panel" id="family">
+<h2>مهر خانواده</h2>
+<p class="muted family-intro">گاهی یک جمله محبت‌آمیز، یک تشکر یا یادآوری یک خاطره می‌تواند دل کسی را گرم کند. اینجا برای نوشتن و نگه‌داشتن حرف‌های خوب درباره عزیزان خانواده است.</p>
+<div class="family-grid" aria-label="اعضای خانواده">
+<article class="family-person"><h3>مادر</h3><p>سپاس از مهر، صبوری و مهربانی مادر</p><button type="button" data-family="مادر" data-family-prompt="مادر عزیزم، از تو برای ... سپاسگزارم. دوست دارم بدانی که ...">نوشتن برای مادر</button></article>
+<article class="family-person"><h3>پدر</h3><p>قدردانی از زحمت‌ها، پشتیبانی و راهنمایی پدر</p><button type="button" data-family="پدر" data-family-prompt="پدر عزیزم، از زحمت‌ها و راهنمایی‌هایت ممنونم؛ چیزی که همیشه از تو می‌آموزم ...">نوشتن برای پدر</button></article>
+<article class="family-person"><h3>خواهر</h3><p>ثبت خاطره‌ها و لحظه‌های صمیمی خواهرانه</p><button type="button" data-family="خواهر" data-family-prompt="خواهر خوبم، یکی از خاطره‌های شیرین من با تو ... است. برایت آرزو می‌کنم ...">نوشتن برای خواهر</button></article>
+<article class="family-person"><h3>برادر</h3><p>یادآوری رفاقت، همراهی و خاطره‌های مشترک</p><button type="button" data-family="برادر" data-family-prompt="برادر عزیزم، همراهی تو برای من ارزشمند است؛ هیچ‌وقت فراموش نمی‌کنم ...">نوشتن برای برادر</button></article>
+<article class="family-person"><h3>همسر</h3><p>بیان عشق، احترام و قدردانی در زندگی مشترک</p><button type="button" data-family="همسر" data-family-prompt="همراه زندگی‌ام، از همراهی و مهربانی‌ات سپاسگزارم. آرزو دارم باهم ...">نوشتن برای همسر</button></article>
+<article class="family-person"><h3>فرزند</h3><p>پیام امید، تشویق و مهر برای فرزند</p><button type="button" data-family="فرزند" data-family-prompt="فرزند نازنینم، به وجودت افتخار می‌کنم. می‌خواهم همیشه بدانی که ...">نوشتن برای فرزند</button></article>
+</div>
+<div class="family-workspace">
+<h3>نامه و دل‌نوشته خانوادگی</h3>
+<label for="familyPerson">این نوشته برای چه کسی است؟</label>
+<select id="familyPerson"><option>مادر</option><option>پدر</option><option>خواهر</option><option>برادر</option><option>همسر</option><option>فرزند</option><option>همه خانواده</option></select>
+<label for="familyTitle">عنوان (اختیاری)</label>
+<input id="familyTitle" maxlength="90" placeholder="مثلاً: یک تشکر از صمیم قلب">
+<label for="familyText">پیام، خاطره یا دل‌نوشته</label>
+<textarea id="familyText" maxlength="5000" placeholder="حرف دلتان را اینجا بنویسید…"></textarea>
+<div class="family-actions"><button type="button" id="familySave">ذخیره نوشته</button><button type="button" id="familyClear">پاک‌کردن متن</button></div>
+<p id="familyStatus" role="status"></p>
+<p class="family-privacy">نوشته‌ها فعلاً فقط در همین مرورگر و دستگاه ذخیره می‌شوند؛ برای هیچ‌یک از اعضای خانواده ارسال نمی‌شوند و دیگران به آن‌ها دسترسی ندارند.</p>
+</div>
+<div class="family-workspace"><h3>نوشته‌های من</h3><div id="familyEntries"><p class="family-privacy">هنوز نوشته‌ای ثبت نشده است.</p></div></div>
+</section>
+<script id="azi-family-script">
+(()=> {
+const $=id=>document.getElementById(id),key='aziwish-family-notes-v1';
+function read(){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function render(){const host=$('familyEntries');host.replaceChildren();const items=read();if(!items.length){const p=document.createElement('p');p.className='family-privacy';p.textContent='هنوز نوشته‌ای ثبت نشده است.';host.append(p);return}items.slice().reverse().forEach(item=>{const card=document.createElement('article');card.className='family-entry';const heading=document.createElement('strong');heading.textContent=item.person+(item.title?' — '+item.title:'');const meta=document.createElement('small');meta.textContent=' · '+new Date(item.time).toLocaleString();const body=document.createElement('p');body.textContent=item.text;const del=document.createElement('button');del.type='button';del.textContent='حذف نوشته';del.addEventListener('click',()=>{try{localStorage.setItem(key,JSON.stringify(read().filter(x=>x.id!==item.id)));render()}catch{$('familyStatus').textContent='امکان به‌روزرسانی ذخیره‌سازی وجود ندارد.'}});card.append(heading,meta,body,del);host.append(card)})}
+document.querySelectorAll('[data-family-prompt]').forEach(btn=>btn.addEventListener('click',()=>{$('familyPerson').value=btn.dataset.family;$('familyText').value=btn.dataset.familyPrompt;$('familyText').focus()}));
+$('familySave').addEventListener('click',()=>{const text=$('familyText').value.trim();if(!text){$('familyStatus').textContent='ابتدا پیام یا خاطره خود را بنویسید.';return}try{const items=read();items.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),person:$('familyPerson').value,title:$('familyTitle').value.trim(),text,time:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(items));$('familyText').value='';$('familyTitle').value='';$('familyStatus').textContent='نوشته در همین دستگاه ذخیره شد.';render()}catch{$('familyStatus').textContent='ذخیره‌سازی مرورگر در دسترس نیست.'}});
+$('familyClear').addEventListener('click',()=>{$('familyText').value='';$('familyTitle').value='';$('familyStatus').textContent='متن پاک شد؛ نوشته‌های ذخیره‌شده باقی ماندند.'});
+render();
+})();
+</script>
+<style id="azi-joy-style">
+#joy .joy-intro{max-width:760px;line-height:2}
+.joy-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.joy-tabs button,.joy-actions button,.joy-card button{font:inherit;border:1px solid #30252c;border-radius:10px;padding:8px 12px;background:#211a20;color:#fff;cursor:pointer}
+.joy-tabs button[aria-pressed="true"]{background:#fff;color:#211a20;outline:2px solid #8b6878}
+.joy-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.joy-card{border:1px solid var(--line,#ddd);border-radius:14px;background:rgba(255,255,255,.85);padding:14px}
+.joy-card h3{font-size:16px;margin:0 0 7px}.joy-card p{line-height:1.9;white-space:pre-wrap;margin:0 0 12px}
+.joy-tag{font-size:11px;color:#806b77}
+.joy-form{margin-top:16px;padding:16px;border:1px solid var(--line,#ddd);border-radius:15px;background:rgba(255,255,255,.78)}
+.joy-form input,.joy-form select,.joy-form textarea{width:100%;margin:7px 0 12px;padding:11px;border:1px solid var(--line,#ddd);border-radius:10px;background:#fff;color:#211a20;font:inherit}
+.joy-form textarea{min-height:110px;resize:vertical}.joy-actions{display:flex;gap:8px;flex-wrap:wrap}
+#joyStatus{min-height:1.6em;font-size:12px;color:#756b72}.joy-small{font-size:12px;line-height:1.8;color:#756b72}
+.joy-user-post{border:1px solid var(--line,#ddd);border-radius:13px;padding:13px;margin-top:9px;background:#fff}
+.joy-user-post p{white-space:pre-wrap;line-height:1.9}
+</style>
+<section class="panel" id="joy">
+<h2>آن‌هایی که می‌خندند تا بخندانند</h2>
+<p class="muted joy-intro">لبخند را با هم قسمت کنیم؛ اینجا جای لطیفه‌های پاک، شوخی‌های محترمانه، خاطره‌های خنده‌دار و نوشته‌های طنز است. خنده‌ای که کسی را تحقیر یا آزرده نکند.</p>
+<div class="joy-tabs" aria-label="دسته‌بندی طنز">
+<button type="button" data-joy-filter="همه" aria-pressed="true">همه</button>
+<button type="button" data-joy-filter="لطیفه" aria-pressed="false">لطیفه</button>
+<button type="button" data-joy-filter="خاطره" aria-pressed="false">خاطره خنده‌دار</button>
+<button type="button" data-joy-filter="طنز" aria-pressed="false">طنز کوتاه</button>
+<button type="button" data-joy-filter="شعر" aria-pressed="false">شعر طنز</button>
+</div>
+<div id="joyCollection" class="joy-card-grid" aria-live="polite"></div>
+<div class="joy-form">
+<h3>لبخندت را شریک کن</h3>
+<label for="joyCategory">نوع نوشته</label>
+<select id="joyCategory"><option>لطیفه</option><option>خاطره</option><option>طنز</option><option>شعر</option></select>
+<label for="joyTitle">عنوان کوتاه</label>
+<input id="joyTitle" maxlength="100" placeholder="عنوان نوشته (اختیاری)">
+<label for="joyText">متن نوشته</label>
+<textarea id="joyText" maxlength="3000" placeholder="یک لطیفه، خاطره یا نوشته خنده‌دار بنویس…"></textarea>
+<div class="joy-actions"><button type="button" id="joySave">ذخیره در دستگاه من</button><button type="button" id="joyClear">پاک‌کردن متن</button></div>
+<p id="joyStatus" role="status"></p>
+<p class="joy-small">نوشته‌های شما فعلاً فقط در همین مرورگر و دستگاه ذخیره می‌شوند و برای دیگر کاربران منتشر نمی‌شوند. از نام بردن یا تمسخر اشخاص و گروه‌ها خودداری کنید.</p>
+</div>
+<div class="joy-form"><h3>نوشته‌های من</h3><div id="joyMyPosts"><p class="joy-small">هنوز نوشته‌ای ثبت نکرده‌اید.</p></div></div>
+</section>
+<script id="azi-joy-script">
+(()=> {
+const $=id=>document.getElementById(id),key='aziwish-joy-posts-v1';
+const samples=[
+{category:'لطیفه',title:'حافظه قوی',text:'معلم پرسید: چرا تکلیفت را نیاوردی؟ شاگرد گفت: نوشته بودم، اما آن‌قدر خوب بود که گذاشتم برای نسل‌های آینده محفوظ بماند!',detail:'گاهی شوخی درباره بهانه‌تراشی‌های روزمره است. می‌توانید پایان تازه‌ای برای این لطیفه بسازید یا آن را با زبان خود بازنویسی کنید.'},
+{category:'خاطره',title:'قرار مهم',text:'دوستم گفت: فردا حتماً سر وقت می‌آیم. گفتم: چه ساعتی؟ گفت: همان ساعتی که بالاخره رسیدم!',detail:'این خاطره کوتاه را می‌توان با یک موقعیت خنده‌دار دیگر ادامه داد: وقتی دوست دیررس بالاخره رسید، چه اتفاقی افتاد؟'},
+{category:'طنز',title:'برنامه‌ریزی',text:'برنامه امروز: اول کارها را مرتب کنم، بعد استراحت کنم. فعلاً بخش استراحت با موفقیت کامل اجرا شده است.',detail:'طنز این جمله از فاصله میان برنامه و عمل می‌آید. یک برنامه روزانه بامزه دیگر بنویسید که پایان غیرمنتظره داشته باشد.'},
+{category:'شعر',title:'شعر کوتاهِ تنبلی',text:'گفتم که سحرخیز شوم، خواب خندید\nگفتم که دگر کار کنم، تاب خندید\nتقویم نوشتم از نو، اما چه کنم؟\nتا نامِ دوشنبه آمد، کتاب خندید!',detail:'این شعر کوتاه با جان‌بخشی به خواب و کتاب، تنبلی روزمره را به شوخی می‌گیرد. می‌توانید دو مصراع تازه با همین لحن اضافه کنید.'}
+];
+let filter='همه';
+function read(){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function makeCard(item,owner=false){const card=document.createElement('article');card.className=owner?'joy-user-post':'joy-card';const tag=document.createElement('span');tag.className='joy-tag';tag.textContent=item.category;const h=document.createElement('h3');h.textContent=item.title||item.category;const p=document.createElement('p');p.textContent=item.text;card.append(tag,h,p);if(!owner&&item.detail){const toggle=document.createElement('button');toggle.type='button';toggle.className='joy-detail-toggle';toggle.textContent='نمایش جزئیات';toggle.setAttribute('aria-expanded','false');const detail=document.createElement('p');detail.className='joy-detail';detail.hidden=true;detail.textContent=item.detail;toggle.addEventListener('click',()=>{const opening=detail.hidden;detail.hidden=!opening;detail.classList.toggle('is-visible',opening);toggle.textContent=opening?'بستن جزئیات':'نمایش جزئیات';toggle.setAttribute('aria-expanded',String(opening))});card.append(toggle,detail)}if(owner){const del=document.createElement('button');del.type='button';del.textContent='حذف';del.addEventListener('click',()=>{try{localStorage.setItem(key,JSON.stringify(read().filter(x=>x.id!==item.id)));render()}catch{$('joyStatus').textContent='امکان به‌روزرسانی ذخیره‌سازی وجود ندارد.'}});card.append(del)}return card}
+function render(){const list=$('joyCollection');list.replaceChildren();const visible=samples.filter(x=>filter==='همه'||x.category===filter);visible.forEach(x=>list.append(makeCard(x)));if(!visible.length){const p=document.createElement('p');p.className='joy-small';p.textContent='در این دسته هنوز نمونه‌ای نیست.';list.append(p)}const mine=$('joyMyPosts');mine.replaceChildren();const posts=read();if(!posts.length){const p=document.createElement('p');p.className='joy-small';p.textContent='هنوز نوشته‌ای ثبت نکرده‌اید.';mine.append(p)}else posts.slice().reverse().forEach(x=>mine.append(makeCard(x,true)))}
+document.querySelectorAll('[data-joy-filter]').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.joyFilter;document.querySelectorAll('[data-joy-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render()}));
+$('joySave').addEventListener('click',()=>{const text=$('joyText').value.trim();if(!text){$('joyStatus').textContent='ابتدا متن نوشته را وارد کنید.';return}try{const posts=read();posts.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),category:$('joyCategory').value,title:$('joyTitle').value.trim(),text,time:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(posts));$('joyText').value='';$('joyTitle').value='';$('joyStatus').textContent='نوشته در همین دستگاه ذخیره شد.';render()}catch{$('joyStatus').textContent='ذخیره‌سازی مرورگر در دسترس نیست.'}});
+$('joyClear').addEventListener('click',()=>{$('joyText').value='';$('joyTitle').value='';$('joyStatus').textContent='متن پاک شد؛ نوشته‌های ذخیره‌شده باقی ماندند.'});
+render();
+})();
+</script>
+<section class="panel" id="cinema"><h2>سینما و Netflix</h2><p class="muted">معرفی فیلم و سریال و پیوند به منابع رسمی تماشا.</p></section>
+<section class="panel" id="bollywood"><h2>Bollywood</h2><p class="muted">سینمای هند، بازیگران، موسیقی و آثار سینمایی.</p></section>
+</main>
+<script src="./poetry.js?v=20261207-2"></script><script src="./language.js?v=20261208-language-order-3"></script>
+<script src="./interactions.js?v=20261208-global-controls-3"></script>
+</body></html>

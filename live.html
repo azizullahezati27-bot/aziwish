@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321"><meta name="description" content="استودیوی پخش زندهٔ AZi Wish با اتصال امن LiveKit">
+<title>پخش زنده | AZi Wish</title>
+<link rel="stylesheet" href="./sections.css">
+<link rel="stylesheet" href="./interactions.css?v=20261207-10">
+<style>
+:root{color-scheme:dark;--gold:#d6b56e;--line:rgba(204,224,244,.28)}
+body{background:radial-gradient(ellipse at 50% 0%,#1d3c55 0,transparent 45%),linear-gradient(160deg,#071321,#10263b 58%,#081827)!important;color:#edf2f8}
+.shell{max-width:1040px;margin:auto;padding:18px}
+.top,.hero,.panel,.live-stage{background:linear-gradient(145deg,rgba(23,50,73,.97),rgba(8,25,42,.98));border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 16px 38px #0004}
+.brand{font-size:30px;color:#f0d69b}.brand small{display:block;font-size:10px;letter-spacing:5px}
+h1,h2{color:#f0d69b}.muted{color:#b9c9d8;line-height:1.9}
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #d6b56e66;border-radius:30px;padding:6px 12px;color:#f0d69b;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.grid article{padding:14px;border:1px solid var(--line);border-radius:14px;background:#071a2b}
+a{color:#f0d69b}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#071a2b;color:#edf2f8;font:inherit;margin:8px 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+button{border:1px solid #e4cb91;border-radius:12px;padding:10px 15px;background:linear-gradient(135deg,#d6b56e,#9d7941);color:#101b27;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:#10263b;color:#edf2f8;border-color:#d6b56e66}
+button:disabled{opacity:.5;cursor:not-allowed}
+#videoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+#videoGrid video{width:100%;max-height:65vh;aspect-ratio:16/9;object-fit:cover;background:#02070d;border-radius:14px;border:1px solid var(--line)}
+#videoGrid audio{display:none}
+#status{min-height:28px;margin-top:12px}
+.code{direction:ltr;text-align:left;letter-spacing:2px;font-weight:700;color:#f0d69b}
+.hidden{display:none!important}
+@media(max-width:520px){.shell{padding:10px}.top,.hero,.panel,.live-stage{padding:15px}.actions button{flex:1}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.2/dist/livekit-client.umd.min.js"></script>
+<script src="./supabase-config.js"></script>
+</head>
+<body><main class="shell">
+<header class="top"><div class="brand">AZi<small>W I S H</small></div><a href="./index.html">⌂ خانه</a></header>
+<nav class="section-nav" aria-label="ناوبری اصلی">
+<a href="./index.html">خانه</a><a href="./community.html">جامعه و ویدئوها</a><a href="./profile.html">پروفایل سازنده</a><a href="./messages.html">پیام‌رسان</a><a href="./culture.html">فرهنگ</a>
+</nav>
+<section class="hero"><span class="status" id="serviceStatus">اتصال امن LiveKit آمادهٔ پیکربندی</span><h1>استودیوی پخش زندهٔ AZi Wish</h1><p class="muted">برای شروع، میزبان باید مجوز پخش داشته باشد و بینندگان با کد اتاق وارد شوند. دسترسی هر شرکت‌کننده از سرور صادر می‌شود.</p></section>
+<section class="panel">
+<h2>شروع پخش یا پیوستن</h2>
+<p class="muted">برای میزبانی، یک اتاق تازه بسازید. کد اتاق را فقط با مخاطبان موردنظر به اشتراک بگذارید. برای تماشا، کد میزبان را وارد کنید.</p>
+<div class="grid">
+<article><h3>میزبان</h3><p class="muted">شروع پخش دوربین و میکروفون. مجوز میزبان باید از طرف مدیریت AZi Wish برای حساب شما فعال شده باشد.</p><div class="actions"><button id="createRoom">ساخت کد اتاق</button><button id="startHost" disabled>شروع پخش زنده</button></div><div id="hostCode" class="code" aria-live="polite"></div></article>
+<article><h3>بیننده</h3><p class="muted">با کد اتاقی که میزبان فرستاده است وارد شوید. بیننده به‌صورت پیش‌فرض اجازهٔ ارسال صدا و تصویر ندارد.</p><label for="roomCode">کد اتاق</label><input id="roomCode" maxlength="32" autocomplete="off" placeholder="کد اتاق را وارد کنید"><div class="actions"><button id="joinRoom">پیوستن به پخش</button></div></article>
+</div>
+<div class="actions"><button id="leaveRoom" class="secondary" disabled>خروج و قطع اتصال</button></div>
+<div id="status" class="muted" role="status" aria-live="polite">برای استفاده، ابتدا وارد حساب AZi Wish شوید.</div>
+</section>
+<section class="live-stage panel"><h2>تصویر زنده</h2><p class="muted" id="stageHint">پس از اتصال، تصویر میزبان در این بخش نمایش داده می‌شود.</p><div id="videoGrid"></div></section>
+<section class="panel"><h2>امنیت و وضعیت اجرا</h2><div class="grid">
+<article><h3>توکن کوتاه‌عمر</h3><p class="muted">توکن اتصال فقط ۵ دقیقه اعتبار اولیه دارد و از Edge Function امن صادر می‌شود.</p></article>
+<article><h3>تفکیک دسترسی</h3><p class="muted">مجوز میزبانی از app_metadata قابل اعتماد خوانده می‌شود؛ کاربر نمی‌تواند با تغییر فرم خود را میزبان کند.</p></article>
+<article><h3>کلیدهای محرمانه</h3><p class="muted">کلید API و Secret در مرورگر یا مخزن GitHub قرار نمی‌گیرند و باید فقط در Secrets سمت سرور ثبت شوند.</p></article>
+</div></section>
+<section class="panel"><h2>قابلیت‌های بعدی</h2><p class="muted">مدیریت ناظر، گزارش تخلف، مسدودسازی، ضبط اختیاری، فهرست پخش‌های عمومی و ابزارهای درآمد سازندگان باید جداگانه پیاده‌سازی و آزمایش شوند.</p><a href="./community.html">رفتن به فید ویدئوها ←</a></section>
+</main>
+<script>
+(() => {
+ const config = window.AZI_SUPABASE_CONFIG || {};
+ const status = document.getElementById("status");
+ const codeInput = document.getElementById("roomCode");
+ const createButton = document.getElementById("createRoom");
+ const hostButton = document.getElementById("startHost");
+ const joinButton = document.getElementById("joinRoom");
+ const leaveButton = document.getElementById("leaveRoom");
+ const codeLabel = document.getElementById("hostCode");
+ const videoGrid = document.getElementById("videoGrid");
+ const stageHint = document.getElementById("stageHint");
+ let room = null;
+ let pendingHostCode = "";
+ const say = (message) => { status.textContent = message; };
+ const makeCode = () => crypto.randomUUID().replace(/-/g,"").slice(0,32);
+ const cleanView = () => { videoGrid.replaceChildren(); stageHint.classList.remove("hidden"); };
+
+ async function getAccess(roomCode, role) {
+   if (!config.url || !config.anonKey || !window.supabase?.createClient) throw new Error("تنظیمات عمومی Supabase کامل نیست.");
+   const client = window.supabase.createClient(config.url, config.anonKey, {auth:{persistSession:true,autoRefreshToken:true}});
+   const {data:{session},error} = await client.auth.getSession();
+   if (error || !session?.access_token) throw new Error("ابتدا از صفحهٔ ورود AZi Wish وارد حساب شوید.");
+   const response = await fetch(config.url + "/functions/v1/azi-live-token", {
+     method:"POST",
+     headers:{"Content-Type":"application/json","apikey":config.anonKey,"Authorization":"Bearer " + session.access_token},
+     body:JSON.stringify({roomCode,role})
+   });
+   const result = await response.json().catch(()=>({}));
+   if (!response.ok) throw new Error(result.error || "گرفتن مجوز پخش ناموفق شد.");
+   return result;
+ }
+
+ function attachTrack(track, participant) {
+   const element = track.attach();
+   if (track.kind === "video") {
+     element.autoplay = true; element.playsInline = true;
+     element.setAttribute("aria-label", participant.identity === room?.localParticipant.identity ? "تصویر میزبان" : "تصویر شرکت‌کننده");
+     videoGrid.appendChild(element);
+     stageHint.classList.add("hidden");
+   } else {
+     element.autoplay = true;
+     element.className = "hidden";
+     videoGrid.appendChild(element);
+   }
+ }
+
+ async function connect(roomCode, role) {
+   if (!window.LivekitClient?.Room) throw new Error("کتابخانهٔ LiveKit بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.");
+   if (room) await disconnect();
+   say("در حال بررسی حساب و دریافت مجوز امن...");
+   const access = await getAccess(roomCode, role);
+   room = new LivekitClient.Room({adaptiveStream:true,dynacast:true});
+   room.on(LivekitClient.RoomEvent.TrackSubscribed, (track, publication, participant) => attachTrack(track, participant));
+   room.on(LivekitClient.RoomEvent.TrackUnsubscribed, (track) => track.detach().forEach(el=>el.remove()));
+   room.on(LivekitClient.RoomEvent.Disconnected, () => { room=null; leaveButton.disabled=true; cleanView(); });
+   say("در حال اتصال به اتاق زنده...");
+   await room.connect(access.serverUrl, access.token);
+   if (access.role === "host") {
+     await room.localParticipant.setCameraEnabled(true);
+     await room.localParticipant.setMicrophoneEnabled(true);
+     for (const publication of room.localParticipant.videoTrackPublications.values()) {
+       if (publication.track) attachTrack(publication.track, room.localParticipant);
+     }
+     say("پخش زنده آغاز شد. کد اتاق را با بینندگان به اشتراک بگذارید.");
+   } else {
+     say("به پخش زنده پیوستید. برای دریافت تصویر میزبان چند لحظه صبر کنید.");
+   }
+   leaveButton.disabled=false;
+   createButton.disabled=true; hostButton.disabled=true; joinButton.disabled=true;
+ }
+
+ async function disconnect() {
+   if (room) { await room.disconnect(); room=null; }
+   createButton.disabled=false; hostButton.disabled=!pendingHostCode; joinButton.disabled=false; leaveButton.disabled=true;
+   cleanView(); say("اتصال زنده پایان یافت.");
+ }
+
+ createButton.addEventListener("click", () => {
+   pendingHostCode = makeCode();
+   codeInput.value = pendingHostCode;
+   codeLabel.textContent = "کد اتاق: " + pendingHostCode;
+   hostButton.disabled = false;
+   say("کد اتاق ساخته شد. اکنون شروع پخش زنده را بزنید.");
+ });
+ hostButton.addEventListener("click", async () => {
+   if (!pendingHostCode) return;
+   try { await connect(pendingHostCode,"host"); }
+   catch (error) { say(error.message || "شروع پخش ناموفق بود."); }
+ });
+ joinButton.addEventListener("click", async () => {
+   const code = codeInput.value.trim().toLowerCase();
+   if (!/^[a-f0-9]{32}$/.test(code)) { say("کد اتاق معتبر نیست."); return; }
+   try { await connect(code,"viewer"); }
+   catch (error) { say(error.message || "پیوستن ناموفق بود."); }
+ });
+ leaveButton.addEventListener("click", async () => {
+   try { await disconnect(); } catch { say("قطع اتصال انجام نشد؛ صفحه را تازه‌سازی کنید."); }
+ });
+})();
+</script>
+<script src="./language.js?v=20261208-language-order-3"></script><script src="./interactions.js?v=20261208-global-controls-3"></script>
+</body></html>

@@ -1,0 +1,21 @@
+{
+  "name": "AZi Wish Video",
+  "short_name": "AZi Video",
+  "description": "پلتفرم انتشار و تماشای ویدئوهای کاربران AZi Wish",
+  "start_url": "./videos.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1018",
+  "theme_color": "#101722",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon.svg?v=4",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321"><meta name="description" content="مرکز درخواست یاری و پشتیبانی AZi Wish">
+<title>درخواست یاری | AZi Wish</title>
+<link rel="stylesheet" href="./interactions.css?v=20261207-18">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="./supabase-config.js"></script><script defer src="./auth-guard.js"></script>
+<style>
+body{font-family:Tahoma,Arial,sans-serif;margin:0;min-height:100vh;color:#edf2f8}
+.help-shell{width:min(860px,calc(100% - 28px));margin:28px auto 60px}
+.help-head,.help-card{border:1px solid rgba(204,224,244,.3);border-radius:20px;background:linear-gradient(145deg,rgba(23,50,73,.97),rgba(8,25,42,.97));box-shadow:0 16px 38px rgba(0,0,0,.2);padding:clamp(18px,4vw,30px);margin-bottom:16px}
+.help-head h1{margin:0 0 8px;color:#f0d69b;font-size:clamp(22px,4vw,30px)}
+.help-head p,.help-card p,.help-card small{color:#bdcbd8;line-height:1.9}
+.help-card h2{font-size:18px;color:#f0d69b;margin:0 0 12px}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.help-card label{display:block;margin:12px 0 6px;color:#e8edf3;font-size:13px}
+.help-card input,.help-card select,.help-card textarea{width:100%;min-height:46px;padding:11px 13px;border-radius:12px;border:1px solid rgba(204,224,244,.34);background:#071a2b;color:#edf2f8;font:inherit}
+.help-card textarea{min-height:130px;resize:vertical}
+.help-card button{min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid #e4cb91;background:linear-gradient(135deg,#d6b56e,#9d7941);color:#101b27;font:inherit;font-weight:bold}
+.help-shortcuts{display:flex;gap:9px;flex-wrap:wrap}.help-shortcuts a{padding:9px 13px;border:1px solid rgba(214,181,110,.4);border-radius:11px;color:#edf2f8;text-decoration:none}
+#helpStatus{margin-top:12px;min-height:24px;color:#e4d4b1}
+@media(max-width:560px){.help-grid{grid-template-columns:1fr}.help-shell{margin-top:16px}}
+html[data-azi-theme="light"] body{color:#263342}
+html[data-azi-theme="light"] .help-head,html[data-azi-theme="light"] .help-card{background:#fff;border-color:#d7dee7;color:#263342}
+html[data-azi-theme="light"] .help-head h1,html[data-azi-theme="light"] .help-card h2{color:#8b6d43}
+html[data-azi-theme="light"] .help-head p,html[data-azi-theme="light"] .help-card p,html[data-azi-theme="light"] .help-card small,html[data-azi-theme="light"] .help-card label{color:#526174}
+html[data-azi-theme="light"] .help-card input,html[data-azi-theme="light"] .help-card select,html[data-azi-theme="light"] .help-card textarea{background:#fff;color:#263342;border-color:#cbd5df}
+html[data-azi-theme="light"] .help-shortcuts a{color:#263342;border-color:#d4dce5}
+</style>
+</head>
+<body>
+<main class="help-shell">
+<header class="help-head"><h1>مرکز درخواست یاری AZi Wish</h1><p>درخواست خود را روشن و با جزئیات بنویسید. اطلاعات حساس مانند رمز عبور و کد تأیید را در این فرم وارد نکنید.</p></header>
+<section class="help-card">
+<h2>ثبت درخواست یاری</h2>
+<form id="helpForm">
+<div class="help-grid">
+<div><label for="helpType">نوع درخواست</label><select id="helpType" required><option value="">انتخاب کنید</option><option>راهنمایی در استفاده از برنامه</option><option>گزارش مشکل فنی</option><option>گزارش محتوای نامناسب</option><option>امنیت و حریم خصوصی</option><option>پیشنهاد برای بهبود برنامه</option><option>سایر درخواست‌ها</option></select></div>
+<div><label for="helpContact">راه تماس (اختیاری)</label><input id="helpContact" type="text" maxlength="120" placeholder="ایمیل یا شماره تماس"></div>
+</div>
+<label for="helpSubject">عنوان درخواست</label><input id="helpSubject" type="text" maxlength="120" required placeholder="خلاصه درخواست شما">
+<label for="helpDetails">شرح کامل درخواست</label><textarea id="helpDetails" maxlength="4000" required placeholder="مشکل یا نیاز خود را با جزئیات بنویسید…"></textarea>
+<button type="submit">آماده‌سازی درخواست</button><p id="helpStatus" role="status" aria-live="polite">پس از آماده‌سازی، برنامه ایمیل دستگاه را باز می‌کند؛ ارسال نهایی را خودتان تأیید می‌کنید.</p>
+</form>
+</section>
+<section class="help-card"><h2>دسترسی سریع به بخش‌های مرتبط</h2><div class="help-shortcuts"><a href="./messages.html">پیام‌رسان</a><a href="./contacts.html">مخاطبین</a><a href="./friends.html#incomingList">درخواست‌های دوستی</a><a href="./communication.html">تماس صوتی و تصویری</a></div></section>
+</main>
+<script>
+document.getElementById('helpForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const type=document.getElementById('helpType').value,contact=document.getElementById('helpContact').value.trim(),subject=document.getElementById('helpSubject').value.trim(),details=document.getElementById('helpDetails').value.trim();
+ if(!type||!subject||!details){document.getElementById('helpStatus').textContent='لطفاً نوع درخواست، عنوان و شرح آن را تکمیل کنید.';return}
+ const body='نوع درخواست: '+type+'\nراه تماس: '+(contact||'ارائه نشده')+'\n\nشرح درخواست:\n'+details+'\n\nارسال‌شده از AZi Wish';
+ const url='mailto:azizullahezati27@gmail.com?subject='+encodeURIComponent('AZi Wish | '+subject)+'&body='+encodeURIComponent(body);
+ document.getElementById('helpStatus').textContent='در حال بازکردن برنامه ایمیل. درخواست تا زمانی که در ایمیل خود دکمه ارسال را نزنید، ارسال نمی‌شود.';
+ location.href=url;
+});
+</script>
+<script src="./language.js?v=20261208-language-order-3"></script><script src="./interactions.js?v=20261208-global-controls-3"></script>
+</body></html>

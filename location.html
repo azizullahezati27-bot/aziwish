@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321"><title>موقعیت و نقشه | AZi Wish</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{color-scheme:dark;--ink:#edf2f8;--muted:#b5c2d0;--line:rgba(205,224,242,.28);--gold:#d9b875}
+*{box-sizing:border-box}body{margin:0;padding:18px;font:15px/1.9 Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(145deg,#06101e,#0b1c30 60%,#071321);min-height:100vh}
+main{max-width:1000px;margin:auto}.panel{padding:18px;margin:14px 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#132b41ed,#081829e8);box-shadow:0 14px 34px #0003}
+h1{font-size:24px;margin:0 0 8px}p{color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap}
+button,a.btn{font:inherit;font-weight:bold;padding:10px 15px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(145deg,#d9b875,#9d7941);color:#101b27;text-decoration:none;cursor:pointer}
+button.secondary,a.secondary{background:#0a1c2e;color:#f1e7d3;border-color:var(--line)}
+#map{height:min(65vh,600px);min-height:340px;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+#status{font-size:13px;min-height:28px}.hint{font-size:12px}
+.leaflet-control-attribution{font-size:10px}
+@media(max-width:520px){body{padding:10px}.panel{padding:13px}#map{min-height:420px}}
+</style><link rel="stylesheet" href="./interactions.css?v=20261207-10">
+</head>
+<body><main>
+<section class="panel"><h1>موقعیت و نقشه AZi Wish</h1><p>مکان‌یابی فقط پس از انتخاب شما و اجازه مرورگر انجام می‌شود. برنامه موقعیت شما را در پس‌زمینه دنبال نمی‌کند.</p>
+<div class="actions"><button id="locate">نمایش موقعیت فعلی من</button><button id="share" class="secondary" disabled>اشتراک‌گذاری موقعیت</button><button id="shareFamily" class="secondary" disabled>ارسال موقعیت برای خانواده</button><a class="btn secondary" href="./index.html">بازگشت به خانه</a></div>
+<p id="status" role="status" aria-live="polite">برای شروع، «نمایش موقعیت فعلی من» را انتخاب کنید.</p><p class="hint">برای ارسال به خانواده، دکمهٔ مخصوص را بزنید و اعضای خانواده را در برنامهٔ اشتراک‌گذاری تلفن انتخاب کنید. هیچ موقعیتی بدون اقدام شما ارسال نمی‌شود.</p></section>
+<section class="panel"><div class="actions" style="margin-bottom:12px"><button id="street" class="secondary" aria-pressed="true">نقشه معمولی</button><button id="satellite" class="secondary" aria-pressed="false">نقشه ماهواره‌ای (Satellite)</button></div>
+<div id="map" aria-label="نقشه موقعیت"></div><p class="hint">نقشه ماهواره‌ای با تصاویر Esri؛ ممکن است وضوح تصاویر بسته به منطقه متفاوت باشد.</p></section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+'use strict';
+const status=document.getElementById('status');
+const map=L.map('map').setView([34.3529,62.2040],5);
+const street=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
+const satellite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'});
+street.addTo(map);
+let marker=null,coords=null;
+function choose(layer,button){if(map.hasLayer(street))map.removeLayer(street);if(map.hasLayer(satellite))map.removeLayer(satellite);layer.addTo(map);document.getElementById('street').setAttribute('aria-pressed',String(button==='street'));document.getElementById('satellite').setAttribute('aria-pressed',String(button==='satellite'))}
+document.getElementById('street').addEventListener('click',()=>choose(street,'street'));
+document.getElementById('satellite').addEventListener('click',()=>choose(satellite,'satellite'));
+document.getElementById('locate').addEventListener('click',()=>{
+ if(!navigator.geolocation){status.textContent='مرورگر شما مکان‌یابی را پشتیبانی نمی‌کند.';return}
+ status.textContent='در انتظار اجازه مکان‌یابی…';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  coords={lat:pos.coords.latitude,lon:pos.coords.longitude};
+  map.setView([coords.lat,coords.lon],16);
+  if(marker)marker.remove();
+  marker=L.marker([coords.lat,coords.lon]).addTo(map).bindPopup('موقعیت فعلی شما').openPopup();
+  document.getElementById('share').disabled=false;
+  document.getElementById('shareFamily').disabled=false;
+  status.textContent='موقعیت دریافت شد. اشتراک‌گذاری همچنان اختیاری است.';
+ },err=>{
+  status.textContent=err.code===1?'اجازه مکان‌یابی داده نشد. برای استفاده، دسترسی مکان را در مرورگر فعال کنید.':'دریافت موقعیت ممکن نشد؛ اتصال و تنظیمات مکان‌یابی را بررسی کنید.';
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+});
+document.getElementById('shareFamily').addEventListener('click',async()=>{
+ if(!coords)return;
+ const url='https://www.google.com/maps?q='+coords.lat+','+coords.lon;
+ const text='موقعیت فعلی من؛ این پیوند را فقط با اعضای خانواده‌ای که انتخاب می‌کنم به اشتراک می‌گذارم: '+url;
+ try{
+  if(navigator.share){
+   await navigator.share({title:'موقعیت من برای خانواده | AZi Wish',text});
+   status.textContent='پنجرهٔ اشتراک‌گذاری باز شد؛ گیرندگان خانوادگی را خودتان انتخاب کنید.';
+  }else if(navigator.clipboard?.writeText){
+   await navigator.clipboard.writeText(text);
+   status.textContent='پیوند موقعیت کپی شد. اکنون آن را در گفتگوی خانوادگی دلخواه خود ارسال کنید.';
+  }else{
+   window.prompt('پیوند موقعیت را کپی کنید و برای خانواده بفرستید:',url);
+  }
+ }catch(e){if(e.name!=='AbortError')status.textContent='اشتراک‌گذاری برای خانواده انجام نشد.'}
+});
+document.getElementById('share').addEventListener('click',async()=>{
+ if(!coords)return;
+ const url='https://www.google.com/maps?q='+coords.lat+','+coords.lon;
+ try{
+  if(navigator.share)await navigator.share({title:'موقعیت من در AZi Wish',text:'موقعیت انتخابی من',url});
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);status.textContent='پیوند موقعیت کپی شد؛ اکنون می‌توانید آن را برای دوست خود بفرستید.'}
+  else{window.prompt('پیوند موقعیت را کپی کنید:',url)}
+ }catch(e){if(e.name!=='AbortError')status.textContent='اشتراک‌گذاری انجام نشد.'}
+});
+</script><script src="./language.js?v=20261208-language-order-3"></script><script src="./interactions.js?v=20261208-global-controls-3"></script></body></html>

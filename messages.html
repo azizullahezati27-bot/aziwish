@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321">
+<meta name="description" content="پیام‌رسان خصوصی AZi Wish">
+<title>پیام‌رسان | AZi Wish</title>
+<link rel="stylesheet" href="./sections.css">
+<style>
+:root{--ink:#edf2f8;--muted:#aab8c8;--line:rgba(205,224,242,.28)}
+body{color:var(--ink)}
+.shell{max-width:1100px}
+.top{position:sticky;top:0;z-index:10;background:rgba(7,19,33,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-size:34px;color:#fff}.brand small{color:#b9d4ec}
+.messenger-panel{padding:20px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(135deg,rgba(23,50,73,.96),rgba(10,29,47,.94));box-shadow:0 16px 36px #0003}
+.messenger-panel h1{font-size:clamp(24px,4vw,32px);font-weight:500;color:#edf4fb;margin:5px 0 8px}
+.messenger-panel h2{font-size:21px;font-weight:500;color:#edf4fb;margin:0 0 12px}
+.messenger-panel input,.messenger-panel textarea,.messenger-panel select{width:100%;padding:12px;margin:0 0 10px;border:1px solid var(--line);border-radius:11px;background:#071a2b;color:#fff;font:inherit;min-height:44px}
+.messenger-panel textarea{min-height:88px;resize:vertical}
+.messenger-panel button{border:1px solid #b9d4ec;border-radius:11px;padding:10px 14px;background:linear-gradient(145deg,#e6f0f9,#a9c6df);color:#102033;font:inherit;font-weight:bold;cursor:pointer}
+.messenger-panel button.outline{background:#10283e;color:#edf4fb;border:1px solid rgba(204,224,244,.42)}
+.messenger-panel button:disabled{opacity:.48;cursor:not-allowed}
+.messenger-panel .notice{border:1px solid var(--line);border-radius:12px;padding:11px;color:#d0dbe5;background:rgba(8,25,42,.76);font-size:13px}
+.messenger-panel .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;align-items:start}
+.messenger-panel .share-row{display:flex;gap:8px;flex-wrap:wrap}
+.messenger-panel .share-row button{flex:1;min-width:120px}
+.messenger-panel .hidden{display:none!important}
+#dmInbox{max-height:430px;overflow:auto}
+#dmMessages{max-height:55vh;min-height:180px;overflow:auto;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:14px}
+#dmTitle{display:block;color:#b9d4ec}#shareRecipients{min-height:125px}#shareRecipientWrap label,.messenger-panel label{display:block;margin:6px 0;color:#d7e3ee}#textShareFeed article{padding:12px;margin:9px 0;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);overflow-wrap:anywhere}#textShareFeed article p{white-space:pre-wrap;line-height:1.8}.dm-attachment-bar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.035)}.dm-attachment-bar button{flex:1;min-width:105px;font-size:12px;padding:8px 10px}.dm-attachment-bar input{display:none!important}
+video{background:#000}
+@media(max-width:650px){.shell{padding:10px 9px 38px}.messenger-panel{padding:14px}.messenger-panel .grid{grid-template-columns:1fr}#dmMessages{max-height:48vh}.top{padding:10px 2px}}
+</style>
+<style id="azi-auth-gate">html{visibility:hidden}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./auth-guard.js"></script>
+<link rel="stylesheet" href="./interactions.css?v=20261207-10">
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand">Azi<small>W I S H</small></div><a class="back" href="./index.html">بازگشت به خانه</a></header>
+<nav class="section-nav" aria-label="ناوبری اصلی">
+<a href="./index.html">خانه</a><a href="./contacts.html">مخاطبین</a><a class="active" href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a>
+<a href="./profile.html#myPhotos">عکس‌های من</a><a href="./live.html">پخش زنده</a></nav>
+<section class="hero">
+<div class="kicker">PRIVATE MESSENGER</div>
+<h1>پیام‌رسان خصوصی AZi Wish</h1>
+
+<p id="connectionStatus" class="note" aria-live="polite">در حال اتصال به حساب…</p>
+<p id="dmStatus" class="note" aria-live="polite">برای استفاده از پیام‌رسان وارد حساب شوید.</p>
+</section>
+<section class="panel messenger-panel" id="textSharePanel">
+ <h2>اشتراک نوشته، جمله و کلمه</h2>
+ <p class="notice">از حساب خودتان برای یک مخاطب، چند مخاطب انتخابی یا همهٔ کاربران AZi Wish بفرستید. این اشتراک فقط داخل برنامه نمایش داده می‌شود.</p>
+ <label for="shareTitle">عنوان (اختیاری)</label>
+ <input id="shareTitle" maxlength="120" placeholder="عنوان نوشته">
+ <label for="shareBody">متن، جمله یا کلمه</label>
+ <textarea id="shareBody" maxlength="3000" placeholder="متن مورد نظر خود را بنویسید…" rows="4"></textarea>
+ <label for="shareScope">مخاطبان</label>
+ <select id="shareScope"><option value="selected">یک نفر یا چند مخاطب انتخابی</option><option value="all">همهٔ کاربران AZi Wish</option></select>
+ <div id="shareRecipientWrap"><label for="shareRecipients">انتخاب مخاطبان (برای چند نفر، چند مورد را انتخاب کنید)</label><select id="shareRecipients" multiple size="5" aria-describedby="shareRecipientHelp"></select></div>
+ <button id="sendTextShare" type="button">اشتراک‌گذاری از حساب من</button>
+ <p id="shareStatus" class="notice" aria-live="polite">برای اشتراک‌گذاری وارد حساب شوید.</p>
+ <h2 style="margin-top:22px">نوشته‌های به‌اشتراک‌گذاشته‌شده</h2>
+ <div id="textShareFeed" aria-live="polite"><p class="muted">نوشته‌های دریافتی و عمومی اینجا نمایش داده می‌شوند.</p></div>
+</section>
+
+<section class="panel messenger-panel" id="chat"><h2>پیام‌رسان خصوصی AZi</h2>
+
+<div class="form-row"><input id="dmUsername" maxlength="30" placeholder="نام کاربری مخاطب (username)"><button id="dmStart" type="button">شروع گفتگوی خصوصی</button></div>
+
+<div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start">
+ <div><strong>گفتگوهای اخیر</strong><div id="dmInbox" class="muted">پس از ورود، گفتگوها نمایش داده می‌شوند.</div><div id="dmContactDetails" class="notice" hidden aria-live="polite" style="margin-top:10px"></div></div>
+ <div><strong id="dmTitle">گفتگو را انتخاب کنید</strong>
+ <div class="dm-attachment-bar" aria-label="ابزارهای رسانه"><button id="dmRecord" type="button" class="outline" aria-label="ضبط پیام صوتی" title="ضبط پیام صوتی" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></svg></button><button id="dmAudioPick" type="button" class="outline" aria-label="انتخاب صوت" title="انتخاب صوت" disabled onclick="document.getElementById('dmAudioFile').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button><button id="dmMediaPick" type="button" class="outline" aria-label="انتخاب عکس یا ویدئو" title="انتخاب عکس یا ویدئو" disabled onclick="document.getElementById('dmMediaFile').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button><button id="dmDocumentPick" type="button" class="outline" aria-label="انتخاب سند" title="انتخاب سند" disabled onclick="document.getElementById('dmDocumentFile').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></button><input id="dmAudioFile" class="hidden" type="file" accept="audio/*" hidden><input id="dmMediaFile" class="hidden" type="file" accept="image/*,video/mp4,video/webm" hidden><input id="dmDocumentFile" class="hidden" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain" hidden></div><div id="dmMessages" style="max-height:380px;overflow:auto;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:14px"></div><textarea id="dmComposer" maxlength="4000" placeholder="پیام خصوصی شما…" disabled></textarea><div class="share-row" style="margin:8px 0"><button id="dmSend" type="button" disabled>ارسال پیام</button></div>
+ <div id="callPanel" class="notice" style="margin-top:12px">
+  <strong>تماس صوتی و تصویری</strong>
+  <p id="callStatus" aria-live="polite">برای تماس، یک گفتگو را باز کنید.</p>
+  <div class="share-row">
+   <button id="startAudioCall" type="button" class="outline" disabled>تماس صوتی</button>
+   <button id="startVideoCall" type="button" class="outline" disabled>تماس تصویری</button>
+   <button id="acceptCall" type="button" class="love hidden">پذیرفتن تماس</button>
+   <button id="declineCall" type="button" class="outline hidden">رد تماس</button>
+   <button id="hangupCall" type="button" class="outline hidden">پایان تماس</button>
+  </div>
+  <div class="grid" style="margin-top:10px">
+   <div><video id="localCallVideo" class="hidden" autoplay muted playsinline style="width:100%;max-height:150px;border-radius:12px;background:#000"></video><small>نمای دوربین شما</small></div>
+   <div><video id="remoteCallVideo" class="hidden" autoplay playsinline style="width:100%;max-height:220px;border-radius:12px;background:#000"></video><audio id="remoteCallAudio" autoplay playsinline></audio><small>تصویر یا صدای مخاطب</small></div>
+  </div>
+  
+ </div>
+ </div></div>
+<a class="outline" href="./settings.html" aria-label="تنظیمات پیام و صدا" title="تنظیمات پیام و صدا">⚙</a><button class="outline" id="shareLocationBtn" type="button">اشتراک‌گذاری مکان فعلی (اختیاری)</button><p id="locationStatus" class="notice" aria-live="polite">مکان شما بدون درخواست مستقیم ارسال نمی‌شود.</p></section>
+
+<footer class="note">AZi Wish © 2026 · <a href="./privacy.html">حریم خصوصی</a> · <a href="./terms.html">شرایط استفاده</a></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script>
+'use strict';
+let db=null,session=null;
+window.AZI_GET_MESSENGER_CONTEXT=()=>({db,session});
+window.AZI_GET_ACTIVE_CONVERSATION=()=>({db,session,currentId:null});
+async function initMessengerPage(){
+ const cfg=window.AZI_SUPABASE_CONFIG;
+ if(!window.supabase||!cfg?.url||!cfg?.anonKey){document.getElementById('connectionStatus').textContent='تنظیمات اتصال پایگاه داده پیدا نشد.';return}
+ db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ const {data,error}=await db.auth.getSession();
+ if(error){document.getElementById('connectionStatus').textContent='خطای اتصال حساب: '+error.message;return}
+ session=data.session;
+ document.getElementById('connectionStatus').textContent=session?'حساب آنلاین متصل است.':'برای استفاده از پیام‌رسان ابتدا وارد حساب شوید.';
+ window.dispatchEvent(new Event('azi-auth-ready'));
+ db.auth.onAuthStateChange((_event,next)=>{session=next;setTimeout(()=>{document.getElementById('connectionStatus').textContent=session?'حساب آنلاین متصل است.':'از حساب خارج شده‌اید.';window.dispatchEvent(new Event('azi-auth-ready'))},0)});
+}
+</script>
+<script src="./messenger.js?v=20261206-1"></script>
+<script src="./calls.js"></script>
+<script src="./language.js?v=20261208-language-order-3"></script>
+<script>initMessengerPage();</script>
+<script src="./interactions.js?v=20261208-global-controls-3"></script>
+</body></html>

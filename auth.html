@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321"><link rel="icon" type="image/svg+xml" href="./icon.svg?v=3"><title>ورود و ثبت‌نام | AZi Wish</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#211820;--muted:#796b73;--rose:#d94368;--line:#eadde3;--paper:#fffdfd}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:34px 16px 50px;color:var(--ink);font:15px/2 Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,#f9e4eb 0,transparent 34%),radial-gradient(ellipse at 90% 35%,#f1e8ed 0,transparent 35%),linear-gradient(180deg,#fff 0%,#fcf7f9 48%,#f5edf1 100%)}
+.page{width:min(100%,620px);margin:0 auto}
+.brand-head{text-align:center;padding:10px 12px 24px}
+.brand-name{font-family:Arial,sans-serif;font-size:clamp(112px,30vw,156px);font-weight:800;letter-spacing:-5px;line-height:.95;color:#e7f0f8;margin:0 auto;text-shadow:0 10px 34px rgba(143,185,220,.24)}
+.brand-name span{color:var(--rose);font-weight:400}
+.brand-ornament{font-family:Georgia,serif;direction:ltr;letter-spacing:5px;font-size:17px;color:#c78c9f;margin:8px auto 4px}
+.brand-caption{font-size:12px;letter-spacing:2px;color:#88747d;margin:0}
+.magazine-page{position:relative;margin:0 0 18px;padding:25px 23px;border:1px solid rgba(91,54,69,.12);border-radius:4px 24px 24px 4px;background:linear-gradient(130deg,rgba(255,255,255,.97),rgba(255,249,251,.91));box-shadow:0 15px 38px rgba(64,37,48,.07),inset 4px 0 0 rgba(217,67,104,.10)}
+.magazine-page:before{content:"";position:absolute;right:0;top:22px;bottom:22px;width:2px;background:linear-gradient(transparent,#e9cbd5,transparent)}
+.page-kicker{font-size:10px;letter-spacing:2px;color:#b17a8c;margin:0 0 6px}
+h1{font-size:23px;font-weight:500;text-align:center;margin:0 0 5px;color:#271a21}
+h2{font-size:19px;font-weight:500;margin:0 0 10px;color:#2a1d24}
+.muted{color:var(--muted);font-size:13px;text-align:center;margin:4px 0 15px}
+input{display:block;width:100%;padding:12px 13px;margin:7px 0 13px;border:1px solid #e6d8de;border-radius:11px;background:#fff;color:#211820;font:inherit;min-height:46px}
+.method-switch{display:flex;gap:7px;margin:13px 0 16px}
+.method-choice{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;padding:7px 10px;min-height:36px;font-size:12px;border-radius:9px}
+.method-choice span{font-size:14px;line-height:1}
+
+label{font-size:13px;color:#51434a}
+button,.link{display:inline-block;border:1px solid #251b21;border-radius:12px;padding:10px 16px;background:linear-gradient(145deg,#211820,#45313c);color:#fff;font:inherit;text-decoration:none;cursor:pointer;margin:4px 0;box-shadow:0 6px 16px #211b2012}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.secondary{background:#fff;color:#282228;border-color:#dfcfd7;box-shadow:none}
+.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{flex:1}
+.notice{padding:12px;background:#fff9fb;border:1px solid #eadde5;border-radius:11px;font-size:13px;white-space:pre-wrap;color:#655b63;line-height:1.8}
+.error{color:#bd163d}.success{color:#28734f}.hidden{display:none!important}
+.magazine-copy{font-size:14px;color:#665961;margin:0}
+.magazine-number{font-family:Georgia,serif;font-size:34px;line-height:1;color:#e6c5d0;margin-bottom:7px}
+.magazine-list{display:grid;gap:13px}
+.magazine-item{padding-bottom:12px;border-bottom:1px solid #eee3e8}
+.magazine-item:last-child{padding-bottom:0;border:0}
+footer{text-align:center;color:#8a7b82;font-size:11px;margin:28px 0 0}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e9436755;outline-offset:2px}
+::selection{background:#f7c5d2;color:#171318}
+@media(max-width:480px){body{padding:22px 12px 38px}.magazine-page{padding:21px 18px}.brand-head{padding-bottom:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+ 
+/* AZi Wish — celestial magazine account theme */
+:root{--ink:#edf2f8;--muted:#aab8c8;--rose:#8fb9dc;--line:rgba(143,185,220,.24)}
+html{background:#071321;color-scheme:dark}
+body{color:#edf2f8;background:radial-gradient(ellipse at 50% 22%,rgba(42,105,148,.45),transparent 40%),radial-gradient(ellipse at 12% 10%,rgba(25,58,90,.72),transparent 38%),linear-gradient(180deg,#06101e 0%,#0b1c30 52%,#071321 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse 90% 14% at 50% 18%,transparent 57%,rgba(105,169,211,.35) 58%,rgba(173,218,246,.10) 59%,transparent 61%),
+ radial-gradient(ellipse 110% 18% at 50% 62%,transparent 60%,rgba(105,169,211,.25) 61%,transparent 63%),
+ linear-gradient(90deg,transparent 42%,rgba(95,181,226,.08) 48%,rgba(153,218,249,.25) 50%,rgba(95,181,226,.08) 52%,transparent 58%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(1,7,15,.18)),radial-gradient(ellipse at 50% 100%,rgba(129,183,214,.17),transparent 38%)}
+.brand-name{font-family:Arial,sans-serif;color:#e7f0f8;font-weight:800;letter-spacing:-5px;text-shadow:0 10px 34px rgba(130,183,220,.24)}
+.brand-name span{color:#c9d9e8}
+.brand-ornament{color:#8fb9dc}
+.brand-caption,.page-kicker{color:#9ebbd3}
+.magazine-page{background:linear-gradient(135deg,rgba(19,43,65,.94),rgba(8,24,41,.9));border:1px solid rgba(143,185,220,.22);box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);color:#edf2f8}
+.magazine-page:before{background:linear-gradient(transparent,#8fb9dc,transparent)}
+h1,h2{color:#edf4fb}
+.muted,.magazine-copy{color:#b5c1ce}
+.magazine-number{color:#9ebbd3}
+input{background:rgba(5,19,33,.9);border-color:rgba(143,185,220,.24);color:#f3f5f7}
+input::placeholder{color:#8194a8}
+button{background:#edf4fb;border:1px solid #edf4fb;color:#10243a;box-shadow:0 5px 16px rgba(0,0,0,.16)}
+button.secondary{background:rgba(10,28,46,.85);border-color:rgba(143,185,220,.35);color:#edf4fb}
+.notice{background:rgba(8,25,42,.84);border-color:rgba(143,185,220,.20);color:#c1cbd5}
+.error{color:#ff9eae}.success{color:#9edbb8}
+footer{color:#9eacbc}
+.success{color:#a9c9e3}
+::selection{background:#8fb9dc;color:#071321}
+
+
+/* Final login-page polish: no green accents; the A makes one 3-second turn. */
+.brand-name{
+  display:inline-block;
+  transform-origin:50% 50%;
+  animation:azi-logo-turn 3s ease-in-out 1 both;
+}
+@keyframes azi-logo-turn{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.success{color:#a9c9e3!important}
+@media(prefers-reduced-motion:reduce){
+  .brand-name{animation:none;transform:none}
+}
+
+
+/* Match the AZi Wish rose/ivory identity across account screens. */
+:root{color-scheme:light;--ink:#211820;--muted:#756b72;--rose:#e94367;--line:rgba(48,35,42,.14)}
+html{background:#fff;color-scheme:light}
+body{color:#211820;background:radial-gradient(ellipse at 12% 8%,rgba(255,220,231,.82),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(239,226,232,.85),transparent 34%),linear-gradient(145deg,#fff 0%,#fff9fb 52%,#f7f2f4 100%)}
+body:before,body:after{content:none!important}
+.brand-name{color:#211820!important;-webkit-text-fill-color:#211820!important;text-shadow:none!important}
+.brand-name span{color:#e94367!important}
+.brand-ornament,.brand-caption,.page-kicker{color:#9b687a!important}
+.magazine-page{background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,247,250,.88));border:1px solid rgba(70,42,53,.13);box-shadow:0 14px 38px rgba(64,37,48,.07),inset 0 1px #fff;color:#211820}
+.magazine-page:before{background:linear-gradient(transparent,#e9cbd5,transparent)!important}
+h1,h2,label{color:#211820!important}.muted,.magazine-copy{color:#756b72!important}
+.magazine-number{color:#e6a9bb!important}
+input{background:#fff!important;border-color:#e6d8de!important;color:#211820!important}
+input::placeholder{color:#8b7d84!important}
+button{background:linear-gradient(145deg,#211820,#45313c)!important;border:1px solid #211820!important;color:#fff!important}
+button.secondary{background:#fff!important;border-color:#dfcfd7!important;color:#282228!important}
+.notice{background:#fff9fb!important;border-color:#eadde5!important;color:#655b63!important}
+.error{color:#bd163d!important}.success{color:#28734f!important}
+
+/* Final accessible account UI: consistent ivory/rose palette and readable controls. */
+:root{color-scheme:light;--ink:#211820;--muted:#756b72;--rose:#c83d63;--line:#e5d6dd}
+html,body{min-height:100%;background-color:#fff9fb}
+body{color:#211820;background:radial-gradient(ellipse at 12% 8%,rgba(255,220,231,.72),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(239,226,232,.72),transparent 34%),linear-gradient(145deg,#fff 0%,#fff9fb 52%,#f7f2f4 100%)}
+.brand-name{color:#211820!important;-webkit-text-fill-color:#211820!important;text-shadow:none!important;animation:none!important;transform:none!important}
+.brand-name span{color:#c83d63!important}
+.magazine-page{background:rgba(255,255,255,.94);color:#211820;border-color:rgba(70,42,53,.15);box-shadow:0 14px 38px rgba(64,37,48,.07)}
+.magazine-page:before{background:linear-gradient(transparent,#e9cbd5,transparent)!important}
+h1,h2,label{color:#211820!important}
+.muted,.magazine-copy{color:#756b72!important}
+input{width:100%;min-height:48px;padding:12px 14px;background:#fff!important;color:#211820!important;border:1px solid #d9c8d0!important;border-radius:12px;font-size:16px}
+input::placeholder{color:#8b7d84!important;opacity:1}
+input:focus{border-color:#c83d63!important;box-shadow:0 0 0 3px rgba(200,61,99,.12);outline:none}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1;min-height:46px;margin:0}
+button{min-height:46px;background:linear-gradient(145deg,#211820,#45313c)!important;border:1px solid #211820!important;color:#fff!important;border-radius:12px;padding:10px 16px;font-weight:600}
+button.secondary{background:#fff!important;border-color:#d9c8d0!important;color:#30242b!important}
+#submitBtn{width:100%;margin-top:12px}
+#resetBtn,#resendConfirmBtn,#logoutBtn{width:100%}
+.notice{background:#fff9fb!important;border:1px solid #eadde5!important;color:#55464e!important;overflow-wrap:anywhere}
+.error{color:#a51f45!important}.success{color:#78435a!important}
+#status{margin-top:14px}
+footer{color:#756b72!important}
+@media(max-width:480px){body{padding:18px 12px 30px}.magazine-page{padding:20px 16px}.brand-name{font-size:clamp(100px,27vw,132px)}}
+
+
+/* Final AZi Wish account theme: navy glass and soft gold, never a white page. */
+:root{color-scheme:dark;--ink:#edf2f8;--muted:#b9c9d8;--rose:#d6b56e;--line:rgba(204,224,244,.34)}
+html{background:#071321;color-scheme:dark}
+body{color:#edf2f8;background:radial-gradient(ellipse at 50% 15%,rgba(35,75,103,.55),transparent 44%),linear-gradient(160deg,#071321,#10263b 58%,#081827)}
+.magazine-page{background:linear-gradient(135deg,rgba(23,50,73,.97),rgba(8,25,42,.97));border:1px solid rgba(204,224,244,.34);border-radius:18px;box-shadow:0 16px 36px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06);color:#edf2f8}
+.magazine-page:before{background:linear-gradient(transparent,#d6b56e,transparent)}
+h1,h2,.page-kicker,.brand-ornament{color:#f0d69b}
+.muted,.magazine-copy,.brand-caption,label,footer{color:#b9c9d8}
+input{background:rgba(5,20,34,.96);color:#edf2f8;border-color:rgba(204,224,244,.36)}
+input::placeholder{color:#9fb1c2}
+button,.link{background:linear-gradient(135deg,#d6b56e,#9d7941);color:#101b27;border:1px solid #e4cb91;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+button.secondary{background:rgba(10,28,46,.9);color:#edf2f8;border-color:rgba(214,181,110,.42)}
+.notice{background:rgba(5,20,34,.9);border-color:rgba(204,224,244,.3);color:#d4e0eb}
+.error{color:#ff9eae}.success{color:#b9dfc7}
+.tabs[aria-label="روش ورود"]{display:flex;gap:8px}
+.tabs[aria-label="روش ورود"] button{flex:1;width:auto;min-width:0}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+  <link rel="stylesheet" href="./interactions.css?v=20261208-auth-layout-1">
+<style id="azi-auth-layout">
+.azi-auth-page{padding:24px 16px 42px!important}
+.azi-auth-page .page{width:min(100%,560px);margin:0 auto}
+.azi-auth-page .brand-head{padding:4px 12px 16px;text-align:center}
+.azi-auth-page .brand-name{font-size:clamp(84px,23vw,118px)!important;line-height:.88!important;letter-spacing:-4px!important;margin:0 auto 4px}
+.azi-auth-page .brand-caption{margin:2px 0 0;font-size:12px;letter-spacing:2px}
+.azi-auth-page .magazine-page{padding:24px clamp(16px,4vw,26px);border-radius:20px}
+.azi-auth-page .magazine-page>h1{font-size:23px;margin-bottom:4px}
+.azi-auth-page .magazine-page>.muted{margin:4px 0 18px}
+.azi-auth-page .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
+.azi-auth-page .tabs button{width:100%;min-width:0;min-height:48px;margin:0;padding:9px 8px;font-size:13px;line-height:1.5;white-space:normal}
+.azi-auth-page .tabs button[aria-pressed=true]{background:linear-gradient(135deg,#d6b56e,#9d7941)!important;color:#101b27!important;border-color:#e4cb91!important}
+.azi-auth-page .auth-method-tabs{margin-top:8px;padding:10px;border:1px solid rgba(214,181,110,.22);border-radius:15px;background:rgba(5,20,34,.25)}
+.azi-auth-page #authForm{margin-top:14px;padding:16px;border:1px solid rgba(204,224,244,.24);border-radius:15px;background:rgba(4,17,29,.24)}
+.azi-auth-page #authForm label{display:block;margin:7px 0 3px;font-size:13px;font-weight:600}
+.azi-auth-page #authForm input{margin:5px 0 13px;min-height:49px}
+.azi-auth-page #submitBtn{width:100%;min-height:50px;margin:8px 0 0;font-size:15px}
+.azi-auth-page .auth-secondary-actions{display:grid;grid-template-columns:1fr;gap:8px;margin:11px 0}
+.azi-auth-page .auth-secondary-actions button,.azi-auth-page #logoutBtn{width:100%;min-height:43px;margin:0}
+.azi-auth-page #status{margin:12px 0;line-height:1.9}
+.azi-auth-page #switchAccountHint{padding:9px 11px;border:1px dashed rgba(214,181,110,.28);border-radius:11px;text-align:right;font-size:12px}
+.azi-auth-page .azi-monogram{top:12px!important;right:12px!important;left:auto!important;width:44px!important;height:44px!important;z-index:1204}
+.azi-auth-page .azi-drawer{left:auto!important;right:0!important;transform:translateX(105%)!important;border-right:0!important;border-left:1px solid rgba(214,181,110,.38)!important}
+#aziGlobalNav.azi-menu-open .azi-drawer{transform:translateX(0)!important}
+.azi-auth-page .azi-nav-backdrop{z-index:1201}
+.azi-auth-page .azi-color-dock{inset:auto 10px 10px auto!important;z-index:1190}
+.azi-auth-page .azi-theme-toggle{position:fixed;top:12px;left:12px;z-index:1100}
+.azi-auth-page :is(button,a,input):focus-visible{outline:3px solid rgba(214,181,110,.7)!important;outline-offset:3px}
+.azi-auth-page button:disabled{opacity:.48;cursor:not-allowed}
+@media(max-width:480px){
+ .azi-auth-page{padding:64px 11px 34px!important}
+ .azi-auth-page .brand-head{padding-bottom:12px}
+ .azi-auth-page .brand-name{font-size:clamp(78px,22vw,104px)!important}
+ .azi-auth-page .magazine-page{padding:19px 13px}
+ .azi-auth-page #authForm{padding:12px}
+ .azi-auth-page .tabs{gap:7px}
+ .azi-auth-page .tabs button{font-size:12px}
+ .azi-auth-page .azi-monogram{top:9px!important;right:9px!important}
+ .azi-auth-page .azi-theme-toggle{top:9px!important;left:9px!important}
+}
+
+/* Signup/login page: keep the global A drawer off this screen and strengthen the brand mark. */
+.azi-auth-page .brand-head{padding:10px 12px 22px!important}
+.azi-auth-page .brand-name{
+  font-size:clamp(126px,34vw,174px)!important;
+  line-height:.9!important;
+  font-weight:900!important;
+  letter-spacing:-7px!important;
+  color:#f1d69b!important;
+  -webkit-text-fill-color:#f1d69b!important;
+  text-shadow:0 0 1px rgba(241,214,155,.9),0 8px 28px rgba(214,181,110,.28),0 0 42px rgba(214,181,110,.16)!important;
+}
+.azi-auth-page .brand-caption{
+  margin:8px 0 0!important;
+  color:#f0d69b!important;
+  font-size:15px!important;
+  font-weight:700!important;
+  letter-spacing:3px!important;
+  text-shadow:0 2px 12px rgba(214,181,110,.18);
+}
+@media(max-width:480px){
+ .azi-auth-page{padding:18px 11px 34px!important}
+ .azi-auth-page .brand-name{font-size:clamp(120px,35vw,154px)!important}
+}
+
+/* Gaop-style account card: remove method-choice buttons and use automatic email/phone detection. */
+.azi-auth-page{padding:22px 14px 34px!important;display:grid;place-items:center;min-height:100svh}
+.azi-auth-page .page{width:min(100%,460px);margin:0 auto;padding:24px 22px 20px;border:1px solid rgba(214,181,110,.28);border-radius:24px;background:linear-gradient(150deg,rgba(24,29,42,.97),rgba(16,19,29,.98));box-shadow:0 20px 65px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.06)}
+.azi-auth-page .brand-head{display:flex;align-items:center;justify-content:flex-start;gap:13px;padding:0 0 20px!important;text-align:right}
+.azi-auth-page .brand-name{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;margin:0!important;border-radius:16px;background:linear-gradient(145deg,#f3dca5,#b78d42);color:#171923!important;-webkit-text-fill-color:#171923!important;font:700 34px/1 Georgia,serif!important;letter-spacing:0!important;text-shadow:0 5px 22px rgba(216,182,109,.2)!important}
+.azi-auth-page .brand-caption{margin:0!important;color:#f0d89e!important;font-size:17px!important;font-weight:700!important;letter-spacing:.5px!important;text-shadow:none!important}
+.azi-auth-page .magazine-page{margin:0!important;padding:20px 0 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.azi-auth-page .magazine-page:before{display:none!important}
+.azi-auth-page .magazine-page>h1{font-size:24px!important;color:#f5f6fa!important;text-align:right!important;margin:0 0 5px!important}
+.azi-auth-page .magazine-page>.muted{color:#9ba5b7!important;text-align:right!important;margin:4px 0 16px!important}
+.azi-auth-page .auth-mode-tabs{display:flex!important;gap:8px!important;margin:18px 0 16px!important}
+.azi-auth-page .auth-mode-tabs button{flex:1!important;min-height:43px!important;border:1px solid #30394b!important;border-radius:11px!important;background:transparent!important;color:#9ba5b7!important}
+.azi-auth-page .auth-mode-tabs button[aria-pressed=true]{background:#d8b66d18!important;border-color:#d8b66d!important;color:#f0d89e!important}
+.azi-auth-page .auth-method-tabs{display:none!important}
+.azi-auth-page #authForm{margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+.azi-auth-page #authForm label{display:block!important;margin:12px 0 5px!important;color:#b9c4d3!important;font-size:12px!important}
+.azi-auth-page #authForm input{width:100%!important;min-height:48px!important;margin:0 0 10px!important;padding:12px 13px!important;border:1px solid #30394b!important;border-radius:11px!important;background:#10131d!important;color:#f5f6fa!important;font:14px Tahoma,Arial,sans-serif!important}
+.azi-auth-page #authForm input::placeholder{color:#7f8a9d!important}
+.azi-auth-page #authForm input:focus{border-color:#d8b66d!important;outline:0!important;box-shadow:0 0 0 3px rgba(216,182,109,.12)!important}
+.azi-auth-page #phoneFields .muted{font-size:10px!important;color:#8994a6!important;text-align:right!important;margin:2px 0 10px!important}
+.azi-auth-page #submitBtn{width:100%!important;min-height:48px!important;margin:10px 0 0!important;border:1px solid #e4cb91!important;border-radius:12px!important;background:linear-gradient(110deg,#e9cf91,#c49b52)!important;color:#171923!important;font-weight:700!important}
+.azi-auth-page .auth-secondary-actions{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;margin:10px 0!important}
+.azi-auth-page .auth-secondary-actions button,.azi-auth-page #logoutBtn{width:100%!important;min-height:42px!important;border:1px solid #30394b!important;background:#202637!important;color:#f5f6fa!important}
+.azi-auth-page #status,.azi-auth-page #configNotice{background:#101722!important;border:1px solid rgba(214,181,110,.24)!important;color:#c9d2df!important}
+.azi-auth-page .error{color:#ff9eae!important}.azi-auth-page .success{color:#b9dfc7!important}
+.azi-auth-page #switchAccountHint{border-color:rgba(214,181,110,.24)!important;color:#9ba5b7!important}
+.azi-auth-page .azi-color-dock{display:none!important}
+@media(max-width:480px){.azi-auth-page{padding:14px 11px!important}.azi-auth-page .page{padding:20px 17px 17px!important;border-radius:20px}.azi-auth-page .brand-head{padding-bottom:16px!important}.azi-auth-page .magazine-page{padding-top:15px!important}}
+</style>
+</head>
+<body class="azi-auth-page"><div class="page">
+<header class="brand-head" aria-label="AZi Wish">
+  <div class="brand-name" aria-label="لوگوی AZi Wish">A</div>
+  <p class="brand-caption">AZi Wish</p>
+</header>
+<main class="magazine-page">
+<h1>صفحه شخصی شما</h1>
+<p class="muted">به فضای شخصی AZi Wish وارد شوید یا حساب تازه بسازید.</p>
+<div id="configNotice" class="notice hidden">اتصال سرویس هنوز تنظیم نشده است. فایل supabase-config.js را با Project URL و کلید عمومی anon/publishable پروژهٔ Supabase تکمیل کنید. هرگز کلید service_role را در مرورگر قرار ندهید.</div>
+<div class="tabs auth-mode-tabs" role="group" aria-label="نوع عملیات حساب"><button id="loginTab" type="button" aria-pressed="true">ورود به حساب</button><button id="signupTab" type="button" class="secondary" aria-pressed="false">ساخت حساب جدید</button></div>
+<div class="tabs auth-method-tabs" role="group" aria-label="روش ورود یا ثبت‌نام"><button id="emailMethodTab" type="button" aria-pressed="true">ایمیل</button><button id="phoneMethodTab" type="button" class="secondary" aria-pressed="false">شماره موبایل</button></div>
+<form id="authForm">
+<div id="emailFields">
+<div id="emailAddressField"><label for="email">ایمیل یا شماره تلفن</label><input id="email" type="email" autocomplete="email" maxlength="254" placeholder="ایمیل یا شماره با کد کشور +937..." required></div>
+<label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="حداقل ۸ نویسه" minlength="8" required>
+</div>
+<div id="phoneFields" class="hidden">
+<label for="phone">شماره موبایل با کد کشور</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+937XXXXXXXX" maxlength="16">
+<p class="muted">شماره را با علامت + و کد کشور وارد کنید؛ نمونه: +937XXXXXXXX</p>
+<div id="otpFields" class="hidden"><label for="phoneOtp">کد تأیید پیامکی</label><input id="phoneOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
+</div>
+<button id="submitBtn" type="submit">ورود</button>
+</form>
+<div class="auth-secondary-actions" aria-label="عملیات کمکی حساب">
+<button id="resetBtn" type="button" class="secondary">بازیابی رمز عبور</button>
+<button id="resendConfirmBtn" type="button" class="secondary hidden" disabled>ارسال دوباره ایمیل تأیید</button>
+</div>
+<p id="resendCountdown" class="muted hidden" aria-live="polite"></p>
+<div id="status" class="notice hidden" role="status" aria-live="polite"></div>
+<p id="switchAccountHint" class="muted">برای تغییر حساب، مشخصات حساب دیگر را وارد کنید.</p>
+<button id="logoutBtn" type="button" class="secondary hidden">خروج از حساب</button>
+</main>
+
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+let mode='login',client=null,resendTicker=null,authMethod='email',phoneOtpSent=false;
+const cooldownMs=60000;
+const redirectUrl='https://azizullahezati27-bot.github.io/Azi-wish/auth.html';
+function message(text,kind){$('status').textContent=text;$('status').className='notice '+(kind||'');$('status').classList.remove('hidden')}
+function safeNext(){
+ const value=new URLSearchParams(location.search).get('next');
+ if(!value)return './index.html';
+ try{const target=new URL(value,location.origin);if(target.origin===location.origin&&target.pathname.startsWith('/Azi-wish/'))return target.href}catch(e){}
+ return './index.html';
+}
+function enterApp(){message('ورود موفق بود؛ در حال بازکردن صفحه…','success');setTimeout(()=>location.replace(safeNext()),500)}
+function cooldownKey(email){return 'azi-email-confirm-next:'+email.toLowerCase()}
+function getCooldown(email){try{return Number(localStorage.getItem(cooldownKey(email))||0)}catch(e){return 0}}
+function setCooldown(email){try{localStorage.setItem(cooldownKey(email),String(Date.now()+cooldownMs))}catch(e){};renderCooldown()}
+function renderCooldown(){
+ if(resendTicker){clearInterval(resendTicker);resendTicker=null}
+ const email=$('email').value.trim().toLowerCase(),btn=$('resendConfirmBtn'),label=$('resendCountdown');
+ if(authMethod!=='email'||mode!=='signup'||!email){btn.classList.add('hidden');label.classList.add('hidden');return}
+ btn.classList.remove('hidden');label.classList.remove('hidden');
+ const tick=()=>{const left=Math.max(0,getCooldown(email)-Date.now());btn.disabled=left>0;label.textContent=left>0?'برای ارسال دوباره '+Math.ceil(left/1000)+' ثانیه صبر کنید.':'اکنون می‌توانید ایمیل تأیید را دوباره ارسال کنید.';if(left<=0&&resendTicker){clearInterval(resendTicker);resendTicker=null}};
+ tick();if(getCooldown(email)>Date.now())resendTicker=setInterval(tick,1000);
+}
+function setMode(next){
+ mode=next;
+ $('submitBtn').classList.remove('hidden');
+ $('submitBtn').textContent=authMethod==='phone'?(phoneOtpSent?'تأیید کد و ورود':'ارسال کد پیامکی'):next==='signup'?'ثبت‌نام و ارسال پیوند تأیید ایمیل':next==='reset'?'ثبت رمز جدید':'ورود';
+ $('loginTab').className=next==='login'?'':'secondary';
+ $('signupTab').className=next==='signup'?'':'secondary';
+ $('loginTab').setAttribute('aria-pressed',String(next==='login'));
+ $('signupTab').setAttribute('aria-pressed',String(next==='signup'));
+ $('password').autocomplete=next==='login'?'current-password':'new-password';
+ $('resetBtn').classList.toggle('hidden',next!=='login'||authMethod!=='email');
+ $('resendConfirmBtn').classList.toggle('hidden',next!=='signup'||authMethod!=='email');
+ $('resendCountdown').classList.toggle('hidden',next!=='signup'||authMethod!=='email');
+ $('emailFields').classList.toggle('hidden',authMethod!=='email');
+ $('phoneFields').classList.toggle('hidden',authMethod!=='phone');
+ $('email').required=authMethod==='email'&&next!=='reset';
+ $('emailAddressField').classList.toggle('hidden',next==='reset');
+ $('password').required=authMethod==='email';
+ $('phone').required=authMethod==='phone';
+ $('otpFields').classList.toggle('hidden',!phoneOtpSent);
+ $('emailMethodTab').className=authMethod==='email'?'':'secondary';
+ $('phoneMethodTab').className=authMethod==='phone'?'':'secondary';
+ $('emailMethodTab').setAttribute('aria-pressed',String(authMethod==='email'));
+ $('phoneMethodTab').setAttribute('aria-pressed',String(authMethod==='phone'));
+ $('password').value='';
+ renderCooldown();
+}
+function setAuthMethod(next){
+ authMethod=next;phoneOtpSent=false;$('phoneOtp').value='';setMode(mode);
+ message(next==='phone'?'برای ورود پیامکی، شماره را با کد کشور وارد کنید. ارسال پیامک به فعال‌بودن ارائه‌دهنده SMS در Supabase نیاز دارد.':'روش ورود با ایمیل انتخاب شد.','success');
+}
+$('emailMethodTab').addEventListener('click',()=>setAuthMethod('email'));
+$('phoneMethodTab').addEventListener('click',()=>setAuthMethod('phone'));
+$('loginTab').addEventListener('click',()=>{phoneOtpSent=false;$('phoneOtp').value='';setMode('login')});
+$('signupTab').addEventListener('click',()=>{phoneOtpSent=false;$('phoneOtp').value='';setMode('signup')});
+$('email').addEventListener('input',renderCooldown);
+setMode('login');
+if(new URLSearchParams(location.search).get('switch')==='1')$('switchAccountHint').classList.remove('hidden');else $('switchAccountHint').classList.add('hidden');
+const cfg=window.AZI_SUPABASE_CONFIG;
+if(!window.supabase||!cfg||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cfg.anonKey.includes('YOUR_')){
+ $('configNotice').classList.remove('hidden');message('برای فعال‌شدن ثبت‌نام آنلاین، ابتدا تنظیمات Supabase را وارد کنید.','error');
+}else{
+ client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ const switching=new URLSearchParams(location.search).get('switch')==='1';
+ client.auth.getSession().then(({data,error})=>{
+  if(error){message(error.message,'error');return}
+  if(data.session&&!switching){$('logoutBtn').classList.remove('hidden');enterApp()}
+  else if(data.session&&switching){message('حساب فعلی فعال می‌ماند تا زمانی که با ایمیل و رمز حساب دیگر وارد شوید. با ورود موفق، حساب فعال در همین برنامه عوض می‌شود.','success')}
+  else $('status').classList.add('hidden');
+ });
+ client.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY'){setMode('reset');message('رمز عبور جدید خود را وارد کنید.','success')}});
+}
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!client){message('اتصال Supabase هنوز تنظیم نشده است.','error');return}
+ $('submitBtn').disabled=true;
+ try{
+  let result;
+  if(authMethod==='phone'){
+   const phone=$('phone').value.trim().replace(/[\s()-]/g,'');
+   if(!/^\+[1-9][0-9]{7,14}$/.test(phone))throw new Error('شماره موبایل را با + و کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
+   if(phoneOtpSent){
+    const token=$('phoneOtp').value.trim();
+    if(!/^\d{6}$/.test(token))throw new Error('کد پیامکی باید دقیقاً ۶ رقم باشد.');
+    result=await client.auth.verifyOtp({phone,token,type:'sms'});
+    if(result.error)throw result.error;
+    if(result.data.session){$('logoutBtn').classList.remove('hidden');enterApp()}
+    else throw new Error('کد تأیید شد، اما نشست ورود ایجاد نشد. دوباره تلاش کنید.');
+   }else{
+    result=await client.auth.signInWithOtp({phone,options:{shouldCreateUser:mode==='signup',data:{azi_welcome_pending:true}}});
+    if(result.error)throw result.error;
+    phoneOtpSent=true;$('otpFields').classList.remove('hidden');$('submitBtn').textContent=mode==='signup'?'تأیید کد و ایجاد حساب':'تأیید کد و ورود';
+    message('درخواست کد پیامکی به Supabase ارسال شد. کد دریافتی را وارد کنید. اگر پیامک نرسید، ارائه‌دهنده SMS و الگوی پیامک را در تنظیمات Supabase بررسی کنید.','success');
+   }
+   return;
+  }
+  const email=$('email').value.trim().toLowerCase(),password=$('password').value;
+  if(!email)throw new Error('ایمیل را وارد کنید.');
+  if(password.length<8)throw new Error('رمز عبور باید دست‌کم ۸ نویسه داشته باشد.');
+  if(mode==='signup'){
+   result=await client.auth.signUp({email,password,options:{emailRedirectTo:redirectUrl,data:{azi_welcome_pending:true}}});
+   if(result.error)throw result.error;
+   if(result.data&&result.data.session){$('logoutBtn').classList.remove('hidden');enterApp()}
+   else if(result.data?.user?.identities?.length===0){message('این ایمیل از قبل ثبت شده است. به بخش ورود بروید یا از «فراموشی رمز عبور» استفاده کنید.','error');}
+   else {setCooldown(email);setMode('signup');message('درخواست ثبت‌نام ثبت شد. برای فعال‌شدن حساب، پیوند تأیید را از ایمیل خود باز کنید. پوشه Spam را نیز بررسی کنید. اگر ایمیل نرسید، تنظیمات SMTP و تأیید ایمیل در Supabase باید بررسی شود.','success');}
+   return;
+  }
+  if(mode==='reset'){
+   result=await client.auth.updateUser({password});
+   if(result.error)throw result.error;
+   message('رمز عبور با موفقیت تغییر کرد.','success');setMode('login');return;
+  }
+  result=await client.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  if(result.data.session){$('logoutBtn').classList.remove('hidden');enterApp()}
+ }catch(err){
+  const raw=String(err?.message||'');
+  const friendly={
+   'Invalid login credentials':'ایمیل یا رمز عبور درست نیست.',
+   'Email not confirmed':'ایمیل شما هنوز تأیید نشده است. پیوند تأیید را از صندوق ایمیل باز کنید.',
+   'Token has expired or is invalid':'کد تأیید منقضی یا نادرست است؛ کد تازه درخواست کنید.',
+   'For security purposes, you can only request this after':'برای امنیت حساب، کمی صبر کنید و دوباره تلاش کنید.'
+  };
+  const lower=raw.toLowerCase();
+  if(lower.includes('phone logins are disabled'))message('ورود با موبایل هنوز در تنظیمات Supabase فعال نشده است. ابتدا Phone provider را فعال کنید.','error');
+  else if(lower.includes('invalid username')||lower.includes('authentication error')||lower.includes('sms_send_failed'))message('ارسال پیامک ناموفق است؛ اطلاعات حساب Twilio در Supabase اشتباه یا ناقص است.','error');
+  else if(lower.includes('smtp')||lower.includes('unexpected_failure'))message('ارسال ایمیل از سرور انجام نشد؛ تنظیمات SMTP در Supabase باید اصلاح شود.','error');
+  else if(lower.includes('email rate limit')||lower.includes('over_email_send_rate_limit'))message('تعداد درخواست ایمیل زیاد شده است؛ دست‌کم ۶۰ ثانیه صبر کنید و دوباره تلاش کنید.','error');
+  else message(friendly[raw]||raw||'عملیات انجام نشد.','error');
+ }
+ finally{$('submitBtn').disabled=false}
+});
+$('resendConfirmBtn').addEventListener('click',async()=>{
+ if(!client){message('اتصال Supabase هنوز تنظیم نشده است.','error');return}
+ const email=$('email').value.trim().toLowerCase();
+ if(!email){message('ابتدا ایمیل ثبت‌نام را وارد کنید.','error');return}
+ const left=getCooldown(email)-Date.now();
+ if(left>0){renderCooldown();message('برای ارسال دوباره '+Math.ceil(left/1000)+' ثانیه صبر کنید.','error');return}
+ $('resendConfirmBtn').disabled=true;
+ try{
+  const {error}=await client.auth.resend({type:'signup',email,options:{emailRedirectTo:redirectUrl}});
+  if(error)throw error;
+  setCooldown(email);
+  message('درخواست ارسال مجدد با موفقیت به Supabase فرستاده شد. صندوق ورودی و پوشه Spam را بررسی کنید.','success');
+ }catch(err){
+  message(err.message||'ارسال ایمیل تأیید انجام نشد.','error');
+  renderCooldown();
+ }
+});
+$('resetBtn').addEventListener('click',async()=>{
+ if(!client){message('ابتدا تنظیمات Supabase را تکمیل کنید.','error');return}
+ const email=$('email').value.trim().toLowerCase();if(!email){message('ابتدا ایمیل خود را وارد کنید.','error');return}
+ const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl});
+ message(error?error.message:'اگر این ایمیل ثبت شده باشد، پیوند بازیابی برای آن فرستاده می‌شود.','success');
+});
+$('logoutBtn').addEventListener('click',async()=>{
+ if(!client)return;
+ if(!window.confirm('آیا می‌خواهید از این حساب در این دستگاه خارج شوید؟ حساب و اطلاعات شما حذف نمی‌شود.'))return;
+ const {error}=await client.auth.signOut({scope:'local'});
+ if(error){message(error.message,'error');return}
+ $('logoutBtn').classList.add('hidden');message('از حساب خارج شدید. حساب و اطلاعات شما حذف نشده است.','success');
+});
+})();
+</script><script>
+/* Hide the email/phone selector: infer the input method from the value prefix. */
+(function(){
+ const email=document.getElementById('email'),phone=document.getElementById('phone');
+ const emailTab=document.getElementById('emailMethodTab'),phoneTab=document.getElementById('phoneMethodTab');
+ if(!email||!phone||!emailTab||!phoneTab)return;
+ email.addEventListener('input',()=>{
+  const value=email.value.trim();
+  if(value.startsWith('+')){
+   phoneTab.click();phone.value=value;phone.focus();
+  }
+ });
+ phone.addEventListener('input',()=>{
+  if(phone.value.includes('@')){
+   const value=phone.value;emailTab.click();email.value=value;email.focus();
+  }
+ });
+})();
+</script><script src="./language.js?v=20261208-language-order-3"></script><script src="./interactions.js?v=20261208-auth-no-drawer-1"></script>
+</body></html>

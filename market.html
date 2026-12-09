@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321">
+<meta name="description" content="بازار برند و کسب‌وکار AZi Wish؛ معرفی مستقیم محصولات و ارتباط خریدار و فروشنده بدون کمیسیون.">
+<title>بازار برند و کسب‌وکار | AZi Wish</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./sections.css">
+<link rel="stylesheet" href="./interactions.css?v=20261208-market">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./auth-guard.js"></script>
+<style>
+.market-shell{max-width:1000px}
+.market-note{border:1px solid var(--azi-line);border-radius:13px;padding:12px 14px;background:rgba(255,255,255,.045);line-height:1.9}
+.market-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.market-field{display:grid;gap:5px;min-width:0}
+.market-field.full{grid-column:1/-1}
+.market-field label{font-size:13px;font-weight:700}
+.market-field input,.market-field textarea,.market-field select{width:100%;min-width:0;padding:11px 12px;font:inherit}
+.market-field textarea{min-height:100px;resize:vertical}
+.market-checkbox{display:flex;align-items:center;gap:9px;margin:12px 0}
+.market-checkbox input{width:20px;height:20px;accent-color:var(--azi-theme-accent,#c79a3b)}
+.market-form-actions,.market-listing-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.market-form-actions button,.market-listing-actions button,.market-listing-actions a{min-height:40px;padding:8px 12px;border-radius:10px;font:inherit;text-decoration:none}
+.market-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin:12px 0}
+.market-search-row input{width:100%;min-width:0;padding:11px;border-radius:10px;font:inherit}
+.market-listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.market-listing{min-width:0;padding:15px;border:1px solid var(--azi-line);border-radius:15px;background:var(--azi-panel,rgba(8,25,42,.94));overflow-wrap:anywhere}
+.market-listing h3{margin:0 0 6px;font-size:18px;color:var(--azi-gold,#d6b56e)}
+.market-price{font-weight:800;font-size:18px;margin:6px 0}
+.market-meta{display:grid;gap:4px;margin-top:10px;font-size:13px;color:var(--azi-muted,#b9c9d8)}
+.market-seller{font-size:12px;color:var(--azi-muted,#b9c9d8)}
+.market-status{display:inline-block;padding:2px 8px;border:1px solid var(--azi-line);border-radius:20px;font-size:11px;margin-inline-start:5px}
+.market-empty{padding:20px;text-align:center;color:var(--azi-muted,#b9c9d8);border:1px dashed var(--azi-line);border-radius:14px}
+.market-status-message{min-height:26px;margin:10px 0;font-size:13px}
+.market-status-message[data-kind="error"]{color:#ff8585}
+.market-status-message[data-kind="success"]{color:#78d6a4}
+@media(max-width:620px){.market-form-grid,.market-listings{grid-template-columns:1fr}.market-field.full{grid-column:auto}.market-search-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="shell market-shell">
+<header class="top"><div class="brand">AZi<small>W I S H</small></div><a class="back" href="./index.html">خانه</a></header>
+<nav class="section-nav" aria-label="ناوبری اصلی">
+<a href="./index.html">خانه</a><a href="./contacts.html">مخاطبین</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./market.html" class="active" aria-current="page">بازار برند</a><a href="./culture.html">فرهنگ</a><a href="./profile.html">پروفایل</a>
+</nav>
+<section class="hero">
+<div class="kicker">AZI WISH MARKETPLACE</div>
+<h1>بازار برند و کسب‌وکار</h1>
+<p class="muted">محصول و برند خود را معرفی کنید و مستقیم با خریداران در ارتباط شوید.</p>
+<p class="market-note">در بازار AZi Wish از فروشندگان هیچ کمیسیونی گرفته نمی‌شود. تماس، توافق، پرداخت و تحویل مستقیماً میان خریدار و فروشنده انجام می‌شود. شماره‌ای که ثبت می‌کنید در آگهی عمومی نمایش داده خواهد شد.</p>
+</section>
+<section class="panel" id="sellerPanel">
+<h2 id="formHeading">ثبت آگهی جدید</h2>
+<form id="listingForm">
+<div class="market-form-grid">
+<div class="market-field"><label for="listingTitle">نام محصول یا برند</label><input id="listingTitle" maxlength="120" minlength="3" required placeholder="مثلاً: دروازه شیشه‌ای"></div>
+<div class="market-field"><label for="listingPrice">قیمت</label><div style="display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:7px"><input id="listingPrice" type="number" min="0" step="0.01" required placeholder="قیمت"><select id="listingCurrency" aria-label="واحد پول"><option value="AFN">افغانی</option><option value="USD">دالر</option></select></div></div>
+<div class="market-field full"><label for="listingDescription">توضیحات محصول</label><textarea id="listingDescription" maxlength="1500" placeholder="ویژگی‌ها، اندازه، کیفیت و جزئیات محصول…"></textarea></div>
+<div class="market-field"><label for="listingProvince">ولایت</label><input id="listingProvince" maxlength="80" minlength="2" required value="بلخ"></div>
+<div class="market-field"><label for="listingAddress">آدرس یا محل فروش</label><input id="listingAddress" maxlength="180" required placeholder="شهر، ناحیه و نشانی فروشگاه"></div>
+<div class="market-field full"><label for="listingMobile">شماره تماس فروشنده</label><input id="listingMobile" type="tel" inputmode="tel" maxlength="24" minlength="7" required pattern="[+0-9() -]{7,24}" placeholder="+93 یا شماره محلی"></div>
+</div>
+<label class="market-checkbox"><input id="listingDelivery" type="checkbox"><span>امکان ارسال محصول به محل خریدار وجود دارد</span></label>
+<div class="market-form-actions"><button id="saveListing" type="submit">انتشار آگهی</button><button id="cancelEdit" type="button" class="outline" hidden>لغو ویرایش</button></div>
+<p id="marketFormStatus" class="market-status-message" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section class="panel">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">آگهی‌های منتشرشده</h2><button id="refreshListings" type="button" class="outline">تازه‌سازی</button></div>
+<div class="market-search-row"><input id="marketSearch" type="search" placeholder="جستجو در محصول، توضیحات یا ولایت…" aria-label="جستجوی آگهی‌ها"><input id="provinceFilter" type="search" placeholder="فیلتر بر اساس ولایت" aria-label="فیلتر ولایت"></div>
+<p id="marketStatus" class="market-status-message" role="status" aria-live="polite">در حال دریافت آگهی‌ها…</p>
+<div id="marketListings" class="market-listings"></div>
+<p id="marketEmpty" class="market-empty" hidden>هنوز آگهی‌ای برای نمایش وجود ندارد. اولین آگهی را ثبت کنید.</p>
+</section>
+</main>
+<script src="./language.js?v=20261208-language-order-3"></script>
+<script src="./interactions.js?v=20261208-global-controls-3"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const cfg=window.AZI_SUPABASE_CONFIG;
+let db=null,session=null,editingId=null,allListings=[];
+function message(id,text,kind){const el=$(id);if(!el)return;el.textContent=text||'';if(kind)el.dataset.kind=kind;else delete el.dataset.kind}
+function phoneDigits(value){return String(value||'').replace(/\D/g,'')}
+function whatsappDigits(value){let digits=phoneDigits(value);if(digits.startsWith('0'))digits='93'+digits.slice(1);return digits}
+function resetForm(){editingId=null;$('listingForm').reset();$('listingProvince').value='بلخ';$('listingCurrency').value='AFN';$('formHeading').textContent='ثبت آگهی جدید';$('saveListing').textContent='انتشار آگهی';$('cancelEdit').hidden=true;message('marketFormStatus','')}
+function formatPrice(row){const value=Number(row.price);const currency=row.currency_code==='USD'?'USD':'AFN';try{return new Intl.NumberFormat(window.AZI_LOCALE||'fa-AF',{maximumFractionDigits:2}).format(value)+' '+(currency==='USD'?'دالر':'افغانی')}catch{return value+' '+currency}}
+function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node}
+function makeLink(label,href,className){const a=el('a',className,label);a.href=href;return a}
+function renderListings(){
+ const host=$('marketListings');host.replaceChildren();
+ const term=$('marketSearch').value.trim().toLocaleLowerCase('fa');
+ const province=$('provinceFilter').value.trim().toLocaleLowerCase('fa');
+ const filtered=allListings.filter(row=>{
+  const text=[row.title,row.description,row.province,row.address].join(' ').toLocaleLowerCase('fa');
+  return (!term||text.includes(term))&&(!province||String(row.province||'').toLocaleLowerCase('fa').includes(province));
+ });
+ $('marketEmpty').hidden=filtered.length>0;
+ if(!filtered.length){$('marketEmpty').textContent=allListings.length?'با این جستجو آگهی‌ای پیدا نشد.':'هنوز آگهی‌ای برای نمایش وجود ندارد. اولین آگهی را ثبت کنید.';message('marketStatus',allListings.length?'با این جستجو آگهی‌ای پیدا نشد.':'');return}
+ message('marketStatus',filtered.length+' آگهی');
+ const profileNames=window.AZI_MARKET_PROFILE_NAMES||{};
+ filtered.forEach(row=>{
+  const card=el('article','market-listing');
+  const title=el('h3','',row.title);card.append(title);
+  const price=el('p','market-price',formatPrice(row));card.append(price);
+  if(row.description)card.append(el('p','',row.description));
+  const status=el('span','market-status',row.status==='paused'?'متوقف':'فعال');title.append(document.createTextNode(' '),status);
+  const meta=el('div','market-meta');
+  meta.append(el('span','', 'ولایت: '+row.province));
+  if(row.address)meta.append(el('span','','آدرس: '+row.address));
+  meta.append(el('span','',row.delivery_available?'ارسال به محل: دارد':'ارسال به محل: ندارد'));
+  meta.append(el('span','market-seller','فروشنده: '+(profileNames[row.seller_id]||'عضو AZi Wish')));
+  card.append(meta);
+  const actions=el('div','market-listing-actions');
+  const tel=makeLink('تماس با فروشنده','tel:'+row.mobile_number,'action');
+  actions.append(tel);
+  const wa=whatsappDigits(row.mobile_number);
+  if(wa.length>=8){const link=makeLink('واتساپ','https://wa.me/'+wa,'outline');link.target='_blank';link.rel='noopener noreferrer';actions.append(link)}
+  if(session&&row.seller_id===session.user.id){
+   const edit=el('button','outline','ویرایش');edit.type='button';edit.addEventListener('click',()=>startEdit(row));actions.append(edit);
+   const toggle=el('button','outline',row.status==='published'?'توقف آگهی':'فعال‌سازی');toggle.type='button';toggle.addEventListener('click',()=>toggleListing(row));actions.append(toggle);
+   const remove=el('button','outline','حذف');remove.type='button';remove.addEventListener('click',()=>deleteListing(row));actions.append(remove);
+  }
+  card.append(actions);host.append(card);
+ });
+}
+async function loadListings(){
+ message('marketStatus','در حال دریافت آگهی‌ها…');
+ const {data,error}=await db.from('brand_listings').select('id,seller_id,title,description,price,currency_code,province,address,mobile_number,delivery_available,status,created_at,updated_at').order('created_at',{ascending:false}).limit(100);
+ if(error){message('marketStatus','دریافت آگهی‌ها ناموفق بود: '+error.message,'error');return}
+ allListings=data||[];
+ const ids=[...new Set(allListings.map(x=>x.seller_id))];
+ window.AZI_MARKET_PROFILE_NAMES={};
+ if(ids.length){const result=await db.from('profiles').select('id,username,display_name').in('id',ids);(result.data||[]).forEach(p=>window.AZI_MARKET_PROFILE_NAMES[p.id]=p.display_name||p.username||'عضو AZi Wish')}
+ renderListings();
+}
+function startEdit(row){
+ editingId=row.id;$('listingTitle').value=row.title;$('listingDescription').value=row.description||'';$('listingPrice').value=row.price;$('listingCurrency').value=row.currency_code;$('listingProvince').value=row.province;$('listingAddress').value=row.address||'';$('listingMobile').value=row.mobile_number;$('listingDelivery').checked=!!row.delivery_available;
+ $('formHeading').textContent='ویرایش آگهی';$('saveListing').textContent='ذخیره تغییرات';$('cancelEdit').hidden=false;$('sellerPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function toggleListing(row){
+ const status=row.status==='published'?'paused':'published';
+ const {error}=await db.from('brand_listings').update({status,updated_at:new Date().toISOString()}).eq('id',row.id).eq('seller_id',session.user.id);
+ if(error){message('marketStatus','تغییر وضعیت آگهی ناموفق بود: '+error.message,'error');return}
+ message('marketStatus',status==='paused'?'آگهی متوقف شد.':'آگهی دوباره منتشر شد.','success');await loadListings();
+}
+async function deleteListing(row){
+ if(!confirm('این آگهی به‌طور کامل حذف شود؟'))return;
+ const {error}=await db.from('brand_listings').delete().eq('id',row.id).eq('seller_id',session.user.id);
+ if(error){message('marketStatus','حذف آگهی ناموفق بود: '+error.message,'error');return}
+ message('marketStatus','آگهی حذف شد.','success');if(editingId===row.id)resetForm();await loadListings();
+}
+$('listingForm').addEventListener('submit',async event=>{
+ event.preventDefault();if(!db||!session)return;
+ const phone=$('listingMobile').value.trim();
+ if(!/^[+0-9() -]{7,24}$/.test(phone)){message('marketFormStatus','شماره تماس را با قالب معتبر وارد کنید.','error');return}
+ const payload={seller_id:session.user.id,title:$('listingTitle').value.trim(),description:$('listingDescription').value.trim(),price:Number($('listingPrice').value),currency_code:$('listingCurrency').value,province:$('listingProvince').value.trim(),address:$('listingAddress').value.trim(),mobile_number:phone,delivery_available:$('listingDelivery').checked,status:editingId?(allListings.find(x=>x.id===editingId)?.status||'published'):'published',updated_at:new Date().toISOString()};
+ if(payload.title.length<3||!payload.province||!Number.isFinite(payload.price)||payload.price<0){message('marketFormStatus','عنوان، ولایت و قیمت معتبر را وارد کنید.','error');return}
+ $('saveListing').disabled=true;message('marketFormStatus',editingId?'در حال ذخیره تغییرات…':'در حال انتشار آگهی…');
+ let result;
+ if(editingId)result=await db.from('brand_listings').update(payload).eq('id',editingId).eq('seller_id',session.user.id);
+ else result=await db.from('brand_listings').insert(payload);
+ $('saveListing').disabled=false;
+ if(result.error){message('marketFormStatus','ثبت آگهی ناموفق بود: '+result.error.message,'error');return}
+ resetForm();message('marketFormStatus','آگهی با موفقیت ثبت شد.','success');await loadListings();
+});
+$('cancelEdit').addEventListener('click',resetForm);
+$('refreshListings').addEventListener('click',loadListings);
+$('marketSearch').addEventListener('input',renderListings);
+$('provinceFilter').addEventListener('input',renderListings);
+async function init(){
+ if(!window.supabase||!cfg?.url||!cfg?.anonKey){message('marketStatus','اتصال پایگاه داده تنظیم نشده است.','error');$('listingForm').hidden=true;return}
+ db=window.AZI_SUPABASE_CLIENT||window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});window.AZI_SUPABASE_CLIENT=db;
+ const result=await db.auth.getSession();session=result.data?.session||null;
+ if(!session){message('marketStatus','برای استفاده از بازار ابتدا وارد حساب شوید.','error');$('listingForm').hidden=true;return}
+ await loadListings();
+}
+init().catch(error=>message('marketStatus','خطای غیرمنتظره: '+(error.message||'اتصال را بررسی کنید.'),'error'));
+})();
+</script>
+</body>
+</html>

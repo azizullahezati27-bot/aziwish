@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321"><title>اعلان‌ها | AZi Wish</title>
+<link rel="stylesheet" href="./sections.css"><link rel="stylesheet" href="./interactions.css?v=20261208-activity">
+<style>
+.notice-page{max-width:820px;margin:auto;padding:16px}.notice-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.notice-count{min-width:30px;height:30px;padding:0 8px;border-radius:20px;display:inline-grid;place-items:center;background:#d6b56e;color:#071321;font-weight:bold}.notice-tools{display:flex;gap:8px;flex-wrap:wrap}.notice-item{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:11px;align-items:center;padding:13px 0;border-bottom:1px solid var(--azi-line);cursor:pointer}.notice-item.unread{background:rgba(214,181,110,.07);padding-inline:9px;border-radius:12px}.notice-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#17344d;border:1px solid var(--azi-line)}.notice-avatar img{width:100%;height:100%;object-fit:cover}.notice-copy{min-width:0}.notice-copy strong{font-size:13px}.notice-copy p{font-size:12px;color:#b9c9d8;margin:2px 0;line-height:1.7}.notice-copy time{font-size:10px;color:#91a4b7}.notice-dot{width:8px;height:8px;border-radius:50%;background:#d6b56e}.notice-empty{padding:24px;text-align:center;color:#b9c9d8}.notice-error{color:#ffb8b8;font-size:12px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./auth-guard.js"></script><script src="./avatar-client.js"></script>
+</head>
+<body><main class="notice-page">
+<header class="top"><div class="brand">AZi<small>W I S H</small></div><a class="back" href="./index.html">خانه</a></header>
+<section class="hero"><div class="notice-head"><div><div class="kicker">ACTIVITY CENTER</div><h1>اعلان‌ها</h1><p class="muted">لایک‌ها، اشتراک‌گذاری‌ها، دیدگاه‌ها و درخواست‌های دوستی شما.</p></div><span class="notice-count" id="unreadCount">۰</span></div>
+<div class="notice-tools"><button id="markAll" type="button" disabled>خواندن همه</button><button id="refresh" type="button">تازه‌سازی</button></div><p id="status" class="notice-error" aria-live="polite"></p><div id="noticeList" aria-live="polite"><div class="notice-empty">در حال دریافت اعلان‌ها…</div></div></section>
+</main>
+<script>
+'use strict';
+(()=>{const $=id=>document.getElementById(id),cfg=window.AZI_SUPABASE_CONFIG;let db,uid,channel;
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const messages={like:'پست شما را پسندید.',comment:'در پست شما دیدگاه نوشت.',share:'پست شما را به اشتراک گذاشت.',friend_request:'برای شما درخواست دوستی فرستاد.',friend_accepted:'درخواست دوستی شما را پذیرفت.'};
+function time(v){const d=new Date(v);return new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short'}).format(d)}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+async function load(){ $('status').textContent='';const {data,error}=await db.from('azi_notifications').select('id,actor_id,kind,post_id,comment_id,request_id,created_at,read_at,actor:profiles!azi_notifications_actor_id_fkey(display_name,username,avatar_url)').eq('recipient_id',uid).order('created_at',{ascending:false}).limit(100);
+if(error){$('status').textContent='اعلان‌ها در دسترس نیستند. ابتدا فایل مهاجرت اعلان‌ها را در SQL Editor پروژه Supabase اجرا کنید. ('+error.message+')';$('noticeList').replaceChildren(el('div','notice-empty','هنوز امکان دریافت اعلان‌ها فراهم نشده است.'));$('unreadCount').textContent='۰';return}
+const rows=data||[],unread=rows.filter(x=>!x.read_at).length,avatarUrls=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,rows.map(x=>x.actor_id)):{};$('unreadCount').textContent=fa(unread);$('markAll').disabled=!unread;$('noticeList').replaceChildren();
+if(!rows.length){$('noticeList').append(el('div','notice-empty','هنوز اعلانی ندارید.'));return}
+for(const item of rows){const actor=item.actor||{},card=el('article','notice-item'+(!item.read_at?' unread':''));const avatar=el('span','notice-avatar');if(avatarUrls[item.actor_id]||actor.avatar_url){const img=el('img');img.src=avatarUrls[item.actor_id]||actor.avatar_url;img.alt='تصویر کاربر';avatar.append(img)}else avatar.textContent='👤';
+const copy=el('div','notice-copy'),name=actor.display_name||actor.username||'کاربر AZi Wish';copy.append(el('strong','',name),el('p','',messages[item.kind]||'فعالیت جدیدی ثبت شد.'),el('time','',time(item.created_at)));card.append(avatar,copy,!item.read_at?el('span','notice-dot',''):el('span','',''));
+card.addEventListener('click',async()=>{if(!item.read_at)await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('id',item.id).eq('recipient_id',uid);if(item.post_id)location.href='./community.html#post-'+encodeURIComponent(item.post_id);else if(item.kind==='friend_request')location.href='./friends.html#incomingList';else if(item.kind==='friend_accepted')location.href='./friends.html#friendList';else load()});$('noticeList').append(card)}
+}
+async function init(){if(!window.supabase||!cfg?.url||!cfg?.anonKey){$('status').textContent='اتصال برنامه تنظیم نشده است.';return}db=window.AZI_SUPABASE_CLIENT||window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.AZI_SUPABASE_CLIENT=db;const {data,error}=await db.auth.getUser();if(error||!data.user){$('status').textContent='برای دیدن اعلان‌ها وارد حساب شوید.';return}uid=data.user.id;await load();channel=db.channel('azi-notifications-'+uid).on('postgres_changes',{event:'INSERT',schema:'public',table:'azi_notifications',filter:'recipient_id=eq.'+uid},load).subscribe()}
+$('refresh').addEventListener('click',()=>{if(db)load()});$('markAll').addEventListener('click',async()=>{const {error}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('recipient_id',uid).is('read_at',null);if(error)$('status').textContent='به‌روزرسانی انجام نشد.';else load()});window.addEventListener('beforeunload',()=>{if(channel)db.removeChannel(channel)});init();
+})();
+</script><script src="./interactions.js?v=20261208-activity"></script>
+</body></html>

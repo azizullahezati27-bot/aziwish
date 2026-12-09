@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fa" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071321"><title>مخاطبین | AZi Wish</title><link rel="stylesheet" href="./sections.css"><style id="azi-auth-gate">html{visibility:hidden}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./auth-guard.js"></script>
+<link rel="stylesheet" href="./interactions.css?v=20261207-10">
+<script src="./avatar-client.js?v=20261206-1"></script>
+</head><body>
+<main class="shell"><header class="top"><div class="brand">AZi<small>W I S H</small></div><a class="back" href="./index.html">خانه</a></header>
+<nav class="section-nav" aria-label="ناوبری اصلی"><a href="./contacts.html">مخاطبین</a><a href="./friends.html">دوستان و آشنایی</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./students.html">دانشجویان</a><a href="./profile.html#myPhotos">عکس‌های من</a><a href="./live.html">پخش زنده</a></nav>
+<section class="hero"><div class="kicker">YOUR PEOPLE</div><h1>مخاطبین AZi Wish</h1><p class="muted">برای جستجوی نام، ایمیل و فرستادن درخواست دوستی به بخش دوستان و آشنایی بروید.</p><a class="action" href="./friends.html">بازکردن دوستان و آشنایی</a></section>
+<section class="panel"><h2>جستجوی مخاطب</h2><p class="note" id="contactStatus" aria-live="polite">برای دیدن و جستجوی مخاطبین وارد حساب شوید.</p><div class="search-row"><input id="contactQuery" maxlength="30" autocomplete="off" placeholder="نام کاربری مخاطب را بنویسید"><button id="searchContacts" type="button">جستجو</button></div><div id="contactResults" class="contact-list"></div></section>
+<section class="panel"><h2>گفتگوهای شما</h2><p class="muted">برای دیدن گفتگوهای قبلی پیام‌رسان را باز کنید.</p><a class="action" href="./messages.html">رفتن به پیام‌رسان</a></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),cfg=window.AZI_SUPABASE_CONFIG;let db=null,session=null;
+const say=t=>$('contactStatus').textContent=t;
+async function init(){if(!window.supabase||!cfg?.url||!cfg?.anonKey){say('تنظیمات اتصال پیدا نشد.');return}db=window.AZI_SUPABASE_CLIENT||window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.AZI_SUPABASE_CLIENT=db;const {data,error}=await db.auth.getSession();if(error){say('بررسی حساب ناموفق بود: '+error.message);return}session=data.session;if(!session){say('برای استفاده از مخاطبین، ابتدا از بخش حساب کاربری وارد شوید.');return}say('حساب فعال است. نام کاربری را جستجو کنید.')}
+async function search(){if(!session){say('ابتدا وارد حساب شوید.');return}const term=$('contactQuery').value.trim().toLowerCase();if(!/^[a-z0-9_]{3,30}$/.test(term)){say('نام کاربری باید ۳ تا ۳۰ حرف انگلیسی، عدد یا زیرخط باشد.');return}$('searchContacts').disabled=true;$('contactResults').replaceChildren();const {data,error}=await db.from('profiles').select('id,username,display_name,avatar_url').ilike('username',term+'%').neq('id',session.user.id).order('username').limit(25);$('searchContacts').disabled=false;if(error){say('جستجوی مخاطب ناموفق بود: '+error.message);return}if(!data?.length){say('مخاطبی با این نام کاربری پیدا نشد.');return}say(data.length+' مخاطب پیدا شد.');const avatarUrls=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,data.map(p=>p.id)):{};for(const person of data){const row=document.createElement('article');row.className='contact-row';const info=document.createElement('div');const name=document.createElement('strong');name.textContent=(person.display_name||person.username);if(avatarUrls[person.id]){const img=document.createElement('img');img.src=avatarUrls[person.id];img.alt='عکس پروفایل';img.style.cssText='width:42px;height:42px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-inline-end:9px';info.append(img)}else{name.textContent=(person.avatar_url||'👤')+' '+name.textContent}const username=document.createElement('small');username.textContent='@'+person.username;info.append(name,username);const open=document.createElement('button');open.type='button';open.textContent='پیام دادن';open.onclick=()=>openChat(person,open);row.append(info,open);$('contactResults').append(row)}}
+async function openChat(person,button){button.disabled=true;const {data,error}=await db.rpc('open_direct_conversation',{target_user:person.id});button.disabled=false;if(error){say('ساخت گفتگو ممکن نشد: '+error.message);return}location.href='./messages.html?conversation='+encodeURIComponent(data)}
+$('searchContacts').addEventListener('click',search);$('contactQuery').addEventListener('keydown',e=>{if(e.key==='Enter')search()});init();
+</script><script src="./language.js?v=20261208-language-order-3"></script><script src="./interactions.js?v=20261208-global-controls-3"></script>
+</body></html>

@@ -1,0 +1,70 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#edf2f8;font:15px/1.9 Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% 15%,#214f70 0,transparent 44%),linear-gradient(180deg,#071321,#10263b 55%,#091827)}
+a{color:inherit;text-decoration:none}
+.shell{max-width:1040px;margin:auto;padding:20px 18px 54px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px 18px}
+.brand{font:38px Georgia,serif;color:#e6eff8;letter-spacing:2px}.brand small{display:block;text-align:center;font:10px Tahoma;letter-spacing:5px;color:#b9d4ec}
+.back{border:1px solid rgba(211,225,240,.42);border-radius:12px;padding:8px 14px;color:#f1f5fa;background:#10283e}
+.section-nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px;margin:0 0 18px;border:1px solid rgba(204,224,244,.34);border-radius:16px;background:rgba(7,22,37,.76);box-shadow:0 10px 28px #0003}
+.section-nav a{padding:7px 12px;border:1px solid rgba(204,224,244,.28);border-radius:11px;color:#e8f0f8;font-size:13px}
+.section-nav a.active,.section-nav a:hover{border-color:#b9d4ec;background:rgba(185,212,236,.13);color:#edf5fc}
+.hero,.panel,.tile{border:1px solid rgba(204,224,244,.32);border-radius:19px;background:linear-gradient(135deg,rgba(23,50,73,.96),rgba(10,29,47,.94));box-shadow:0 16px 36px #0003;padding:22px;margin-bottom:16px}
+.kicker{font:10px Georgia,serif;letter-spacing:3px;color:#b9d4ec}
+.hero h1{font-size:clamp(25px,4vw,34px);font-weight:500;margin:6px 0}
+h2{font-size:21px;font-weight:500;color:#edf4fb;margin:0 0 12px}
+.muted{color:#c1cedb}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{margin:0;padding:17px;min-height:100px}.tile strong{display:block;color:#e6eff8}.tile small{color:#bdcbd8}
+.action{display:inline-block;padding:10px 16px;border-radius:12px;background:linear-gradient(145deg,#e6f0f9,#a9c6df);color:#102033;font-weight:bold;margin:6px 4px 0 0}
+.outline{background:#10283e;color:#edf4fb;border:1px solid rgba(204,224,244,.42)}
+.note{border:1px solid rgba(204,224,244,.32);border-radius:12px;padding:12px;color:#d0dbe5;background:rgba(8,25,42,.76)}
+.list{display:grid;gap:10px}.list a{display:block;padding:13px;border-bottom:1px solid rgba(204,224,244,.34)}
+.language-picker{display:inline-flex;align-items:center;gap:6px;margin:5px 8px;color:#e8eef5;font-size:12px;white-space:nowrap}
+.language-picker select{background:#10283e;color:#f3f7fb;border:1px solid rgba(204,224,244,.45);border-radius:9px;padding:6px 8px;font:inherit}
+.search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
+.search-row input{width:100%;min-width:0;padding:12px;border-radius:11px;border:1px solid rgba(204,224,244,.42);background:#071a2b;color:#fff;font:inherit}
+.search-row button,.contact-row button{border:1px solid #b9d4ec;border-radius:11px;padding:10px 16px;background:linear-gradient(145deg,#e6f0f9,#a9c6df);color:#102033;font:inherit;font-weight:bold;cursor:pointer}
+.contact-list{display:grid;gap:9px;margin-top:15px}
+.contact-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid rgba(204,224,244,.32);border-radius:13px;background:rgba(255,255,255,.035)}
+.contact-row strong,.contact-row small{display:block}.contact-row small{color:#b7c6d4;font-size:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero,.panel{padding:17px}.brand{font-size:32px}.shell{padding:12px 11px 42px}.section-nav{gap:6px}.section-nav a{font-size:12px;padding:6px 9px}.search-row{grid-template-columns:1fr}.contact-row{align-items:flex-start}}
+
+
+/* AZi Wish shared navy-and-gold finish */
+:root{--azi-gold:#d6b56e;--azi-panel:rgba(8,25,42,.94)}
+.brand,.brand small,.kicker,.hero h1,h2,.panel>h3,.panel>h4{
+  color:var(--azi-gold)!important;
+}
+body :is(input,textarea,select){
+  background:rgba(5,20,34,.94)!important;
+  color:var(--azi-user-text,#edf2f8)!important;
+  border:1px solid rgba(204,224,244,.42)!important;
+  border-radius:11px;
+}
+body :is(input,textarea,select)::placeholder{color:#b9c9d8!important;opacity:1}
+body select option{background:#10263b;color:#edf2f8}
+body :is(button,.action,.back,.outline){
+  background:linear-gradient(135deg,rgba(23,50,73,.98),rgba(8,25,42,.98));
+  color:var(--azi-user-text,#edf2f8);
+  border:1px solid rgba(214,181,110,.52);
+}
+body :is(button,.action,.back,.outline):hover{
+  border-color:var(--azi-gold);
+}
+
+/* Final shared contrast and spacing layer for all AZi Wish pages. */
+:root{color-scheme:dark;--azi-gold:#d6b56e;--azi-ink:#edf2f8;--azi-muted:#b9c9d8;--azi-line:rgba(204,224,244,.34)}
+body{color:#edf2f8;background:radial-gradient(ellipse at 50% 10%,rgba(35,75,103,.55),transparent 46%),linear-gradient(160deg,#071321,#10263b 58%,#081827)!important}
+body :is(.hero,.panel,.tile,.profile-overview,.profile-gallery,.profile-settings,.community-videos-panel,.moments-panel){background:linear-gradient(135deg,rgba(23,50,73,.97),rgba(8,25,42,.97));border:1px solid var(--azi-line);box-shadow:0 14px 32px rgba(0,0,0,.2);color:#edf2f8}
+body :is(input,textarea,select){background:rgba(5,20,34,.96)!important;color:#edf2f8!important;border:1px solid var(--azi-line)!important}
+body :is(input,textarea,select)::placeholder{color:#b9c9d8!important}
+body :is(.muted,.note,.user-videos-help,.user-videos-muted,.poetry-count){color:#b9c9d8}
+body :is(h1,h2,h3,.kicker,.brand){color:#f0d69b}
+body :is(button,.action,.back,.outline){border-radius:11px}
+body :is(.tile,.panel,.hero){overflow-wrap:anywhere}
+@media(max-width:560px){body{font-size:14px}.shell{padding-inline:10px}.panel,.hero{padding:15px}}
+
+/* App-like responsive orientation and icon-only media controls */
+html{min-height:100%;overscroll-behavior-y:contain}body{overflow-x:hidden}@media(orientation:landscape){.shell{max-width:1400px}.section-nav{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}.section-nav a{flex:0 0 auto}}@media(orientation:portrait){.shell{max-width:100%}}.dm-attachment-bar button{flex:0 0 44px!important;min-width:44px!important;width:44px;height:44px;padding:8px!important;font-size:0!important}.dm-attachment-bar button svg{width:21px;height:21px}
+
+.dm-attachment-bar button svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

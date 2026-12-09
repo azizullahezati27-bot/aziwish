@@ -1,0 +1,81 @@
+<!doctype html><html lang="fa" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پروفایل | AZi Wish</title><link rel="stylesheet" href="./sections.css"><style id="azi-auth-gate">html{visibility:hidden}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./auth-guard.js"></script><link rel="stylesheet" href="./interactions.css?v=20261207-10"><style>
+.avatar-settings{margin:18px 0;padding:18px;border:1px solid rgba(205,224,242,.28);border-radius:16px;background:rgba(8,24,41,.5)}
+.avatar-settings h2{margin-top:0}.avatar-settings .muted{font-size:13px;line-height:1.9}
+.avatar-preview{width:112px;height:112px;border-radius:50%;overflow:hidden;border:2px solid rgba(205,224,242,.5);display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:42px;margin:12px 0}
+.avatar-preview img{width:100%;height:100%;object-fit:cover}
+.azi-avatar-friends{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.azi-avatar-friend{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid rgba(205,224,242,.2);border-radius:9px;font-size:13px}
+.azi-avatar-friend input{width:auto;margin:0;accent-color:#d9b875}
+.avatar-settings select,.avatar-settings input[type=file]{max-width:100%;margin:8px 0}
+.avatar-settings [hidden]{display:none!important}
+
+.user-videos-panel{margin:18px 0;padding:18px;border:1px solid rgba(205,224,242,.28);border-radius:16px;background:rgba(8,24,41,.5)}
+.user-videos-panel h2{margin-top:0}
+.user-videos-panel label{display:block;margin:10px 0 5px;font-size:13px}
+.user-videos-panel input,.user-videos-panel textarea,.user-videos-panel select{display:block;width:100%;max-width:100%;padding:11px;border:1px solid rgba(205,224,242,.35);border-radius:10px;background:#081829;color:#edf2f8;font:inherit}
+.user-videos-panel textarea{min-height:78px;resize:vertical}
+.user-videos-panel button{font:inherit;margin-top:10px;padding:9px 14px;border:1px solid rgba(214,181,110,.55);border-radius:10px;background:#10283e;color:#edf2f8;cursor:pointer}
+.user-videos-help,.user-videos-muted,.user-video-meta{font-size:12px;line-height:1.8;color:#b9c9d8}
+.user-videos-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.user-video-card{min-width:0;padding:12px;border:1px solid rgba(205,224,242,.25);border-radius:13px;background:rgba(4,17,29,.6)}
+.user-video-card h3{margin:0 0 5px;font-size:15px}
+.user-video-description{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.user-video-player{display:block;width:100%;max-height:340px;background:#000;border-radius:10px}
+.user-video-actions{display:flex;gap:8px;flex-wrap:wrap}
+.user-video-actions button{margin-top:8px}
+.user-video-meta{font-size:12px;color:#aebdcc}.user-video-actions button:disabled{opacity:.6;cursor:wait}
+.user-videos-panel [hidden]{display:none!important}
+
+.profile-overview,.profile-gallery,.profile-settings{border:1px solid rgba(214,181,110,.34);border-radius:20px;background:linear-gradient(145deg,rgba(23,50,73,.97),rgba(8,25,42,.96));box-shadow:0 16px 36px rgba(0,0,0,.22);margin:16px 0;overflow:hidden}
+.profile-cover{height:118px;background:radial-gradient(ellipse at 75% 25%,rgba(214,181,110,.28),transparent 40%),linear-gradient(120deg,#173b55,#0a1b2c 68%,#263b4c);border-bottom:1px solid rgba(214,181,110,.25)}
+.profile-identity{display:flex;align-items:end;gap:14px;padding:0 20px;margin-top:-42px;position:relative}
+.profile-main-avatar{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#10263b;border:3px solid #d6b56e;color:#edf2f8;font-size:36px;flex:0 0 94px}
+.profile-main-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-identity-copy{padding-bottom:6px;min-width:0}.profile-identity-copy h2{margin:0;color:#f0d69b}.profile-identity-copy p{margin:2px 0;color:#b9c9d8;font-size:13px}
+.profile-bio{margin:12px 20px;color:#d4e0eb;line-height:1.9}
+.profile-stats{display:flex;gap:0;border-top:1px solid rgba(204,224,244,.2);border-bottom:1px solid rgba(204,224,244,.2);padding:10px 6px}
+.profile-stats div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}.profile-stats strong{font-size:19px;color:#f0d69b}.profile-stats span{font-size:12px;color:#b9c9d8}
+.profile-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px}.profile-tabs a{padding:8px 12px;border:1px solid rgba(214,181,110,.36);border-radius:10px;color:#edf2f8;background:rgba(5,20,34,.5);font-size:13px}
+.profile-gallery{padding:18px}.profile-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.profile-gallery-head h2{margin:0;color:#f0d69b}.profile-gallery-head p{margin:3px 0}.my-photos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:9px;margin-top:12px}
+.my-photo-card{border:1px solid rgba(214,181,110,.28);border-radius:12px;overflow:hidden;background:rgba(4,17,29,.75);padding:5px;min-width:0}
+.my-photo-card button{display:block;width:100%;padding:0;border:0;background:transparent;overflow:hidden;border-radius:8px}
+.my-photo-card img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.my-photo-card small{display:block;padding:6px 3px;color:#c4d1dd;font-size:11px}
+.profile-settings{padding:0 16px 16px}.profile-settings summary{cursor:pointer;list-style:none;padding:16px;color:#f0d69b;font-weight:700}.profile-settings summary::-webkit-details-marker{display:none}.profile-settings summary:before{content:'⚙';margin-inline-end:9px}.profile-settings[open] summary{border-bottom:1px solid rgba(204,224,244,.2);margin-bottom:12px}
+.my-photo-viewer{width:min(94vw,760px);max-height:92vh;padding:14px;border:1px solid rgba(214,181,110,.5);border-radius:16px;background:#071321;color:#edf2f8}.my-photo-viewer::backdrop{background:#000d}.my-photo-viewer img{display:block;max-width:100%;max-height:76vh;object-fit:contain;margin:12px auto;border-radius:10px}.my-photo-viewer button{display:block;margin-inline-start:auto}
+@media(max-width:520px){.profile-identity{padding:0 14px;gap:10px}.profile-main-avatar{width:80px;height:80px;flex-basis:80px}.profile-cover{height:100px}.profile-bio{margin-inline:14px}.profile-gallery{padding:14px}.my-photos-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
+
+</style>
+</head><body><main class="shell"><header class="top"><div class="brand">AZi<small>W I S H</small></div><a class="back" href="./index.html">خانه</a></header><nav class="section-nav" aria-label="ناوبری اصلی"><a href="./contacts.html">مخاطبین</a><a href="./friends.html">دوستان و آشنایی</a><a href="./profile.html">پروفایل</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./students.html">دانشجویان</a><a href="./live.html">پخش زنده</a></nav><section class="hero"><div class="kicker">YOUR ACCOUNT</div><h1>صفحه شخصی و حساب کاربری</h1><p class="muted">عکس پروفایل خود را بارگذاری کنید و تعیین کنید چه کسانی آن را ببینند.</p></section>
+<section class="profile-overview" id="profileOverview">
+ <div class="profile-cover"></div><div class="profile-identity">
+  <div class="profile-main-avatar" id="profileMainAvatar">👤</div>
+  <div class="profile-identity-copy"><h2 id="profileDisplayName">پروفایل من</h2><p id="profileUsername">@کاربر</p></div>
+ </div>
+ <p class="profile-bio" id="profileBio">به AZi Wish خوش آمدید.</p>
+ <div class="profile-stats"><div><strong id="profilePostCount">۰</strong><span>پست</span></div><div><strong id="profilePhotoCount">۰</strong><span>عکس</span></div><div><strong id="profileVideoCount">۰</strong><span>ویدئو</span></div></div>
+ <nav class="profile-tabs" aria-label="بخش‌های پروفایل"><a href="#myPhotos">▧ عکس‌های من</a><a href="#myVideos">▶ ویدئوهای من</a><a href="#profileSettings">⚙ تنظیمات پروفایل</a></nav>
+</section>
+<section class="panel profile-gallery" id="myPhotos">
+ <div class="profile-gallery-head"><div><h2>عکس‌های من</h2><p class="muted">عکس پروفایل، عکس‌های پست‌ها، لحظه‌ها و عکس‌های ارسال‌شده در پیام‌ها در یک گالری.</p></div><button id="refreshMyPhotos" type="button">تازه‌سازی گالری</button></div>
+ <p id="myPhotosStatus" class="muted" aria-live="polite">در حال بارگذاری عکس‌ها…</p><div id="myPhotosGrid" class="my-photos-grid"></div>
+</section>
+<dialog id="myPhotoViewer" class="my-photo-viewer"><button id="closeMyPhotoViewer" type="button">بستن</button><img id="myPhotoViewerImage" alt="نمایش عکس انتخاب‌شده"><p id="myPhotoViewerCaption"></p></dialog>
+<details class="profile-settings" id="profileSettings"><summary>تنظیمات پروفایل، اطلاعات شخصی و رسانه‌ها</summary><section class="panel personal-details"><h2>مشخصات اصلی کاربر</h2><p class="muted">نام، نام پدر و تخلص خود را وارد کنید. نام پدر فقط برای خود شما قابل مشاهده است.</p><div class="personal-details-view" id="personalDetailsView" hidden><p><strong>نام:</strong> <span id="savedFirstName"></span></p><p><strong>نام پدر:</strong> <span id="savedFatherName"></span></p><p><strong>تخلص:</strong> <span id="savedLastName"></span></p></div><label for="profileFirstName">نام</label><input id="profileFirstName" maxlength="40" autocomplete="given-name" placeholder="نام"><label for="profileFatherName">نام پدر</label><input id="profileFatherName" maxlength="40" placeholder="نام پدر"><label for="profileLastName">تخلص</label><input id="profileLastName" maxlength="40" autocomplete="family-name" placeholder="تخلص"><button id="savePersonalDetails" type="button">ذخیره مشخصات اصلی</button><p id="personalDetailsStatus" class="muted" aria-live="polite"></p></section><section class="panel avatar-settings"><h2>عکس پروفایل</h2><div id="avatarPreview" class="avatar-preview">👤</div><p class="muted">عکس JPG، PNG یا WebP با حجم حداکثر ۲ مگابایت. هر زمان بخواهید می‌توانید عکس را تغییر دهید یا حذف کنید.</p><label for="avatarFile">انتخاب یا تغییر عکس</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><label for="avatarVisibility">چه کسانی عکس شما را ببینند؟</label><select id="avatarVisibility"><option value="friends">فقط دوستان من</option><option value="selected">فقط افراد انتخاب‌شده</option><option value="public">همه کاربران واردشده</option><option value="private">فقط خودم</option></select><div id="avatarFriendPicker" hidden><p class="muted">دوستانی را که اجازه دیدن عکس دارند انتخاب کنید.</p><div id="avatarFriendChoices" class="azi-avatar-friends"></div></div><button id="saveAvatar" type="button">ذخیره عکس و حریم خصوصی</button> <button id="removeAvatar" class="outline" type="button" hidden>حذف عکس</button><p id="avatarStatus" class="muted" aria-live="polite"></p></section>
+<section class="panel user-videos-panel" id="myVideos">
+<h2>ویدئوهای من</h2>
+<p class="user-videos-help">ویدئو را از تلفن انتخاب کنید تا در حساب شما ذخیره شود. می‌توانید آن را خصوصی نگه دارید یا برای اعضای واردشده AZi Wish نشر کنید. حداکثر حجم هر ویدئو ۵۰ مگابایت است؛ قالب‌های MP4، WebM و MOV پذیرفته می‌شوند.</p>
+<label for="userVideoFile">انتخاب ویدئو</label>
+<input id="userVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
+<label for="userVideoTitle">عنوان ویدئو</label>
+<input id="userVideoTitle" type="text" maxlength="120" placeholder="عنوان ویدئو">
+<label for="userVideoDescription">توضیح (اختیاری)</label>
+<textarea id="userVideoDescription" maxlength="1000" placeholder="درباره این ویدئو بنویسید…"></textarea>
+<label for="userVideoVisibility">حریم خصوصی ویدئو</label>
+<select id="userVideoVisibility"><option value="private">خصوصی — فقط خودم</option><option value="public">نشر برای اعضای واردشده</option></select>
+<button id="publishUserVideo" type="button">بارگذاری و نشر ویدئو</button>
+<p id="userVideosStatus" class="user-videos-help" role="status" aria-live="polite">ویدئوهای ذخیره‌شده شما در این بخش نمایش داده می‌شوند.</p>
+<div id="userVideosList" class="user-videos-list" aria-live="polite"></div>
+</section></details>
+<section class="panel"><h2>دوستان و آشنایی</h2><p class="muted">کاربران را پیدا کنید و دوستان خود را مدیریت کنید.</p><a class="action" href="./friends.html">مدیریت دوستان</a></section><section class="panel"><h2>اطلاعات شخصی</h2><p class="muted">تحصیلات، کار، محل زندگی، خانواده و وضعیت تأهل را فقط در صورت تمایل ثبت کنید. نمایش هر مورد در اختیار خود شماست.</p><a class="action" href="./friends.html">تنظیم حریم خصوصی</a></section></main>
+<script src="./language.js?v=20261208-language-order-3"></script><script src="./avatar-client.js?v=20261206-1"></script><script src="./profile-avatar.js?v=20261206-1"></script><script src="./profile-social.js?v=20261207-5"></script><script src="./profile-details.js?v=20261206-1"></script><script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script><script src="./profile-videos.js?v=20261207-1"></script><script src="./interactions.js?v=20261208-global-controls-3"></script></body></html>
