@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="AZI-wish؛ جامعه‌ای برای عشق، دوستی، همدلی و فرهنگ">
+<link rel="manifest" href="./manifest.json">
+<title>AZI-wish | دنیای دوستی</title>
+<style>
+:root{--bg:#fff;--panel:#fff;--ink:#101010;--line:#171717;--muted:#707070;--red:#f20d36;--blue:#080808;--soft:#f6f6f6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{text-align:center;padding:28px 14px 22px;border-bottom:2px solid var(--line);background:#fff}.brand{font-size:34px;font-weight:900;letter-spacing:2px;line-height:1.3}.brand span{color:var(--red)}header p{color:var(--muted);font-size:13px;margin:8px 0 14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}nav a{white-space:nowrap;text-decoration:none;background:#080808;color:#fff;border-radius:24px;padding:8px 14px;font-size:13px}nav a:hover{background:var(--red)}
+main{max-width:760px;margin:auto;padding:16px}.welcome,.section{background:#fff;border:1.5px solid var(--line);border-radius:17px;padding:22px;margin:0 0 16px}.welcome{text-align:center;padding:34px 20px}.welcome h1{font-size:25px;margin:0 0 8px}.welcome h1 span,.section h2:before{color:var(--red)}.welcome p,.muted{color:var(--muted)}.section h2{font-size:19px;margin:0 0 14px}.section h2:before{content:"♥ ";}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;font-weight:bold}.tile small{display:block;color:var(--muted);font-weight:normal}
+button{border:1px solid #080808;border-radius:10px;padding:11px 17px;background:#080808;color:#fff;font:inherit;font-weight:bold;cursor:pointer;transition:.2s}button:hover{transform:translateY(-1px);background:var(--red);border-color:var(--red)}button.blue{background:#080808;border-color:#080808;color:#fff}button.love{background:var(--red);border-color:var(--red)}button.outline{background:#fff;color:#111}
+input,textarea,select{width:100%;padding:12px;margin:0 0 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#111;font:inherit}input:focus,textarea:focus,select:focus{outline:2px solid #f20d3633;border-color:var(--red)}textarea{min-height:90px;resize:vertical}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.profile-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.avatar{width:58px;height:58px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:30px;background:var(--soft)}.post{border-top:1px solid #222;padding:15px 0;overflow-wrap:anywhere}.post:first-child{border-top:0}.post p{white-space:pre-wrap}.post small{color:var(--muted)}.post-actions{display:flex;gap:8px;flex-wrap:wrap}.post-actions button{padding:6px 12px;font-size:12px}.notice{background:var(--soft);padding:10px 12px;border-radius:10px;color:#444;font-size:12px}.hidden{display:none!important}footer{text-align:center;border-top:2px solid var(--line);padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:480px){.brand{font-size:29px}main{padding:11px}.section{padding:16px}.form-row{grid-template-columns:1fr}.welcome h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand">AZI<span>-</span>wish</div><p>عشق • همدلی • دوستی • فرهنگ • آینده</p><button class="love" onclick="alert('با عشق، برای تمام مردم جهان ❤️')">♥ با عشق</button></header>
+<nav aria-label="فهرست اصلی"><a href="#home">خانه</a><a href="#news">اخبار</a><a href="#nature">مناظر</a><a href="#poetry">ادبیات</a><a href="#feed">نوشته‌ها</a><a href="#profile">پروفایل</a></nav>
+<main>
+<section class="welcome" id="home"><h1>به <span>AZI-wish</span> خوش آمدید ❤️</h1><p>دنیایی برای عشق، دوستی، همدلی و آگاهی؛ جایی برای شریک‌ساختن اندیشه‌ها و شناخت فرهنگ‌ها.</p><button class="blue" onclick="document.getElementById('profile').scrollIntoView()">شروع کنید</button></section>
+<section class="section" id="news"><h2>اخبار و تازه‌ها</h2><div class="grid"><div class="tile">اخبار افغانستان<small>رویدادها و تازه‌ها</small></div><div class="tile">اخبار جهان<small>آگاهی از جهان</small></div></div></section>
+<section class="section" id="nature"><h2>مناظر و طبیعت</h2><div class="grid"><div class="tile">طبیعت افغانستان<small>کوه‌ها و دره‌ها</small></div><div class="tile">زیبایی جهان<small>مناظر زمین</small></div></div></section>
+<section class="section" id="poetry"><h2>شعر و ادبیات</h2><div class="grid"><div class="tile">حافظ شیرازی<small>غزل و اندیشه</small></div><div class="tile">مولانا جلال‌الدین<small>عشق و عرفان</small></div></div></section>
+<section class="section" id="profile"><h2>پروفایل محلی</h2><p><a id="authLink" href="./auth.html">ورود و ثبت‌نام امن آنلاین</a></p><p id="authHint" class="notice">برای استفاده از امکانات اجتماعی وارد شوید.</p><p id="connectionStatus" class="notice">در حال اتصال…</p><p id="profileStatus" class="notice"></p><div id="profileView" class="hidden"><div class="profile-head"><div class="avatar" id="profileAvatar">😊</div><div><strong id="profileName"></strong><div class="muted" id="profileBio"></div></div></div><button class="outline" id="editProfileBtn" type="button">ویرایش پروفایل</button><button id="logoutOnline" type="button">خروج از حساب آنلاین</button></div>
+<div id="profileEditor"><p class="muted">این پروفایل نمایشی فقط روی همین مرورگر ذخیره می‌شود و حساب آنلاین نیست. برای ساخت حساب واقعی از بخش ورود و ثبت‌نام امن استفاده کنید.</p><input id="name" maxlength="40" placeholder="نام نمایشی شما"><div class="form-row"><select id="avatar" aria-label="انتخاب شکلک پروفایل"><option>😊</option><option>🌹</option><option>⭐</option><option>🦋</option><option>🌙</option><option>❤️</option></select></div><textarea id="bio" maxlength="180" placeholder="معرفی کوتاه شما (اختیاری)"></textarea><button class="blue" id="saveProfileBtn" type="button">ذخیره پروفایل آنلاین</button></div>
+</section>
+<section class="section" id="feed"><h2>انتشار نوشته</h2><p class="notice">نوشته‌ها، پسندها و دیدگاه‌ها در پایگاه داده آنلاین ذخیره می‌شوند. برای انتشار و تعامل باید وارد حساب شوید.</p><p id="feedStatus" class="notice">در حال دریافت نوشته‌ها…</p><textarea id="postText" maxlength="2000" placeholder="احساسات و نوشته خود را بنویسید..."></textarea><button class="love" id="publishBtn" type="button">♥ انتشار نوشته</button> <button class="outline" id="refreshPosts" type="button">تازه‌سازی</button><div id="posts"></div></section>
+<section class="section"><h2>پیام‌رسان و تماس</h2><p>پیام خصوصی، گفت‌وگوی گروهی و تماس صوتی/تصویری به سرور و زیرساخت امن نیاز دارند. این بخش هنوز فعال نشده است.</p></section>
+</main>
+<footer>AZI-wish © 2026<br>ساخته شده با عشق برای مردم جهان ❤️<br><a href="./privacy.html">حریم خصوصی</a> | <a href="./terms.html">شرایط استفاده</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cfg=window.AZI_SUPABASE_CONFIG;
+let db=null,session=null,profile=null,postsChannel=null;
+const status=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
+function setAuthUI(){
+ const signed=!!session;
+ $('profileEditor').classList.toggle('hidden',!signed);
+ $('profileView').classList.toggle('hidden',!signed||!profile);
+ $('authHint').textContent=signed?'حساب آنلاین شما متصل است.':'برای ساخت پروفایل و انتشار نوشته، ابتدا وارد حساب آنلاین شوید.';
+ $('authLink').textContent=signed?'حساب شما فعال است':'ورود و ثبت‌نام امن آنلاین';
+ $('authLink').href=signed?'#profile':'./auth.html';
+ $('logoutOnline').classList.toggle('hidden',!signed);
+ $('postText').disabled=!signed;
+ $('publishBtn').disabled=!signed;
+ if(!signed){$('profileView').classList.add('hidden');$('profileEditor').classList.add('hidden')}
+}
+function escapeText(value){return String(value??'')}
+async function loadProfile(){
+ if(!session){profile=null;setAuthUI();return}
+ const {data,error}=await db.from('profiles').select('id,username,display_name,bio,avatar_url').eq('id',session.user.id).maybeSingle();
+ if(error){status('profileStatus','خطا در دریافت پروفایل: '+error.message);return}
+ profile=data;
+ if(profile){
+  $('profileName').textContent=profile.display_name||profile.username;
+  $('profileBio').textContent=profile.bio||'عضو AZI-wish';
+  $('profileAvatar').textContent=profile.avatar_url||'😊';
+  $('name').value=profile.display_name||'';
+  $('bio').value=profile.bio||'';
+  $('avatar').value=profile.avatar_url||'😊';
+  $('profileView').classList.remove('hidden');
+  $('profileEditor').classList.add('hidden');
+ }else{
+  $('profileView').classList.add('hidden');
+  $('profileEditor').classList.remove('hidden');
+  status('profileStatus','پروفایل هنوز آماده نیست؛ نام نمایشی خود را ثبت کنید.');
+ }
+ setAuthUI();
+}
+async function showEditor(){
+ if(!session){location.href='./auth.html';return}
+ $('name').value=profile?.display_name||'';
+ $('bio').value=profile?.bio||'';
+ $('avatar').value=profile?.avatar_url||'😊';
+ $('profileEditor').classList.remove('hidden');
+}
+async function saveProfile(){
+ if(!session){alert('ابتدا وارد حساب آنلاین شوید.');location.href='./auth.html';return}
+ const display_name=$('name').value.trim(),bio=$('bio').value.trim(),avatar_url=$('avatar').value;
+ if(!display_name){alert('لطفاً نام نمایشی را وارد کنید.');return}
+ const {error}=await db.from('profiles').update({display_name,bio,avatar_url}).eq('id',session.user.id);
+ if(error){status('profileStatus','ذخیره پروفایل ناموفق بود: '+error.message);return}
+ status('profileStatus','پروفایل آنلاین ذخیره شد.');
+ await loadProfile();
+}
+async function logout(){
+ const {error}=await db.auth.signOut();
+ if(error){status('profileStatus','خروج ناموفق بود: '+error.message);return}
+}
+async function publishPost(){
+ if(!session){alert('برای انتشار نوشته ابتدا وارد شوید.');location.href='./auth.html';return}
+ const field=$('postText'),body=field.value.trim();
+ if(!body){alert('لطفاً نوشته‌ای وارد کنید.');return}
+ $('publishBtn').disabled=true;
+ const {error}=await db.from('posts').insert({author_id:session.user.id,body});
+ $('publishBtn').disabled=false;
+ if(error){status('feedStatus','انتشار نوشته ناموفق بود: '+error.message);return}
+ field.value='';status('feedStatus','نوشته با موفقیت در فضای آنلاین منتشر شد.');await showPosts();
+}
+async function likePost(postId,alreadyLiked){
+ if(!session){alert('برای پسندیدن نوشته وارد حساب شوید.');return}
+ const result=alreadyLiked
+  ?await db.from('post_likes').delete().eq('post_id',postId).eq('user_id',session.user.id)
+  :await db.from('post_likes').insert({post_id:postId,user_id:session.user.id});
+ if(result.error){status('feedStatus','ثبت پسند ناموفق بود: '+result.error.message);return}
+ await showPosts();
+}
+async function commentPost(postId){
+ if(!session){alert('برای نوشتن دیدگاه وارد حساب شوید.');return}
+ const body=prompt('دیدگاه خود را بنویسید:');
+ if(!body?.trim())return;
+ const {error}=await db.from('comments').insert({post_id:postId,author_id:session.user.id,body:body.trim()});
+ if(error){status('feedStatus','ثبت دیدگاه ناموفق بود: '+error.message);return}
+ await showPosts();
+}
+async function showPosts(){
+ const container=$('posts');container.replaceChildren();
+ if(!db){status('feedStatus','اتصال Supabase تنظیم نشده است.');return}
+ const {data,error}=await db.from('posts')
+  .select('id,body,created_at,author_id,profiles!posts_author_id_fkey(display_name,username,avatar_url),post_likes(user_id),comments(id,body,created_at,profiles!comments_author_id_fkey(display_name,username))')
+  .order('created_at',{ascending:false}).limit(60);
+ if(error){status('feedStatus','دریافت نوشته‌ها ممکن نشود. بررسی کنید SQL schema در Supabase اجرا شده باشد. '+error.message);return}
+ status('feedStatus',data.length?'نمایش نوشته‌های عمومی آنلاین':'هنوز نوشته‌ای منتشر نشده است.');
+ data.forEach(post=>{
+  const article=document.createElement('article');article.className='post';
+  const author=post.profiles||{},heading=document.createElement('strong');
+  heading.textContent=(author.avatar_url||'😊')+' '+(author.display_name||author.username||'عضو AZI-wish');
+  const paragraph=document.createElement('p');paragraph.textContent=post.body;
+  const date=document.createElement('small');date.textContent=new Date(post.created_at).toLocaleString('fa-AF');
+  const actions=document.createElement('div');actions.className='post-actions';
+  const liked=(post.post_likes||[]).some(x=>x.user_id===session?.user?.id);
+  const like=document.createElement('button');like.className='love';like.textContent=(liked?'♥ پسندیده‌اید':'♥ پسند')+' '+(post.post_likes||[]).length;like.onclick=()=>likePost(post.id,liked);
+  const comment=document.createElement('button');comment.className='outline';comment.textContent='نوشتن دیدگاه';comment.onclick=()=>commentPost(post.id);
+  actions.append(like,comment);article.append(heading,paragraph,date,actions);
+  (post.comments||[]).forEach(c=>{const line=document.createElement('p');line.className='muted';line.textContent='💬 '+(c.profiles?.display_name||c.profiles?.username||'عضو')+' : '+c.body;article.append(line)});
+  container.append(article);
+ });
+}
+async function init(){
+ if(!window.supabase||!cfg?.url||!cfg?.anonKey){status('connectionStatus','تنظیمات Supabase پیدا نشد.');setAuthUI();return}
+ db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ const {data,error}=await db.auth.getSession();
+ if(error){status('connectionStatus','خطای اتصال حساب: '+error.message);return}
+ session=data.session;
+ status('connectionStatus',session?'اتصال آنلاین برقرار است.':'برای استفاده از امکانات اجتماعی وارد شوید.');
+ setAuthUI();await loadProfile();await showPosts();
+ db.auth.onAuthStateChange((_event,nextSession)=>{
+  session=nextSession;
+  setTimeout(async()=>{setAuthUI();await loadProfile();await showPosts()},0);
+ });
+}
+$('logoutOnline').addEventListener('click',logout);
+$('publishBtn').addEventListener('click',publishPost);
+$('saveProfileBtn').addEventListener('click',saveProfile);
+$('editProfileBtn').addEventListener('click',showEditor);
+$('refreshPosts').addEventListener('click',showPosts);
+init();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

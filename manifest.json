@@ -1,0 +1,13 @@
+{
+  "name": "AZI-wish",
+  "short_name": "AZI-wish",
+  "description": "جامعه‌ای برای عشق، دوستی، همدلی و فرهنگ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "fa",
+  "dir": "rtl"
+}

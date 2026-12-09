@@ -1,0 +1,70 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+  schemas   = ["public"]
+}
+
+model Profile {
+  id          String    @id @db.Uuid
+  username    String    @unique @db.Text
+  displayName String    @default("عضو AZI-wish") @map("display_name") @db.Text
+  bio         String    @default("") @db.Text
+  avatarUrl   String?   @map("avatar_url") @db.Text
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  posts       Post[]
+  likes       PostLike[]
+  comments    Comment[]
+
+  @@map("profiles")
+  @@schema("public")
+}
+
+model Post {
+  id        String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  authorId  String     @map("author_id") @db.Uuid
+  body      String     @db.Text
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime   @default(now()) @map("updated_at") @db.Timestamptz(6)
+  author    Profile    @relation(fields: [authorId], references: [id], onDelete: Cascade, map: "posts_author_id_fkey")
+  likes     PostLike[]
+  comments  Comment[]
+
+  @@index([createdAt(sort: Desc)], map: "posts_created_at_idx")
+  @@index([authorId], map: "posts_author_id_idx")
+  @@map("posts")
+  @@schema("public")
+}
+
+model PostLike {
+  postId    String   @map("post_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade, map: "post_likes_post_id_fkey")
+  user      Profile  @relation(fields: [userId], references: [id], onDelete: Cascade, map: "post_likes_user_id_fkey")
+
+  @@id([postId, userId])
+  @@index([userId], map: "post_likes_user_idx")
+  @@map("post_likes")
+  @@schema("public")
+}
+
+model Comment {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  postId    String   @map("post_id") @db.Uuid
+  authorId  String   @map("author_id") @db.Uuid
+  body      String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade, map: "comments_post_id_fkey")
+  author    Profile  @relation(fields: [authorId], references: [id], onDelete: Cascade, map: "comments_author_id_fkey")
+
+  @@index([postId, createdAt], map: "comments_post_created_idx")
+  @@map("comments")
+  @@schema("public")
+}

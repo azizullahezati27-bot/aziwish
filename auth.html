@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff"><title>ورود و ثبت‌نام | AZI-wish</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:16px/1.9 Tahoma,Arial,sans-serif}
+main{max-width:520px;margin:34px auto;padding:22px;border:1.5px solid #111;border-radius:18px}
+h1{margin-top:0}.muted{color:#666;font-size:13px}
+input{width:100%;padding:12px;margin:7px 0 13px;border:1.5px solid #111;border-radius:9px;font:inherit}
+button,.link{display:inline-block;border:1px solid #080808;border-radius:9px;padding:10px 16px;background:#080808;color:#fff;font:inherit;text-decoration:none;cursor:pointer;margin:4px 0}
+button.secondary{background:#fff;color:#111}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{flex:1}
+.notice{padding:12px;background:#f4f4f4;border-radius:9px;font-size:13px;white-space:pre-wrap}
+.error{color:#b00020}.success{color:#087443}.hidden{display:none!important}
+footer{text-align:center;color:#666;font-size:12px;margin:20px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+</head>
+<body><main>
+<h1>AZI-wish | حساب کاربری</h1>
+<p class="muted">برای ورود یا ساخت حساب آنلاین از ایمیل و رمز عبور استفاده کنید.</p>
+<div id="configNotice" class="notice hidden">اتصال سرویس هنوز تنظیم نشده است. فایل supabase-config.js را با Project URL و کلید عمومی anon/publishable پروژهٔ Supabase تکمیل کنید. هرگز کلید service_role را در مرورگر قرار ندهید.</div>
+<div class="tabs"><button id="loginTab" type="button">ورود</button><button id="signupTab" type="button" class="secondary">ثبت‌نام</button></div>
+<form id="authForm">
+<label for="email">ایمیل</label><input id="email" type="email" autocomplete="email" required maxlength="254">
+<label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required minlength="8">
+<button id="submitBtn" type="submit">ورود</button>
+</form>
+<button id="resetBtn" type="button" class="secondary">فراموشی رمز عبور</button>
+<div id="status" class="notice" role="status" aria-live="polite">در حال بررسی تنظیمات اتصال…</div>
+<a class="link" href="./index.html">بازگشت به خانه</a>
+<button id="logoutBtn" type="button" class="secondary hidden">خروج از حساب</button>
+</main><footer>AZI-wish © 2026</footer>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+let mode='login',client=null;
+function message(text,kind){$('status').textContent=text;$('status').className='notice '+(kind||'')}
+function setMode(next){mode=next;$('submitBtn').textContent=next==='login'?'ورود':next==='signup'?'ساخت حساب':'ثبت رمز جدید';$('loginTab').className=next==='login'?'':'secondary';$('signupTab').className=next==='signup'?'':'secondary';$('password').autocomplete=next==='login'?'current-password':'new-password';}
+$('loginTab').addEventListener('click',()=>setMode('login'));
+$('signupTab').addEventListener('click',()=>setMode('signup'));
+const cfg=window.AZI_SUPABASE_CONFIG;
+if(!window.supabase||!cfg||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cfg.anonKey.includes('YOUR_')){
+$('configNotice').classList.remove('hidden');message('برای فعال‌شدن ثبت‌نام آنلاین، ابتدا تنظیمات Supabase را وارد کنید.','error');
+}else{
+client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+client.auth.getSession().then(({data,error})=>{if(error)message(error.message,'error');else if(data.session){message('وارد حساب شده‌اید: '+data.session.user.email,'success');$('logoutBtn').classList.remove('hidden')}else message('آمادهٔ ورود یا ثبت‌نام هستید.','success')});
+client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){setMode('reset');message('رمز عبور جدید خود را وارد کنید.','success')}});
+}
+$('authForm').addEventListener('submit',async e=>{
+e.preventDefault();if(!client){message('اتصال Supabase هنوز تنظیم نشده است.','error');return}
+const email=$('email').value.trim(),password=$('password').value;
+if(password.length<8){message('رمز عبور باید دست‌کم ۸ نویسه داشته باشد.','error');return}
+$('submitBtn').disabled=true;
+try{
+const result=mode==='signup'?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):mode==='reset'?await client.auth.updateUser({password}):await client.auth.signInWithPassword({email,password});
+if(result.error)throw result.error;
+if(mode==='signup'&&!result.data.session)message('حساب ساخته شد. برای فعال‌سازی، ایمیل خود را بررسی و پیوند تأیید را باز کنید.','success');else if(mode==='reset')message('رمز عبور با موفقیت تغییر کرد.','success');
+else message('ورود موفق بود.','success');
+if(result.data.session)$('logoutBtn').classList.remove('hidden');
+}catch(err){message(err.message||'عملیات انجام نشد.','error')}finally{$('submitBtn').disabled=false}
+});
+$('resetBtn').addEventListener('click',async()=>{
+if(!client){message('ابتدا تنظیمات Supabase را تکمیل کنید.','error');return}
+const email=$('email').value.trim();if(!email){message('ابتدا ایمیل خود را وارد کنید.','error');return}
+const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+message(error?error.message:'اگر این ایمیل ثبت شده باشد، پیوند بازیابی برای آن فرستاده می‌شود.','success');
+});
+$('logoutBtn').addEventListener('click',async()=>{if(!client)return;const {error}=await client.auth.signOut();message(error?error.message:'از حساب خارج شدید.','success');$('logoutBtn').classList.add('hidden')});
+})();
+</script></body></html>

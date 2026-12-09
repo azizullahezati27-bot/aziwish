@@ -1,0 +1,16 @@
+{
+  "name": "azi-wish",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AZI-wish social platform",
+  "engines": { "node": ">=20.0.0" },
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:validate": "prisma validate",
+    "db:format": "prisma format",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio"
+  },
+  "devDependencies": { "prisma": "6.19.0" },
+  "dependencies": { "@prisma/client": "6.19.0" }
+}
